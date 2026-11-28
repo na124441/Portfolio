@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowUpRight, Cpu, Play, Terminal, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, Play, Terminal } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 
@@ -17,12 +17,13 @@ export const AdctmHero: React.FC<AdctmHeroProps> = ({
   onExploreClick,
 }) => {
   return (
-    <section className="relative pt-24 pb-16 border-b border-white/10 overflow-hidden">
-      {/* Subtle background coordinate grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(254,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(254,255,255,0.02)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+    <section className="relative pt-20 pb-16 border-b border-line overflow-hidden">
+      <div
+        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
-        {/* Top Badges & Live Backend Status */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="gold" size="sm">
@@ -39,8 +40,7 @@ export const AdctmHero: React.FC<AdctmHeroProps> = ({
             </Badge>
           </div>
 
-          {/* Engine Connectivity Indicator */}
-          <div className="flex items-center gap-2 font-mono text-[11px] px-2.5 py-1 border rounded-none glass-panel">
+          <div className="flex items-center gap-2 font-mono text-[11px] px-2.5 py-1 border border-line bg-bg-2">
             {backendStatus === 'online' ? (
               <>
                 <span className="relative flex h-2 w-2">
@@ -49,41 +49,37 @@ export const AdctmHero: React.FC<AdctmHeroProps> = ({
                 </span>
                 <span className="text-emerald-400 font-semibold">Python Engine Online</span>
                 {backendLatency !== null && (
-                  <span className="text-white/40">({backendLatency}ms)</span>
+                  <span className="text-fg-muted">({backendLatency}ms)</span>
                 )}
               </>
             ) : backendStatus === 'checking' ? (
               <>
-                <span className="w-2 h-2 rounded-full bg-[#dfb15b] animate-pulse" />
-                <span className="text-[#dfb15b]">Connecting to ADCTM API...</span>
+                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                <span className="text-accent">Connecting to ADCTM API...</span>
               </>
             ) : (
               <>
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
                 <span className="text-amber-400">Backend Offline</span>
-                <span className="text-white/40">(Canonical Ground Truth Active)</span>
+                <span className="text-fg-muted">(Canonical Ground Truth Active)</span>
               </>
             )}
           </div>
         </div>
 
-        {/* Heading */}
-        <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-[#feffff] leading-none mb-3">
+        <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-fg leading-none mb-3">
           ADCTM
         </h1>
 
-        {/* Subheading */}
-        <h2 className="font-display text-xl sm:text-2xl text-metallic-gold font-medium mb-6">
+        <h2 className="font-display text-xl sm:text-2xl text-accent font-medium mb-6">
           Autonomous Data Centre Thermal Management
         </h2>
 
-        {/* Supporting Statement */}
-        <p className="font-sans text-base sm:text-lg text-white/80 leading-relaxed max-w-3xl mb-8">
+        <p className="font-sans text-base sm:text-lg text-fg-soft leading-relaxed max-w-3xl mb-8">
           A physics-grounded simulation and control framework for evaluating autonomous thermal-management
           strategies under dynamic computational workloads, thermal disturbances, and hardware degradation.
         </p>
 
-        {/* Call to Actions */}
         <div className="flex flex-wrap items-center gap-4">
           <Button onClick={onExploreClick} variant="primary" size="md">
             <Play className="w-4 h-4 fill-current mr-1" />
@@ -100,8 +96,8 @@ export const AdctmHero: React.FC<AdctmHeroProps> = ({
             <ArrowUpRight className="w-4 h-4 ml-1" />
           </Button>
 
-          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-white/50 pl-4 border-l border-white/10">
-            <Terminal className="w-3.5 h-3.5 text-[#dfb15b]" />
+          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-fg-muted pl-4 border-l border-line">
+            <Terminal className="w-3.5 h-3.5 text-accent" />
             <span>pip install -e .</span>
           </div>
         </div>

@@ -6,44 +6,36 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 
 export default function WorkPage() {
-  const shouldReduceMotion = useReducedMotion();
   const [selectedTier, setSelectedTier] = useState<string>('ALL');
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
-    e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
-  };
-
-  const filteredProjects = selectedTier === 'ALL'
-    ? ALL_PROJECTS
-    : ALL_PROJECTS.filter((p) => p.tier === selectedTier);
+  const filteredProjects =
+    selectedTier === 'ALL'
+      ? ALL_PROJECTS
+      : ALL_PROJECTS.filter((p) => p.tier === selectedTier);
 
   return (
-    <div className="pt-28 sm:pt-32 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="pt-28 sm:pt-32 pb-16 sm:pb-24 max-w-5xl mx-auto px-5 sm:px-8">
       <SectionHeader
         number="02"
-        tag="ENGINEERING / 02 · REPOSITORY DIRECTORY"
+        tag="ENGINEERING / REPOSITORY DIRECTORY"
         title="Systems & Research Portfolio"
         subtitle="Engineered systems evaluated against quantitative benchmarks, hardware constraints, and failure modes."
       />
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-2 mb-8 font-mono text-xs">
-        <span className="text-white/40 uppercase tracking-wider mr-2">Filter Tier:</span>
+      <div className="flex flex-wrap items-center gap-2 mb-8 font-mono text-xs">
+        <span className="text-fg-muted uppercase tracking-wider mr-2">Filter Tier:</span>
         {['ALL', 'S', 'A'].map((tier) => (
           <button
             key={tier}
+            type="button"
             onClick={() => setSelectedTier(tier)}
-            className={`px-3 py-1 border transition-colors ${
+            className={`px-3 py-1.5 border transition-colors cursor-pointer ${
               selectedTier === tier
-                ? 'border-gold bg-gold/10 text-gold'
-                : 'border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20'
+                ? 'border-accent bg-accent-soft text-accent font-semibold'
+                : 'border-line bg-bg-2 text-fg-soft hover:text-fg hover:border-line-strong'
             }`}
           >
             {tier === 'ALL' ? 'All Systems' : `Tier ${tier}`}
@@ -52,57 +44,48 @@ export default function WorkPage() {
       </div>
 
       <div className="space-y-8">
-        {filteredProjects.map((project, idx) => {
+        {filteredProjects.map((project) => {
           const isFlagship = project.tier === 'S';
 
           return (
-            <motion.article
+            <article
               key={project.slug}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: idx * 0.1 }}
-              onMouseMove={handleMouseMove}
-              className={`p-6 sm:p-8 border border-white/10 bg-surface/50 backdrop-blur-sm transition-colors duration-200 hover:border-gold/30 relative`}
+              className="p-6 sm:p-8 border border-line bg-bg-2 transition-colors duration-200 hover:border-accent-line relative corner-brackets"
             >
               {/* Header Metadata Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10 relative z-10">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-line">
                 <div className="flex items-center gap-2.5">
                   <Badge variant={isFlagship ? 'gold' : 'default'} size="sm">
-                    TIER {project.tier} · {isFlagship ? 'FLAGSHIP' : 'MAJOR'}
+                    TIER {project.tier} · {isFlagship ? 'FLAGSHIP' : 'APPLIED SYSTEM'}
                   </Badge>
-                  <span className="font-mono text-xs text-white/65">
-                    {project.timeline}
-                  </span>
+                  <span className="font-mono text-xs text-fg-soft">{project.timeline}</span>
                 </div>
-                <div className="font-mono text-xs text-gold/80 tracking-wider">
+                <div className="font-mono text-xs text-accent tracking-wider uppercase">
                   {project.status}
                 </div>
               </div>
 
-              {/* Project Title */}
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-text mb-3 leading-snug relative z-10">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-fg mb-3 leading-snug">
                 {project.title}
               </h2>
 
-              {/* Thesis */}
-              <p className="font-sans text-sm sm:text-base text-text-secondary leading-relaxed mb-6 relative z-10">
+              <p className="font-sans text-sm sm:text-base text-fg-soft leading-relaxed mb-6">
                 {project.oneLineThesis}
               </p>
 
               {/* Quantitative Metric Callout */}
-              <div className="mb-6 p-4 bg-white/[0.02] border border-white/10 flex items-baseline justify-between max-w-sm relative z-10">
-                <span className="font-mono text-xs uppercase tracking-widest text-white/50">
+              <div className="mb-6 p-4 bg-bg border border-line flex items-baseline justify-between max-w-sm">
+                <span className="font-mono text-xs uppercase tracking-widest text-fg-muted">
                   {project.featuredMetric.label}
                 </span>
-                <span className="font-mono text-xl sm:text-2xl font-semibold text-gold tabular-nums">
+                <span className="font-mono text-xl sm:text-2xl font-bold text-accent tabular-nums">
                   {project.featuredMetric.value}
                 </span>
               </div>
 
               {/* Tech Stack List */}
-              <div className="space-y-2 mb-8 relative z-10">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-white/40">
+              <div className="space-y-2 mb-8">
+                <div className="text-[11px] font-mono uppercase tracking-widest text-fg-muted">
                   Technologies
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -117,39 +100,38 @@ export default function WorkPage() {
               </div>
 
               {/* Action CTA */}
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between relative z-10">
-                {isFlagship ? (
+              <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-3">
                   <Button
                     href={`/projects/${project.slug}`}
-                    variant="primary"
+                    variant={isFlagship ? 'primary' : 'secondary'}
                     size="sm"
                   >
-                    Read Full Case Study
+                    <span>Read Case Study</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Button>
-                ) : (
-                  <div className="flex items-center gap-3">
+                  {project.links[0]?.url && (
                     <Button
-                      href={project.links[0]?.url || '#'}
+                      href={project.links[0].url}
                       variant="ghost"
                       size="sm"
                       isExternal
                     >
-                      Source Code
+                      <span>Source Code</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </Button>
-                  </div>
-                )}
+                  )}
+                </div>
 
                 {isFlagship && (
-                  <div className="hidden sm:flex items-center gap-1 font-mono text-[11px] text-white/40">
+                  <div className="hidden sm:flex items-center gap-1.5 font-mono text-[11px] text-fg-muted">
                     <span>12 Sections</span>
                     <span>·</span>
-                    <span>Deep Dive & Architecture</span>
+                    <span>Architecture &amp; Benchmarks</span>
                   </div>
                 )}
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>

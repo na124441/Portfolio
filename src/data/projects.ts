@@ -632,7 +632,206 @@ export const MINDLITE_PROJECT: ProjectCaseStudy = {
       items: ['PyTorch', 'ONNX Export', 'Post-Training Quantization', 'Ablation Harness'],
     },
   ],
-  sections: ADCTM_PROJECT.sections,
+  sections: {
+    problem: {
+      title: 'Framework Overhead and Non-Reproducible Experimentation Loops',
+      statement:
+        'Modern machine learning development is frequently slowed by heavy runtime abstractions, opaque framework overhead, and non-reproducible notebook prototypes. Deploying compact inference models onto constrained edge hardware requires deterministic memory layouts and verifiable performance profiles.',
+      whyDifficult: [
+        'Dynamic Python runtime dispatch and fragmented heap allocations bottleneck low-latency inference loops.',
+        'Naive post-training quantization often degrades tail accuracy unless evaluated across systematic ablation sweeps.',
+        'Comparing model architectures against raw C++ baselines requires unified telemetry across memory bandwidth and cache hits.',
+      ],
+      operationalConstraints: [
+        'Runtime binary and core inference footprint must stay below 15 MB with zero external framework dependencies.',
+        'Contiguous memory layout and SIMD vectorization (AVX2/NEON) required for deterministic CPU execution.',
+        'All hyperparameter ablations must emit reproducible baseline comparisons against PyTorch and ONNX exports.',
+      ],
+    },
+    motivation: {
+      whyBuilt:
+        'To eliminate the friction between rapid ML experimentation and production-grade low-latency C++ execution, providing a clean harness for perception models and autonomous control systems such as ADCTM.',
+      realWorldImpact:
+        'Delivers a 3.4x inference speedup over standard PyTorch baselines while compressing edge deployment footprints below 15 MB at 45k samples/s telemetry throughput.',
+    },
+    approach: {
+      proposedSolution:
+        'MINDLITE pairs a reproducible Python experimentation and hyperparameter sensitivity harness with a zero-dependency C++20 inference runner utilizing contiguous weight packing and SIMD-accelerated INT8 quantization kernels.',
+      coreHypothesis:
+        'Contiguous INT8 tensor packing paired with explicit cache-aware C++20 kernels removes Python framework dispatch overhead and achieves substantial edge latency gains without altering model topology.',
+      architecturalTenets: [
+        {
+          title: 'Zero-Overhead C++20 Runner',
+          description:
+            'Eliminates heavy runtime dependencies in favor of self-contained C++20 execution over contiguous memory buffers.',
+        },
+        {
+          title: 'Reproducible Ablation Harness',
+          description:
+            'Every training and quantization sweep records baseline comparisons against PyTorch and ONNX Runtime.',
+        },
+        {
+          title: 'Hardware-Aware Profiling',
+          description:
+            'Built-in telemetry tracks memory bandwidth saturation and L2 cache hit rates rather than relying on wall-clock estimates.',
+        },
+      ],
+    },
+    system: {
+      diagramSummary:
+        'PyTorch models export via ONNX into MINDLITE post-training INT8 calibration, producing packed contiguous weight buffers executed by SIMD AVX2/NEON C++20 kernels.',
+      nodes: [
+        {
+          id: 'ablation-harness',
+          title: 'Experiment Harness',
+          layer: 'Layer 0: Training & Sweeps',
+          description: 'Drives reproducible ablation sweeps and hyperparameter sensitivity logging in Python.',
+          tech: ['PyTorch', 'Ablation Harness'],
+        },
+        {
+          id: 'onnx-exporter',
+          title: 'Graph Exporter',
+          layer: 'Layer 1: Intermediate Rep',
+          description: 'Lowers trained computational graphs into static operator sequences for quantization.',
+          tech: ['ONNX Export', 'Static Graph'],
+        },
+        {
+          id: 'int8-calibrator',
+          title: 'INT8 Quantizer',
+          layer: 'Layer 2: Compression',
+          description: 'Applies post-training quantization and contiguous cache-line tensor packing.',
+          tech: ['INT8 Quantization', 'Cache Packing'],
+        },
+        {
+          id: 'simd-runtime',
+          title: 'C++20 SIMD Runner',
+          layer: 'Layer 3: Execution',
+          description: 'Executes quantized matrix operations using AVX2/NEON intrinsics and OpenMP.',
+          tech: ['C++20', 'AVX2 / NEON', 'OpenMP'],
+        },
+        {
+          id: 'perf-profiler',
+          title: 'Bandwidth Profiler',
+          layer: 'Layer 4: Verification',
+          description: 'Audits latency speedup, cache hit rates, and numerical drift against FP32 baselines.',
+          tech: ['Benchmark Suite', 'CMake'],
+        },
+      ],
+      dataFlows: [
+        { from: 'ablation-harness', to: 'onnx-exporter', label: 'Validated Checkpoint Weights' },
+        { from: 'onnx-exporter', to: 'int8-calibrator', label: 'Static Tensor Graph' },
+        { from: 'int8-calibrator', to: 'simd-runtime', label: 'Contiguous Packed INT8 Weights' },
+        { from: 'simd-runtime', to: 'perf-profiler', label: '45k samples/s Telemetry' },
+      ],
+      componentRelationships:
+        'Experimentation and calibration happen offline in Python; runtime execution runs strictly inside the dependency-free C++20 inference engine.',
+    },
+    technicalDeepDive: {
+      introduction:
+        'Performance stems from eliminating pointer-chasing tensor abstractions and aligning quantized weights to CPU vector registers and L2 cache lines.',
+      items: [
+        {
+          title: 'Contiguous INT8 Weight Packing',
+          concept: 'Cache-Locality & Quantized Memory Layout',
+          details:
+            'Reorders weight matrices into cache-aligned blocks prior to execution, reducing L2 cache misses and keeping SIMD vector lanes saturated.',
+        },
+        {
+          title: 'Asymmetric vs. Symmetric Tail Calibration',
+          concept: 'Quantization Drift Mitigation',
+          details:
+            'Evaluates reconstruction MSE and tail-event recall across telemetry distributions so INT8 compression preserves model fidelity.',
+        },
+      ],
+    },
+    theHardPart: {
+      challenge: 'Preventing L2 Cache Thrashing and Quantization Drift Under Tight Edge Memory Budgets',
+      whyStandardSolutionsFailed:
+        'Generic runtime engines carry dispatch overhead and default tensor layouts that underutilize vector registers on compact architectures.',
+      resolutionMechanism:
+        'Combined contiguous weight packing with explicit AVX2/NEON intrinsics and automated PyTorch/ONNX baseline verification.',
+    },
+    experiments: {
+      overview:
+        'Evaluated runtime footprint, latency speedup, and cache behavior against standard PyTorch and ONNX Runtime configurations.',
+      experiments: [
+        {
+          hypothesis: 'Contiguous INT8 weight packing and C++20 SIMD kernels yield >3x speedup over standard PyTorch inference.',
+          setup: 'Benchmarked compact edge backbones in C++20 with AVX2/NEON intrinsics against baseline Python PyTorch execution.',
+          observation: 'Achieved 3.4x latency speedup, 45k samples/s telemetry throughput, and <15MB binary footprint.',
+          verdict: 'Confirmed',
+        },
+      ],
+    },
+    results: {
+      summary:
+        'MINDLITE achieved a 3.4x inference speedup compared to PyTorch baselines within a sub-15MB footprint while maintaining reproducible ablation tracking.',
+      metrics: [
+        { label: 'Inference Speedup', value: '3.4x', highlight: true, subtext: 'vs PyTorch baseline' },
+        { label: 'Runtime Footprint', value: '< 15 MB', highlight: true },
+        { label: 'Telemetry Throughput', value: '45k / s', subtext: 'Contiguous C++ runner' },
+        { label: 'External Deps', value: '0', subtext: 'Pure C++20 + CMake' },
+      ],
+      comparisons: [
+        {
+          metric: 'Inference Latency',
+          baseline: '1.0x (Standard PyTorch)',
+          ourSystem: '3.4x Faster (MINDLITE C++20)',
+          delta: '3.4x',
+          isPositive: true,
+        },
+      ],
+    },
+    failure: {
+      narrative:
+        'Initial symmetric quantization sweeps degraded recall on skewed telemetry distributions before asymmetric calibration and packing refinements.',
+      chain: {
+        attempt: 'Applied uniform symmetric zero-centered INT8 scaling across all tensor layers.',
+        failure: 'Zero-point clipping distorted skewed non-zero-centered distributions.',
+        diagnosis: 'Heavy-tailed activation channels lost dynamic resolution near the threshold boundary.',
+        modification: 'Added asymmetric min-max calibration checks into the automated ablation harness.',
+        result: 'Preserved model accuracy while maintaining 3.8x compression and 3.4x runtime speedup.',
+      },
+    },
+    evolution: {
+      stages: [
+        {
+          version: 'v0.1',
+          title: 'Python Experimentation & Ablation Harness',
+          timeline: '2025',
+          architecture: 'Reproducible hyperparameter sweeps and ONNX model export scripts.',
+          outcome: 'Standardized baseline comparisons across architectures.',
+          keyLimitation: 'Inference remained bounded by Python runtime dispatch.',
+        },
+        {
+          version: 'v0.5',
+          title: 'C++20 SIMD Runtime & INT8 Packing',
+          timeline: 'Active',
+          architecture: 'Zero-dependency C++20 runner with AVX2/NEON intrinsics and memory profiler.',
+          outcome: '3.4x latency speedup in a <15MB binary.',
+          keyLimitation: 'Expanding operator coverage for additional transformer variants.',
+        },
+      ],
+    },
+    lessons: {
+      engineeringLessons: [
+        'Memory layout and cache locality often dominate theoretical FLOP counts on edge CPUs.',
+        'Automated baseline comparisons prevent silent accuracy regressions during quantization.',
+      ],
+      systemsLessons: [
+        'Zero-dependency C++20 builds simplify cross-compilation and embedded deployment.',
+      ],
+    },
+    future: {
+      upcomingMilestones: [
+        'Integrating direct runtime bindings for ADCTM closed-loop surrogate deployment.',
+        'Expanding operator fusion passes for quantized attention blocks.',
+      ],
+      openResearchQuestions: [
+        'How far can mixed-precision INT4/INT8 block packing push CPU inference throughput without custom hardware?',
+      ],
+    },
+  },
 };
 
 export const OMNIX_PROJECT: ProjectCaseStudy = {
@@ -673,7 +872,206 @@ export const OMNIX_PROJECT: ProjectCaseStudy = {
       items: ['C++20', 'Data-Oriented ECS', 'Linear Memory Allocators', 'Tracy Profiler'],
     },
   ],
-  sections: ADCTM_PROJECT.sections,
+  sections: {
+    problem: {
+      title: 'CPU Draw-Call Overhead and Resource Synchronization in Explicit GPU Pipelines',
+      statement:
+        'Monolithic game engines obscure low-level GPU execution behind heavy abstraction layers. Achieving sub-2ms frame budgets for large-scale dynamic particle systems and instanced geometry requires explicit control over descriptor binding, memory pools, and compute-to-graphics synchronization.',
+      whyDifficult: [
+        'Traditional per-material descriptor set rebinding stalls CPU command buffer recording as scene object counts scale.',
+        'Host-to-device streaming transfers induce pipeline bubbles if staging ring buffers are not explicitly managed.',
+        'Cache misses inside object-oriented scene graphs bottleneck entity simulation updates.',
+      ],
+      operationalConstraints: [
+        'Target frame generation time under 1.8–2.1 ms for large dynamic workloads.',
+        'Compute particle pipeline must sustain 500,000+ dynamic agents at 60+ FPS.',
+        'Zero untracked Vulkan validation errors or unbounded GPU memory fragmentation.',
+      ],
+    },
+    motivation: {
+      whyBuilt:
+        'To master explicit GPU architectures, render-graph scheduling, and high-throughput physics simulation from first principles, forming the foundational rendering backbone for future interactive worlds such as Last Transistor.',
+      realWorldImpact:
+        'Delivers sub-1.8ms frame times for 250k+ dynamic particles on discrete GPU hardware and cuts CPU command recording overhead via bindless indirect drawing.',
+    },
+    approach: {
+      proposedSolution:
+        'Omnix Engine implements a Vulkan 1.3 dynamic rendering pipeline with global bindless descriptor indexing, Vulkan Memory Allocator (VMA) sub-allocated pools with staging ring buffers, GLSL/SPIR-V compute particle integration, and a data-oriented Entity Component System (ECS).',
+      coreHypothesis:
+        'Combining bindless indirect draw dispatch with a render-graph scheduler and data-oriented ECS maximizes both CPU cache locality and GPU occupancy.',
+      architecturalTenets: [
+        {
+          title: 'Explicit Render Graph Scheduling',
+          description:
+            'Manages image layout transitions, pipeline barriers, and compute/graphics pass dependencies cleanly.',
+        },
+        {
+          title: 'Bindless Indirect Dispatch',
+          description:
+            'Eliminates per-draw descriptor set rebinding by indexing textures and material buffers globally in shaders.',
+        },
+        {
+          title: 'Data-Oriented ECS & Custom Pools',
+          description:
+            'Pairs contiguous ECS component arrays with VMA pools and staging ring buffers to prevent allocation stalls.',
+        },
+      ],
+    },
+    system: {
+      diagramSummary:
+        'Data-oriented ECS simulation feeds staging ring buffers into Vulkan 1.3 compute particle shaders, followed by GPU culling and bindless dynamic rendering passes.',
+      nodes: [
+        {
+          id: 'ecs-core',
+          title: 'Data-Oriented ECS',
+          layer: 'Layer 0: Simulation',
+          description: 'Updates contiguous transform and physics component arrays with linear memory allocators.',
+          tech: ['C++20', 'Linear Allocators'],
+        },
+        {
+          id: 'vma-pools',
+          title: 'VMA & Ring Buffers',
+          layer: 'Layer 1: Memory',
+          description: 'Sub-allocates GPU buffers and handles non-blocking host-to-device staging transfers.',
+          tech: ['VMA', 'Staging Rings'],
+        },
+        {
+          id: 'compute-pass',
+          title: 'Compute Particle Pass',
+          layer: 'Layer 2: GPU Physics',
+          description: 'Integrates 500k+ dynamic agents and performs GPU frustum culling in GLSL compute shaders.',
+          tech: ['GLSL / SPIR-V', 'Compute Shaders'],
+        },
+        {
+          id: 'bindless-render',
+          title: 'Bindless Dynamic Pass',
+          layer: 'Layer 3: Rasterization',
+          description: 'Executes indirect multidraw commands using Vulkan 1.3 dynamic rendering and bindless arrays.',
+          tech: ['Vulkan 1.3', 'Bindless'],
+        },
+        {
+          id: 'tracy-telemetry',
+          title: 'Tracy & RenderDoc',
+          layer: 'Layer 4: Profiling',
+          description: 'Profiles CPU recording latency, GPU pass durations, and memory fragmentation.',
+          tech: ['Tracy Profiler', 'RenderDoc'],
+        },
+      ],
+      dataFlows: [
+        { from: 'ecs-core', to: 'vma-pools', label: 'Contiguous Instance Buffers' },
+        { from: 'vma-pools', to: 'compute-pass', label: 'Staging Ring Transfer' },
+        { from: 'compute-pass', to: 'bindless-render', label: 'Indirect Draw Buffer' },
+        { from: 'bindless-render', to: 'tracy-telemetry', label: 'Frame Timing < 1.8 ms' },
+      ],
+      componentRelationships:
+        'The render graph synchronizes compute particle updates and indirect graphics draws on the GPU without stalling CPU frame recording.',
+    },
+    technicalDeepDive: {
+      introduction:
+        'Omnix Engine avoids legacy Vulkan render-pass boilerplate by adopting Vulkan 1.3 dynamic rendering, push descriptors, and indirect GPU-driven rendering.',
+      items: [
+        {
+          title: 'Bindless Descriptor Indexing',
+          concept: 'Single Global Resource Table',
+          details:
+            'Replaces per-material descriptor set rebinding with a unified descriptor array indexed via push constants, reducing CPU command buffer recording time.',
+        },
+        {
+          title: 'VMA Sub-Allocation & Staging Rings',
+          concept: 'Zero-Stall GPU Transfers',
+          details:
+            'Pools device-local memory allocations and cycles staging ring buffers so dynamic mesh and particle uploads do not block active GPU queues.',
+        },
+      ],
+    },
+    theHardPart: {
+      challenge: 'Eliminating Host-to-Device Transfer Stalls During Streaming Mesh & Particle Updates',
+      whyStandardSolutionsFailed:
+        'Naive per-frame vkAllocateMemory and blocking buffer copies caused frame-time spikes and GPU pipeline bubbles.',
+      resolutionMechanism:
+        'Refactored allocations around Vulkan Memory Allocator (VMA) pools and ring-buffered staging transfers verified in Tracy Profiler.',
+    },
+    experiments: {
+      overview:
+        'Benchmarked command recording overhead and GPU particle simulation frame times using RenderDoc and Tracy Profiler.',
+      experiments: [
+        {
+          hypothesis: 'Bindless descriptor indexing reduces CPU command buffer recording time by >60% over per-material descriptor sets.',
+          setup: 'Benchmark scene rendering 8,000 distinct textured cubes with unique roughness/metallic maps profiled in RenderDoc and Tracy.',
+          observation: 'CPU command buffer recording fell from 4.2 ms to 0.9 ms per frame (-78%) using indirect draw dispatch.',
+          verdict: 'Confirmed',
+        },
+      ],
+    },
+    results: {
+      summary:
+        'Achieved stable sub-1.8ms frame times for 250k dynamic particles (scaling to 500k+ agents at 60+ FPS) and 78% reduction in CPU command recording latency.',
+      metrics: [
+        { label: 'Frame Time', value: '< 1.8 ms', highlight: true, subtext: '250k dynamic particles' },
+        { label: 'CPU Record Delta', value: '-78%', highlight: true, subtext: '4.2ms → 0.9ms' },
+        { label: 'Particle Capacity', value: '500k+', subtext: '60+ FPS compute' },
+        { label: 'Graphics API', value: 'Vulkan 1.3', subtext: 'Bindless + VMA' },
+      ],
+      comparisons: [
+        {
+          metric: 'CPU Command Buffer Recording',
+          baseline: '4.2 ms (Per-Material Sets)',
+          ourSystem: '0.9 ms (Bindless Indirect)',
+          delta: '-78.6%',
+          isPositive: true,
+        },
+      ],
+    },
+    failure: {
+      narrative:
+        'Early raw Vulkan buffer allocations created severe synchronization stalls during streaming topology updates before VMA pool refactoring.',
+      chain: {
+        attempt: 'Issued discrete Vulkan buffer allocations and synchronous queue waits per streaming update.',
+        failure: 'Frame times spiked erratically when updating mesh and particle buffers dynamically.',
+        diagnosis: 'Driver allocation overhead and missing ring-buffer fencing serialized CPU and GPU execution.',
+        modification: 'Integrated VMA sub-allocated pools with asynchronous staging ring buffers.',
+        result: 'Stabilized frame times below 1.8 ms across 250k dynamic particles.',
+      },
+    },
+    evolution: {
+      stages: [
+        {
+          version: 'v0.1',
+          title: 'Core Vulkan Initialization & Swapchain',
+          timeline: '2025',
+          architecture: 'Explicit device selection, swapchain management, and basic rasterization.',
+          outcome: 'Established clean C++20 RAII wrappers over Vulkan primitives.',
+          keyLimitation: 'High CPU descriptor binding overhead on multi-material scenes.',
+        },
+        {
+          version: 'v0.5',
+          title: 'VMA Pools, Compute Particles & Bindless Pipeline',
+          timeline: 'Active',
+          architecture: 'Vulkan 1.3 dynamic rendering, VMA ring buffers, bindless descriptors, and ECS.',
+          outcome: 'Sub-1.8 ms frame times and 78% CPU recording reduction.',
+          keyLimitation: 'Expanding render graph passes for volumetric lighting and acoustic integration.',
+        },
+      ],
+    },
+    lessons: {
+      engineeringLessons: [
+        'Explicit GPU APIs reward upfront memory-pool and barrier discipline with predictable frame times.',
+        'Tracy Profiler and RenderDoc instrumentation immediately expose synchronization bubbles.',
+      ],
+      systemsLessons: [
+        'Moving culling and particle integration onto compute shaders removes CPU-GPU draw bottlenecks.',
+      ],
+    },
+    future: {
+      upcomingMilestones: [
+        'Integrating Omnix compute pipelines with Last Transistor procedural voxel and acoustic modules.',
+        'Adding clustered deferred shading and GPU-driven occlusion culling.',
+      ],
+      openResearchQuestions: [
+        'How cleanly can real-time acoustic BVH ray casting share acceleration structures with visual culling?',
+      ],
+    },
+  },
 };
 
 export const ASTRA_PROJECT: ProjectCaseStudy = {
@@ -709,7 +1107,204 @@ export const ASTRA_PROJECT: ProjectCaseStudy = {
       items: ['ZeroMQ', 'Protobuf', 'C++20', 'Linux Network Stack'],
     },
   ],
-  sections: ADCTM_PROJECT.sections,
+  sections: {
+    problem: {
+      title: 'State Fragmentation in Distributed Telemetry Under Packet Loss',
+      statement:
+        'Industrial IoT, avionics, and autonomous multi-agent systems emit high-frequency telemetry streams across unreliable links. Localized network partitions and burst packet drops leave downstream state estimators with fragmented, asynchronous observations.',
+      whyDifficult: [
+        'Correlated sensor failures violate independent-channel imputation assumptions.',
+        'Asynchronous packet arrival across distributed nodes introduces clock skew and stale state vectors.',
+        'Reconstruction must occur within real-time streaming budgets without stalling ZeroMQ ingestion.',
+      ],
+      operationalConstraints: [
+        'Maintain continuous state topology estimation during localized burst packet drops.',
+        'Serialize and ingest multi-node telemetry deterministically using Protobuf over ZeroMQ.',
+        'Preserve causal ordering across spatial-temporal graph edges.',
+      ],
+    },
+    motivation: {
+      whyBuilt:
+        'To bridge distributed systems transport reliability with graph-based state estimation so downstream control and anomaly detectors remain resilient when communication links degrade.',
+      realWorldImpact:
+        'Reconstructs missing multi-sensor telemetry trajectories at 99.4% recovery fidelity across degraded network conditions.',
+    },
+    approach: {
+      proposedSolution:
+        'ASTRA models distributed sensor nodes as a dynamic spatial-temporal graph, pairing Protobuf/ZeroMQ ingestion in C++20 with Kalman filtering and Dynamic Graph Attention matrix imputation kernels.',
+      coreHypothesis:
+        'Cross-node topological coupling allows Dynamic Graph Attention and Kalman ensembles to accurately impute dropped telemetry channels from neighboring correlated sensors.',
+      architecturalTenets: [
+        {
+          title: 'Topology-Aware Imputation',
+          description:
+            'Exploits physical and spatial correlations between connected nodes rather than interpolating channels in isolation.',
+        },
+        {
+          title: 'Low-Latency Transport Bus',
+          description:
+            'Decouples network socket polling via ZeroMQ and compact Protobuf framing on the Linux network stack.',
+        },
+        {
+          title: 'Temporal Consistency Filtering',
+          description:
+            'Combines Kalman state priors with graph attention weights to suppress jitter during partition recovery.',
+        },
+      ],
+    },
+    system: {
+      diagramSummary:
+        'Distributed nodes stream Protobuf telemetry over ZeroMQ into a C++20 ring buffer, where Kalman state priors and Dynamic Graph Attention reconstruct missing topologies.',
+      nodes: [
+        {
+          id: 'zmq-ingest',
+          title: 'ZeroMQ Transport',
+          layer: 'Layer 0: Networking',
+          description: 'Receives asynchronous multi-node sensor frames serialized via Protobuf.',
+          tech: ['ZeroMQ', 'Protobuf', 'Linux Stack'],
+        },
+        {
+          id: 'frame-aligner',
+          title: 'Temporal Aligner',
+          layer: 'Layer 1: Ordering',
+          description: 'Aligns arrival windows and flags dropped or partitioned sensor channels.',
+          tech: ['C++20', 'Ring Buffer'],
+        },
+        {
+          id: 'kalman-prior',
+          title: 'Kalman Estimator',
+          layer: 'Layer 2: State Prior',
+          description: 'Computes short-horizon dynamical predictions for missing node observations.',
+          tech: ['Kalman Filters'],
+        },
+        {
+          id: 'graph-attention',
+          title: 'Dynamic Graph Attention',
+          layer: 'Layer 3: Imputation',
+          description: 'Propagates correlated neighbor states across spatial-temporal adjacency edges.',
+          tech: ['Graph Attention', 'Matrix Imputation'],
+        },
+        {
+          id: 'state-bus',
+          title: 'Reconstructed Topology',
+          layer: 'Layer 4: Output',
+          description: 'Publishes complete state vectors to downstream anomaly and control consumers.',
+          tech: ['Telemetry Bus'],
+        },
+      ],
+      dataFlows: [
+        { from: 'zmq-ingest', to: 'frame-aligner', label: 'Protobuf Sensor Frames' },
+        { from: 'frame-aligner', to: 'kalman-prior', label: 'Sparse Observation Window' },
+        { from: 'kalman-prior', to: 'graph-attention', label: 'Temporal Prior + Adjacency Mask' },
+        { from: 'graph-attention', to: 'state-bus', label: '99.4% Recovered State Graph' },
+      ],
+      componentRelationships:
+        'Transport ingestion runs asynchronously over ZeroMQ sockets while graph imputation kernels evaluate sliding temporal windows in C++20.',
+    },
+    technicalDeepDive: {
+      introduction:
+        'ASTRA fuses classical state-space filtering with learned spatial attention across dynamic sensor adjacency matrices.',
+      items: [
+        {
+          title: 'Dynamic Graph Attention Imputation',
+          concept: 'Spatial-Temporal Neighbor Reconstruction',
+          details:
+            'Reweights neighbor messages dynamically based on instantaneous node availability masks so dropped sensors inherit calibrated estimates from live neighbors.',
+        },
+        {
+          title: 'Kalman Filter Temporal Priors',
+          concept: 'Bounded Drift During Partitions',
+          details:
+            'Stabilizes trajectory reconstruction when simultaneous adjacent nodes experience transient burst drops.',
+        },
+      ],
+    },
+    theHardPart: {
+      challenge: 'Distinguishing Network Packet Partition Drops from Genuine Physical Sensor Anomalies',
+      whyStandardSolutionsFailed:
+        'Simple forward-fill or mean imputation masks real fault transients or produces step discontinuities upon reconnection.',
+      resolutionMechanism:
+        'Paired explicit packet-arrival masks with Kalman priors and spatial graph attention so confidence bounds reflect link health.',
+    },
+    experiments: {
+      overview:
+        'Evaluated state reconstruction fidelity across synthetic distributed telemetry networks under burst packet-drop stress regimes.',
+      experiments: [
+        {
+          hypothesis: 'Graph-structured temporal reasoning recovers distributed multi-sensor states under localized packet loss.',
+          setup: 'Simulated multi-node Protobuf telemetry streams over ZeroMQ with burst drop injection.',
+          observation: 'ASTRA achieved 99.4% packet state recovery across evaluated distributed topology tests.',
+          verdict: 'Confirmed',
+        },
+      ],
+    },
+    results: {
+      summary:
+        'Demonstrated 99.4% telemetry topology recovery under packet-loss scenarios with compact C++20 / ZeroMQ stream processing.',
+      metrics: [
+        { label: 'Packet Recovery', value: '99.4%', highlight: true },
+        { label: 'Transport Layer', value: 'ZeroMQ', subtext: 'Protobuf serialization' },
+        { label: 'Imputation Engine', value: 'Graph GAT', subtext: '+ Kalman priors' },
+        { label: 'Runtime Core', value: 'C++20', subtext: 'Linux network stack' },
+      ],
+      comparisons: [
+        {
+          metric: 'State Continuity Under Drop',
+          baseline: 'Fragmented Stream (Naive Forward-Fill)',
+          ourSystem: '99.4% Recovery (ASTRA GAT + Kalman)',
+          delta: '99.4%',
+          isPositive: true,
+        },
+      ],
+    },
+    failure: {
+      narrative:
+        'Early static adjacency weights over-relied on noisy neighboring channels during multi-node partitions.',
+      chain: {
+        attempt: 'Used fixed unweighted graph averaging across neighboring sensor nodes.',
+        failure: 'Noisy or simultaneously disconnected neighbors corrupted reconstructed trajectories.',
+        diagnosis: 'Static edge weights could not down-weight degraded or stale neighbor paths.',
+        modification: 'Introduced dynamic attention masking conditioned on packet-arrival freshness.',
+        result: 'Stabilized reconstruction accuracy across degraded link conditions to 99.4%.',
+      },
+    },
+    evolution: {
+      stages: [
+        {
+          version: 'v0.1',
+          title: 'ZeroMQ + Protobuf Ingestion Pipeline',
+          timeline: '2025',
+          architecture: 'C++20 multi-node stream ingestion and frame alignment.',
+          outcome: 'Reliable transport and packet-loss instrumentation.',
+          keyLimitation: 'Lacked spatial correlation recovery.',
+        },
+        {
+          version: 'v0.5',
+          title: 'Dynamic Graph Attention + Kalman Fusion',
+          timeline: 'Prototype',
+          architecture: 'Spatial-temporal matrix imputation combined with Kalman priors.',
+          outcome: 'Achieved 99.4% packet recovery fidelity.',
+          keyLimitation: 'Validating scaling across larger heterogeneous sensor meshes.',
+        },
+      ],
+    },
+    lessons: {
+      engineeringLessons: [
+        'Explicit missingness masks are essential so models never confuse zero-filled drops with zero-valued signals.',
+      ],
+      systemsLessons: [
+        'Protobuf framing over ZeroMQ cleanly isolates transport serialization from inference kernels.',
+      ],
+    },
+    future: {
+      upcomingMilestones: [
+        'Benchmarking decentralized consensus recovery across partitioned edge clusters.',
+      ],
+      openResearchQuestions: [
+        'How can uncertainty bounds from imputed telemetry propagate directly into downstream RL safety shields?',
+      ],
+    },
+  },
 };
 
 export const ALL_PROJECTS: ProjectCaseStudy[] = [

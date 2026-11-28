@@ -55,18 +55,18 @@ export default function AdctmProjectPage() {
   return (
     <article className="min-h-screen bg-bg text-fg">
       {/* Top Back Navigation Bar */}
-      <div className="border-b border-white/10 bg-bg/80 backdrop-blur-md sticky top-0 z-40">
+      <div className="border-b border-line bg-bg/90 backdrop-blur-md sticky top-[62px] sm:top-[66px] z-30">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between text-xs font-mono">
           <Link
             href="/work"
-            className="flex items-center gap-2 text-white/60 hover:text-white transition-colors"
+            className="flex items-center gap-2 text-fg-soft hover:text-accent transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>BACK TO WORK</span>
           </Link>
 
           <div className="flex items-center gap-3">
-            <span className="text-white/40 hidden sm:inline">ADCTM // AUTONOMOUS THERMAL CONTROL</span>
+            <span className="text-fg-muted hidden sm:inline">ADCTM // AUTONOMOUS THERMAL CONTROL</span>
             <span className="text-accent">LIVE DEMO</span>
           </div>
         </div>

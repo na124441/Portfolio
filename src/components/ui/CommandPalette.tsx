@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import {
   Search,
   X,
-  ArrowRight,
   Terminal,
   Cpu,
   Layers,
@@ -32,15 +31,15 @@ export interface SearchItem {
 }
 
 const STATIC_NAV_ITEMS: SearchItem[] = [
-  { id: 'nav-home', title: 'Command Center', subtitle: 'Personal Tech Hub Homepage', category: 'Navigation', href: '/', icon: Terminal },
-  { id: 'nav-work', title: 'Systems Portfolio', subtitle: 'Engineered Systems & Quantitative Benchmarks', category: 'Navigation', href: '/work', icon: Cpu },
-  { id: 'nav-lab', title: 'The Laboratory', subtitle: 'Empirical Sweeps & Research Prototypes', category: 'Navigation', href: '/lab', icon: FlaskConical },
-  { id: 'nav-bytelogic', title: 'ByteLogic Platform', subtitle: 'Interactive 3D Manifolds & Computer Science Textbooks', category: 'Navigation', href: '/bytelogic', icon: Sparkles },
-  { id: 'nav-build', title: 'Build & Initiatives', subtitle: 'MINDLITE, Omnix Engine, Attack On Code & Last Transistor', category: 'Navigation', href: '/build', icon: Layers },
-  { id: 'nav-writing', title: 'Writing & Build Log', subtitle: 'Chronological Technical Journal & Architecture Decisions', category: 'Navigation', href: '/writing', icon: FileText },
-  { id: 'nav-now', title: 'Now', subtitle: 'Current Vectors & Operational Focus', category: 'Navigation', href: '/now', icon: Compass },
+  { id: 'nav-home', title: 'Overview', subtitle: 'Engineering Headquarters & Flagship Index', category: 'Navigation', href: '/', icon: Terminal },
+  { id: 'nav-work', title: 'Engineering Systems', subtitle: 'Flagship Case Studies & Quantitative Benchmarks', category: 'Navigation', href: '/work', icon: Cpu },
+  { id: 'nav-lab', title: 'The Laboratory', subtitle: 'Empirical Sweeps & Interactive Sandboxes', category: 'Navigation', href: '/lab', icon: FlaskConical },
+  { id: 'nav-bytelogic', title: 'ByteLogic Platform', subtitle: 'Interactive Manifolds & Computer Science Textbooks', category: 'Navigation', href: '/bytelogic', icon: Sparkles },
+  { id: 'nav-build', title: 'Currently Building', subtitle: 'MINDLITE, Omnix Engine, Attack On Code & Last Transistor', category: 'Navigation', href: '/build', icon: Layers },
+  { id: 'nav-writing', title: 'Writing & Build Log', subtitle: 'Chronological Technical Journal & Research Reports', category: 'Navigation', href: '/writing', icon: FileText },
+  { id: 'nav-now', title: 'Current Focus', subtitle: 'Operational Vectors & Active Explorations', category: 'Navigation', href: '/now', icon: Compass },
   { id: 'nav-about', title: 'About & Lineage', subtitle: 'Engineering Philosophy & Trajectory', category: 'Navigation', href: '/about', icon: BookOpen },
-  { id: 'nav-contact', title: 'Contact Coordinates', subtitle: 'Direct Channels & Transmission Terminal', category: 'Navigation', href: '/contact', icon: Terminal },
+  { id: 'nav-contact', title: 'Contact Coordinates', subtitle: 'Direct Channels & Inquiry Form', category: 'Navigation', href: '/contact', icon: Terminal },
 ];
 
 export const CommandPalette: React.FC<{
@@ -52,7 +51,6 @@ export const CommandPalette: React.FC<{
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Build searchable index from all datasets
   const allSearchableItems: SearchItem[] = [
     ...STATIC_NAV_ITEMS,
     ...ALL_PROJECTS.map((p) => ({
@@ -100,22 +98,20 @@ export const CommandPalette: React.FC<{
         );
       }).slice(0, 10);
 
-  // Focus input on open
   useEffect(() => {
     if (isOpen) {
       setQuery('');
       setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
+      setTimeout(() => inputRef.current?.focus(), 40);
       document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     };
   }, [isOpen]);
 
-  // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
@@ -150,15 +146,14 @@ export const CommandPalette: React.FC<{
       role="dialog"
       aria-modal="true"
       aria-label="Command Palette"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-bg/85 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-bg border border-accent/40 shadow-[0_0_50px_rgba(0,0,0,0.9),0_0_20px_var(--accent-glow)] corner-brackets overflow-hidden font-sans flex flex-col"
+        className="w-full max-w-2xl bg-bg-2 border border-line-strong shadow-[0_24px_60px_rgba(0,0,0,0.75)] corner-brackets overflow-hidden font-sans flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-line bg-surface-soft">
+        <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-line bg-surface">
           <Search className="w-4 h-4 text-accent shrink-0" />
           <input
             ref={inputRef}
@@ -168,32 +163,33 @@ export const CommandPalette: React.FC<{
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Search projects, experiments, initiatives, build logs, or commands..."
+            placeholder="Search projects, experiments, initiatives, build logs..."
+            aria-label="Search site index"
             className="flex-1 bg-transparent border-none outline-none text-sm text-fg placeholder:text-fg-muted font-mono"
           />
           {query && (
             <button
+              type="button"
               onClick={() => setQuery('')}
-              className="text-fg-muted hover:text-fg p-1 text-xs"
+              className="text-fg-muted hover:text-fg p-1 text-xs cursor-pointer"
               aria-label="Clear query"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           )}
-          <kbd className="hidden sm:inline-block px-1.5 py-0.5 font-mono text-[10px] uppercase text-fg-muted bg-surface-soft border border-line">
+          <kbd className="hidden sm:inline-block px-1.5 py-0.5 font-mono text-[10px] uppercase text-fg-muted bg-bg-2 border border-line">
             ESC
           </kbd>
         </div>
 
-        {/* Results List */}
-        <div className="max-h-[380px] overflow-y-auto divide-y divide-line/40 p-2">
+        <div className="max-h-[380px] overflow-y-auto divide-y divide-line p-2">
           {filteredItems.length === 0 ? (
             <div className="p-8 text-center space-y-2">
               <p className="font-mono text-xs text-fg-muted">
-                No matching telemetry found for "{query}".
+                No matching index records found for &quot;{query}&quot;.
               </p>
               <p className="font-sans text-xs text-fg-muted">
-                Try searching for "ADCTM", "Vulkan", "MINDLITE", "Voronoi", or "Lab".
+                Try searching for &quot;ADCTM&quot;, &quot;Vulkan&quot;, &quot;MINDLITE&quot;, &quot;Spacecraft&quot;, or &quot;Lab&quot;.
               </p>
             </div>
           ) : (
@@ -202,34 +198,35 @@ export const CommandPalette: React.FC<{
               const isSelected = selectedIndex === idx;
 
               return (
-                <div
+                <button
                   key={item.id}
+                  type="button"
                   onClick={() => {
                     onClose();
                     router.push(item.href);
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={cn(
-                    'p-3 sm:px-4 sm:py-3 rounded-none flex items-center justify-between gap-3 cursor-pointer transition-colors',
+                    'w-full text-left p-3 sm:px-4 sm:py-3 flex items-center justify-between gap-3 cursor-pointer transition-colors border-l-2',
                     isSelected
-                      ? 'bg-surface border-l-2 border-accent'
-                      : 'hover:bg-surface-soft border-l-2 border-transparent'
+                      ? 'bg-surface border-accent'
+                      : 'hover:bg-surface/60 border-transparent'
                   )}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
                       className={cn(
-                        'w-7 h-7 rounded-sm border flex items-center justify-center shrink-0',
+                        'w-7 h-7 border flex items-center justify-center shrink-0',
                         isSelected
-                          ? 'border-accent/60 bg-accent-soft text-accent'
-                          : 'border-line bg-surface-soft text-fg-muted'
+                          ? 'border-accent-line bg-accent-soft text-accent'
+                          : 'border-line bg-bg text-fg-muted'
                       )}
                     >
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-display text-sm font-bold text-fg truncate">
+                        <span className="font-display text-sm font-semibold text-fg truncate">
                           {item.title}
                         </span>
                         <span className="font-mono text-[10px] uppercase tracking-wider text-accent shrink-0">
@@ -248,20 +245,19 @@ export const CommandPalette: React.FC<{
                       <CornerDownLeft className="w-3 h-3 text-accent" />
                     </div>
                   )}
-                </div>
+                </button>
               );
             })
           )}
         </div>
 
-        {/* Footer info */}
-        <div className="px-4 py-2 bg-bg/90 border-t border-line flex items-center justify-between font-mono text-[10px] text-fg-muted">
+        <div className="px-4 py-2 bg-bg border-t border-line flex items-center justify-between font-mono text-[10px] text-fg-muted">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
-            <span>↵ Select</span>
+            <span>↵ Open</span>
             <span>ESC Close</span>
           </div>
-          <span className="text-accent">Global Hub Palette</span>
+          <span className="text-accent">Index Palette</span>
         </div>
       </div>
     </div>

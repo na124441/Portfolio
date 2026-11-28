@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Comfortaa, Inter, JetBrains_Mono } from 'next/font/google';
+import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const comfortaa = Comfortaa({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-comfortaa',
-  weight: ['400', '600', '700'],
+  variable: '--font-space-grotesk',
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-export const viewport: Viewport = { themeColor: '#010a0b' };
+export const viewport: Viewport = { themeColor: '#080B12' };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nayantsrivastava.in'),
@@ -77,8 +77,8 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="site"
-      className={`${comfortaa.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
-      style={{ '--font-display-face': 'var(--font-comfortaa)' } as React.CSSProperties}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
+      style={{ '--font-display-face': 'var(--font-space-grotesk)' } as React.CSSProperties}
     >
       <body className="min-h-dvh bg-bg font-sans text-fg">
         <div className="site-backdrop" aria-hidden />

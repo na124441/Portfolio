@@ -28,16 +28,15 @@ export const AdctmStackAndCta: React.FC = () => {
   return (
     <section id="open-source" className="py-16">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        {/* Engineering Stack Breakdown */}
         <div className="mb-14">
           <div className="flex items-center gap-2 mb-1">
-            <span className="font-mono text-xs text-[#dfb15b]">SECTION 09</span>
-            <span className="text-white/30 font-mono text-xs">·</span>
-            <span className="font-mono text-xs uppercase tracking-wider text-white/50">
+            <span className="font-mono text-xs text-accent">SECTION 09</span>
+            <span className="text-fg-muted font-mono text-xs">·</span>
+            <span className="font-mono text-xs uppercase tracking-wider text-fg-muted">
               SYSTEM FOUNDATIONS
             </span>
           </div>
-          <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#feffff] mb-6">
+          <h3 className="font-display text-2xl sm:text-3xl font-bold text-fg mb-6">
             Production Engineering Stack
           </h3>
 
@@ -45,28 +44,25 @@ export const AdctmStackAndCta: React.FC = () => {
             {STACK_ITEMS.map((item) => (
               <div
                 key={item.name}
-                className="p-4 border border-white/10 bg-white/[0.01] hover:border-white/20 transition-colors flex flex-col justify-between"
+                className="p-4 border border-line bg-bg-2 hover:border-line-strong transition-colors flex flex-col justify-between"
               >
-                <div className="font-bold text-[#feffff] text-sm mb-1">{item.name}</div>
-                <p className="font-sans text-xs text-white/60 leading-relaxed">{item.role}</p>
+                <div className="font-bold text-fg text-sm mb-1">{item.name}</div>
+                <p className="font-sans text-xs text-fg-soft leading-relaxed">{item.role}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* ========================================================================= */}
-        {/* REPRODUCIBILITY & CLI COMMANDS */}
-        {/* ========================================================================= */}
-        <div className="p-6 sm:p-8 border border-white/15 bg-[#010a0b] relative overflow-hidden mb-8">
+        <div className="p-6 sm:p-8 border border-line-strong bg-bg-2 relative overflow-hidden mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <Terminal className="w-4 h-4 text-[#dfb15b]" />
-                <span className="font-mono text-xs uppercase tracking-widest text-[#dfb15b]">
-                  REPRODUCIBILITY & CLI
+                <Terminal className="w-4 h-4 text-accent" />
+                <span className="font-mono text-xs uppercase tracking-widest text-accent">
+                  REPRODUCIBILITY &amp; CLI
                 </span>
               </div>
-              <h4 className="font-display text-xl font-bold text-[#feffff]">
+              <h4 className="font-display text-xl font-bold text-fg">
                 Run the Benchmark on Your Own Machine
               </h4>
             </div>
@@ -76,12 +72,11 @@ export const AdctmStackAndCta: React.FC = () => {
             </Badge>
           </div>
 
-          <p className="font-sans text-xs sm:text-sm text-white/70 max-w-2xl leading-relaxed mb-6">
-            ADCTM is packaged under <code className="text-[#dfb15b] font-mono">src/adctm</code> and includes
+          <p className="font-sans text-xs sm:text-sm text-fg-soft max-w-2xl leading-relaxed mb-6">
+            ADCTM is packaged under <code className="text-accent font-mono">src/adctm</code> and includes
             an automated 91-test pytest regression suite locking down all numerical ground truths.
           </p>
 
-          {/* Terminal Command Snippets */}
           <div className="space-y-3 font-mono text-xs">
             {[
               {
@@ -100,15 +95,16 @@ export const AdctmStackAndCta: React.FC = () => {
                 cmd: 'pytest tests/test_canonical_benchmark_regression.py',
               },
             ].map((snippet) => (
-              <div key={snippet.id} className="p-3 bg-black/60 border border-white/10 rounded-none">
-                <div className="text-[10px] text-white/40 mb-1.5">{snippet.label}</div>
+              <div key={snippet.id} className="p-3 bg-bg border border-line">
+                <div className="text-[10px] text-fg-muted mb-1.5">{snippet.label}</div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[#dfb15b] select-all font-semibold break-all">
+                  <span className="text-accent select-all font-semibold break-all">
                     $ {snippet.cmd}
                   </span>
                   <button
+                    type="button"
                     onClick={() => copyToClipboard(snippet.cmd, snippet.id)}
-                    className="p-1 text-white/40 hover:text-white transition-colors"
+                    className="p-1 text-fg-muted hover:text-fg transition-colors cursor-pointer"
                     title="Copy command"
                   >
                     {copiedCmd === snippet.id ? (
@@ -123,16 +119,15 @@ export const AdctmStackAndCta: React.FC = () => {
           </div>
         </div>
 
-        {/* Open-Source Final Call to Action */}
-        <div className="p-6 sm:p-8 border border-white/10 bg-white/[0.02] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 border border-line bg-bg-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#dfb15b] block mb-1">
+            <span className="font-mono text-xs uppercase tracking-widest text-accent block mb-1">
               OPEN SOURCE REPOSITORY
             </span>
-            <h4 className="font-display text-lg font-bold text-[#feffff] mb-1">
+            <h4 className="font-display text-lg font-bold text-fg mb-1">
               Inspect the Full Implementation on GitHub
             </h4>
-            <p className="font-sans text-xs text-white/60 max-w-lg leading-relaxed">
+            <p className="font-sans text-xs text-fg-soft max-w-lg leading-relaxed">
               Explore the environment dynamics, controller implementations, benchmark runner,
               and Docker containerization. Distributed under the MIT License.
             </p>

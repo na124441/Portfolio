@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ChevronDown } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 interface CaseStudyFlightDeckHudProps {
   projectTitle: string;
@@ -23,7 +23,6 @@ const SECTIONS = [
 
 export const CaseStudyFlightDeckHud: React.FC<CaseStudyFlightDeckHudProps> = ({
   projectTitle,
-  projectSlug,
   tier,
   status,
 }) => {
@@ -38,12 +37,11 @@ export const CaseStudyFlightDeckHud: React.FC<CaseStudyFlightDeckHudProps> = ({
         setScrollProgress(progress);
       }
 
-      // Track active section
       for (const section of SECTIONS) {
         const el = document.getElementById(section.id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 140 && rect.bottom >= 140) {
+          if (rect.top <= 160 && rect.bottom >= 140) {
             setActiveSection(section.id);
             break;
           }
@@ -58,33 +56,34 @@ export const CaseStudyFlightDeckHud: React.FC<CaseStudyFlightDeckHudProps> = ({
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
     }
   };
 
   return (
-    <div className="border-b border-white/10 bg-[#010a0b]/85 backdrop-blur-md sticky top-[61px] z-30 transition-all">
+    <div className="border-b border-line bg-bg/90 backdrop-blur-md sticky top-[62px] sm:top-[66px] z-30 transition-colors">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 font-mono text-xs">
-        {/* Left: Return Anchor */}
         <Link
           href="/work"
-          className="flex items-center gap-2 text-white/70 hover:text-[#dfb15b] transition-colors flex-shrink-0"
+          className="flex items-center gap-2 text-fg-soft hover:text-accent transition-colors flex-shrink-0"
+          aria-label={`Return to Systems Portfolio from ${projectTitle}`}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">RETURN TO SYSTEMS</span>
           <span className="sm:hidden">SYSTEMS</span>
         </Link>
 
-        {/* Center: Section Anchor Jumpers (Desktop/Tablet) */}
         <div className="hidden md:flex items-center gap-1.5 overflow-x-auto py-0.5">
           {SECTIONS.map((sec) => (
             <button
               key={sec.id}
+              type="button"
               onClick={() => scrollTo(sec.id)}
-              className={`px-2 py-0.5 text-[10px] tracking-wider transition-colors ${
+              className={`px-2 py-0.5 text-[10px] tracking-wider transition-colors cursor-pointer ${
                 activeSection === sec.id
-                  ? 'bg-[#dfb15b]/15 text-[#dfb15b] border border-[#dfb15b]/30'
-                  : 'text-white/50 hover:text-white/80 border border-transparent'
+                  ? 'bg-accent-soft text-accent border border-accent-line font-semibold'
+                  : 'text-fg-muted hover:text-fg border border-transparent'
               }`}
             >
               {sec.label}
@@ -92,22 +91,20 @@ export const CaseStudyFlightDeckHud: React.FC<CaseStudyFlightDeckHudProps> = ({
           ))}
         </div>
 
-        {/* Right: Tier & Telemetry Status */}
         <div className="flex items-center gap-2.5 flex-shrink-0">
-          <span className="px-2 py-0.5 bg-[#dfb15b]/10 border border-[#dfb15b]/30 text-[#dfb15b] text-[10px] font-bold">
+          <span className="px-2 py-0.5 bg-accent-soft border border-accent-line text-accent text-[10px] font-bold">
             TIER {tier}
           </span>
-          <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-white/70">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] inline-block" />
+          <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-fg-soft">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
             <span>{status}</span>
           </div>
         </div>
       </div>
 
-      {/* Reading Scroll Progress Bar */}
-      <div className="w-full h-[2px] bg-white/5 relative overflow-hidden">
+      <div className="w-full h-[2px] bg-line relative overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-[#d4af37] to-[#dfb15b] transition-all duration-75"
+          className="h-full bg-accent transition-all duration-75"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>

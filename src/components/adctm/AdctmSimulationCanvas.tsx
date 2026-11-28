@@ -153,11 +153,11 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
 
   // Color mapper for thermal temperature
   const getTempColor = (t: number) => {
-    if (t > SAFE_TEMP) return '#ef4444'; // Critical red
-    if (t > SAFE_TEMP - 3) return '#f97316'; // Warning orange
-    if (t > TARGET_TEMP + 1.5) return '#dfb15b'; // Above deadband gold
-    if (t < TARGET_TEMP - 3.0) return '#06b6d4'; // Overcooled cyan
-    return '#10b981'; // Optimal deadband emerald
+    if (t > SAFE_TEMP) return '#F87171';
+    if (t > SAFE_TEMP - 3) return '#F59E0B';
+    if (t > TARGET_TEMP + 1.5) return '#70B7FF';
+    if (t < TARGET_TEMP - 3.0) return '#38BDF8';
+    return '#34D399';
   };
 
   return (
@@ -167,20 +167,20 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="font-mono text-xs text-[#dfb15b]">SECTION 02</span>
+              <span className="font-mono text-xs text-[#70B7FF]">SECTION 02</span>
               <span className="text-white/30 font-mono text-xs">·</span>
               <span className="font-mono text-xs uppercase tracking-wider text-white/50">
                 CLOSED-LOOP INSTRUMENTATION
               </span>
             </div>
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#feffff]">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F7FC]">
               Interactive Thermal Simulation
             </h3>
           </div>
 
           {/* Engine Status Banner */}
           <div className="flex items-center gap-2 font-mono text-xs px-3 py-1.5 border border-white/10 bg-white/[0.02]">
-            <Radio className={`w-3.5 h-3.5 ${liveMode ? 'text-emerald-400 animate-pulse' : 'text-[#dfb15b]'}`} />
+            <Radio className={`w-3.5 h-3.5 ${liveMode ? 'text-emerald-400 animate-pulse' : 'text-[#70B7FF]'}`} />
             <span className="text-white/80">
               {liveMode ? 'Live Python Simulation Runtime' : 'Precomputed Canonical Run'}
             </span>
@@ -193,7 +193,7 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
         {/* ========================================================================= */}
         {/* MAIN SIMULATION INSTRUMENTATION PANEL */}
         {/* ========================================================================= */}
-        <div className="border border-white/15 bg-[#010a0b] overflow-hidden shadow-2xl">
+        <div className="border border-white/15 bg-[#080B12] overflow-hidden shadow-2xl">
           {/* Top Instrumentation Bar */}
           <div className="p-4 sm:p-5 border-b border-white/10 bg-white/[0.02] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
             <div className="flex items-center gap-4">
@@ -206,7 +206,7 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
               <div className="h-6 w-px bg-white/10" />
               <div>
                 <span className="text-white/40 block text-[10px] uppercase">Target Setpoint</span>
-                <span className="text-[#dfb15b] font-bold text-sm">{TARGET_TEMP.toFixed(1)}°C</span>
+                <span className="text-[#70B7FF] font-bold text-sm">{TARGET_TEMP.toFixed(1)}°C</span>
               </div>
               <div className="h-6 w-px bg-white/10" />
               <div>
@@ -314,11 +314,11 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
                       <div>
                         <div className="flex justify-between text-white/60 text-[10px] mb-1">
                           <span>Workload</span>
-                          <span className="text-[#dfb15b]">{(workload * 100).toFixed(0)}%</span>
+                          <span className="text-[#70B7FF]">{(workload * 100).toFixed(0)}%</span>
                         </div>
                         <div className="w-full h-1.5 bg-white/10 rounded-none overflow-hidden">
                           <div
-                            className="h-full bg-[#dfb15b] transition-all duration-200"
+                            className="h-full bg-[#70B7FF] transition-all duration-200"
                             style={{ width: `${Math.min(100, Math.max(0, workload * 100))}%` }}
                           />
                         </div>
@@ -343,20 +343,20 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
                   setIsPlaying(false);
                   setCurrentStepIndex(Number(e.target.value));
                 }}
-                className="w-full h-1.5 bg-white/10 accent-[#dfb15b] cursor-pointer"
+                className="w-full h-1.5 bg-white/10 accent-[#70B7FF] cursor-pointer"
               />
               <span className="font-mono text-[10px] text-white/40 w-12 text-right">t = {steps.length - 1}</span>
             </div>
           </div>
 
           {/* Bottom Controls Deck */}
-          <div className="p-4 sm:p-5 border-t border-white/10 bg-[#010a0b] flex flex-wrap items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 border-t border-white/10 bg-[#080B12] flex flex-wrap items-center justify-between gap-4">
             {/* Playback Actions */}
             <div className="flex items-center gap-2">
               <button
                 onClick={handleStepForward}
                 disabled={currentStepIndex >= steps.length - 1}
-                className="px-3.5 py-2 font-mono text-xs font-bold bg-[#d4af37] text-black hover:bg-[#edd899] active:bg-[#c5a059] transition-all flex items-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed shadow-[0_0_12px_rgba(212,175,55,0.3)]"
+                className="px-3.5 py-2 font-mono text-xs font-bold bg-[#70B7FF] text-black hover:bg-[#A8D4FF] active:bg-[#5AA3EC] transition-all flex items-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed shadow-[0_0_12px_rgba(112,183,255,0.3)]"
                 title="Advance single time step on the Python control engine"
               >
                 <StepForward className="w-3.5 h-3.5 fill-current" />
@@ -369,12 +369,12 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
               >
                 {isPlaying ? (
                   <>
-                    <Pause className="w-3.5 h-3.5 fill-current text-[#dfb15b]" />
+                    <Pause className="w-3.5 h-3.5 fill-current text-[#70B7FF]" />
                     <span>Pause</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-3.5 h-3.5 fill-current text-[#dfb15b]" />
+                    <Play className="w-3.5 h-3.5 fill-current text-[#70B7FF]" />
                     <span>Run</span>
                   </>
                 )}
@@ -397,7 +397,7 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
                     onClick={() => setPlaybackSpeed(spd)}
                     className={`px-1.5 py-0.5 border ${
                       playbackSpeed === spd
-                        ? 'border-[#dfb15b] text-[#dfb15b] bg-[#dfb15b]/10'
+                        ? 'border-[#70B7FF] text-[#70B7FF] bg-[#70B7FF]/10'
                         : 'border-white/10 text-white/40 hover:text-white/70'
                     }`}
                   >
@@ -423,7 +423,7 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
                       onClick={() => onControllerChange(ctrl.id)}
                       className={`px-2.5 py-1 font-mono text-xs transition-all ${
                         selectedController === ctrl.id
-                          ? 'bg-[#d4af37]/20 text-[#dfb15b] border-b-2 border-[#d4af37] font-semibold'
+                          ? 'bg-[#70B7FF]/20 text-[#70B7FF] border-b-2 border-[#70B7FF] font-semibold'
                           : 'text-white/60 hover:text-white hover:bg-white/5'
                       }`}
                     >
@@ -439,7 +439,7 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
                 <select
                   value={task}
                   onChange={(e) => setTask(e.target.value as 'medium' | 'easy' | 'hard')}
-                  className="bg-[#010a0b] border border-white/15 text-white/80 font-mono text-xs px-2 py-1 outline-none focus:border-[#dfb15b]"
+                  className="bg-[#080B12] border border-white/15 text-white/80 font-mono text-xs px-2 py-1 outline-none focus:border-[#70B7FF]"
                 >
                   <option value="medium">Medium (5-Zone, Canonical)</option>
                   <option value="easy">Easy (3-Zone)</option>

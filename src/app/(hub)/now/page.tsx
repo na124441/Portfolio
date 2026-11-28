@@ -1,105 +1,117 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { NOW_FOCUS, CURRENT_PROJECTS } from '@/data/portfolio';
+import { BUILD_LOG_ENTRIES } from '@/data/build-log';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Now — Nayant Srivastava',
   description: 'What Nayant Srivastava is currently building, learning, exploring, and thinking about.',
 };
 
-const STATUS_COLORS: Record<string, string> = {
-  Active: 'bg-[#22c55e] shadow-[0_0_8px_rgba(34,197,94,0.6)]',
-  Development: 'bg-[#f59e0b] shadow-[0_0_8px_rgba(245,158,11,0.6)]',
-  Building: 'bg-[#06b6d4] shadow-[0_0_8px_rgba(6,182,212,0.6)]',
-  'Long-term': 'bg-[#a855f7] shadow-[0_0_8px_rgba(168,85,247,0.6)]',
-  Community: 'bg-[#22c55e] shadow-[0_0_8px_rgba(34,197,94,0.6)]',
+const STATUS_DOT: Record<string, string> = {
+  Active: 'bg-[#34D399]',
+  Development: 'bg-accent',
+  Building: 'bg-accent',
+  'Long-term': 'bg-[#94A3B8]',
+  Community: 'bg-[#34D399]',
 };
 
 export default function NowPage() {
+  const latestLogDate = BUILD_LOG_ENTRIES[0]?.date;
+
   return (
-    <div className="pt-28 sm:pt-32 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="pt-28 sm:pt-32 pb-20 sm:pb-28 max-w-5xl mx-auto px-4 sm:px-6">
       <SectionHeader
         number="01"
-        tag="Current Vector // Live State"
+        tag="Current Vector // Operational Focus"
         title="Now"
-        subtitle="A public record of active vectors, operational focus, current study domains, and technical priorities."
+        subtitle="A public record of active engineering vectors, ongoing learning focus, and technical priorities."
       />
 
-      <div className="space-y-8">
-        {/* Building Section */}
-        <div className="glass-panel corner-brackets p-6 sm:p-8 space-y-6">
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#22c55e] shadow-[0_0_8px_rgba(34,197,94,0.7)]" />
-              <h2 className="font-display text-lg font-bold text-fg">
-                Currently Building
-              </h2>
-            </div>
-            <span className="font-mono text-xs uppercase tracking-wider text-accent">
-              Active Initiatives
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {CURRENT_PROJECTS.map((project) => (
-              <div
-                key={project.name}
-                className="p-4 border border-white/10 bg-white/[0.02] flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-white/50">
-                      {project.category}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${STATUS_COLORS[project.status] || 'bg-[#22c55e]'}`}
-                      />
-                      <span className="font-mono text-[10px] text-white/40">
-                        {project.status}
-                      </span>
-                    </span>
-                  </div>
-                  <h3 className="font-display text-base font-bold text-fg mb-1">
-                    {project.name}
-                  </h3>
-                  <p className="font-sans text-xs text-white/70 leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Dynamic Focus Areas from NOW_FOCUS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="space-y-10">
+        {/* Dynamic Focus Ledger */}
+        <div className="bg-bg-2 border border-line rounded-[3px] divide-y divide-line">
           {NOW_FOCUS.map((item, idx) => (
             <div
               key={item.key}
-              className={`p-6 glass-panel corner-brackets space-y-3 ${
-                idx === NOW_FOCUS.length - 1 && NOW_FOCUS.length % 2 !== 0 ? 'md:col-span-2' : ''
-              }`}
+              className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-surface/40 transition-colors"
             >
-              <div className="flex items-center justify-between border-b border-white/5 pb-2">
-                <span className="font-mono text-xs font-semibold text-accent uppercase tracking-wider">
-                  // {item.label}
-                </span>
-                <span className="font-mono text-[10px] text-white/40">
-                  VECTOR 0{idx + 1}
-                </span>
+              <div className="md:col-span-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-fg">
+                <span className="text-fg-muted">0{idx + 1}</span>
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    idx === 0 ? 'bg-accent animate-signal-pulse' : 'bg-accent/60'
+                  }`}
+                />
+                <span className="text-accent font-semibold">{item.label}</span>
               </div>
-              <p className="font-sans text-sm text-white/80 leading-relaxed">
+
+              <div className="md:col-span-7 text-sm text-fg-soft leading-relaxed">
                 {item.description}
-              </p>
+              </div>
+
+              <div className="md:col-span-2 md:text-right font-mono text-[10px] uppercase tracking-wider text-fg-muted">
+                {idx === 0 && latestLogDate ? `Log: ${latestLogDate}` : item.key.replace('_', ' ')}
+              </div>
             </div>
           ))}
         </div>
 
+        {/* Currently Building Summary */}
+        <div className="bg-bg-2 border border-line rounded-[3px] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2 h-2 rounded-full bg-accent animate-signal-pulse" />
+              <h2 className="font-display text-lg font-bold text-fg">
+                Currently Building Index
+              </h2>
+            </div>
+            <Link
+              href="/build"
+              className="font-mono text-xs uppercase tracking-wider text-accent hover:text-fg inline-flex items-center gap-1 transition-colors"
+            >
+              <span>Inspect Build Log</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {CURRENT_PROJECTS.map((project) => (
+              <Link
+                key={project.name}
+                href={project.href}
+                className="p-4 border border-line bg-bg hover:border-line-strong rounded-[2px] flex flex-col justify-between transition-colors group"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
+                      {project.category}
+                    </span>
+                    <span className="flex items-center gap-1.5 font-mono text-[10px] text-fg-soft">
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${STATUS_DOT[project.status] || 'bg-accent'}`}
+                      />
+                      {project.status}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-base font-bold text-fg group-hover:text-accent transition-colors mb-1">
+                    {project.name}
+                  </h3>
+                  <p className="font-sans text-xs text-fg-soft leading-relaxed">
+                    {project.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* Footer Note */}
-        <div className="p-4 border border-white/10 bg-white/[0.01] flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-white/50">
-          <div>Updated periodically — inspired by Derek Sivers' /now page concept.</div>
+        <div className="p-4 border border-line bg-bg-2/50 rounded-[2px] flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-fg-muted">
+          <div>Inspired by Derek Sivers&apos; /now page format.</div>
           <div className="text-accent">Greater Noida, India</div>
         </div>
       </div>

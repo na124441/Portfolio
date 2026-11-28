@@ -19,33 +19,33 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   return (
     <div
       className={cn(
-        'p-5 transition-all duration-200 glass-panel relative overflow-hidden group',
+        'p-5 transition-colors duration-200 bg-bg-2 border relative overflow-hidden group',
         highlight
-          ? 'border-[#d4af37]/45 hover:border-[#d4af37] shadow-[0_0_24px_rgba(212,175,55,0.1)]'
-          : 'hover:border-white/20',
+          ? 'border-accent-line hover:border-accent'
+          : 'border-line hover:border-line-strong',
         className
       )}
     >
       {highlight && (
-        <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#d4af37] shadow-[0_0_10px_rgba(212,175,55,0.8)]" />
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-accent" aria-hidden="true" />
       )}
-      <div className="text-[11px] font-mono uppercase tracking-widest text-white/50 mb-2 flex items-center justify-between">
+      <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-fg-muted mb-2.5 flex items-center justify-between gap-2">
         <span>{label}</span>
         {highlight && (
-          <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]/80 group-hover:bg-[#dfb15b] transition-colors" />
+          <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
         )}
       </div>
       <div
         className={cn(
-          'font-mono text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums',
-          highlight ? 'text-metallic-gold' : 'text-[#feffff]'
+          'font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums',
+          highlight ? 'text-accent' : 'text-fg'
         )}
       >
         {value}
       </div>
       {subtext && (
-        <div className="text-xs text-white/60 font-mono mt-2.5 flex items-center gap-1.5">
-          <span className="w-1 h-1 rounded-full bg-[#d4af37]/60 inline-block" />
+        <div className="text-[11px] text-fg-soft font-mono mt-2.5 flex items-center gap-1.5">
+          <span className="w-1 h-1 bg-accent/60 inline-block shrink-0" aria-hidden="true" />
           <span>{subtext}</span>
         </div>
       )}

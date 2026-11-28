@@ -1,208 +1,434 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { PORTFOLIO_METADATA } from '@/data/portfolio';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Button } from '@/components/ui/Button';
-import { Mail, Send, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
-import { motion, useReducedMotion } from 'framer-motion';
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  Check,
+  CheckCircle2,
+  Copy,
+  Mail,
+  Send,
+} from 'lucide-react';
 
-export const ContactSection: React.FC = () => {
-  const shouldReduceMotion = useReducedMotion();
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
+interface ContactSectionProps {
+  isStandalonePage?: boolean;
+}
 
-  const handleSubmit = (e: React.FormEvent) => {
+type SubmissionState =
+  | { kind: 'idle' }
+  | { kind: 'submitting' }
+  | { kind: 'delivered'; transport: string }
+  | { kind: 'unconfigured'; reasonText: string; fallbackEmail: string }
+  | { kind: 'error'; errorText: string };
+
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  isStandalonePage = false,
+}) => {
+  const formId = useId();
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  });
+  const [submission, setSubmission] = useState<SubmissionState>({ kind: 'idle' });
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedDraft, setCopiedDraft] = useState(false);
+
+  const buildMailtoHref = () => {
+    const subjectLine = encodeURIComponent(
+      formData.subject.trim()
+        ? `${formData.subject.trim()} — from ${formData.name.trim() || 'Website Visitor'}`
+        : `Engineering Inquiry — from ${formData.name.trim() || 'Website Visitor'}`
+    );
+    const bodyText = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    return `mailto:${PORTFOLIO_METADATA.email}?subject=${subjectLine}&body=${bodyText}`;
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PORTFOLIO_METADATA.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const handleCopyDraft = async () => {
+    const draft = [
+      `To: ${PORTFOLIO_METADATA.email}`,
+      `From: ${formData.name} <${formData.email}>`,
+      `Subject: ${formData.subject || 'Engineering Inquiry'}`,
+      '',
+      formData.message,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopiedDraft(true);
+      setTimeout(() => setCopiedDraft(false), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setSubmission({
+        kind: 'error',
+        errorText: 'Please complete your name, email address, and message.',
+      });
+      return;
+    }
 
-    setStatus('submitting');
-    // Simulated client-side submission for v0.1 prototype
-    setTimeout(() => {
-      setStatus('submitted');
-    }, 800);
+    setSubmission({ kind: 'submitting' });
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject || undefined,
+          message: formData.message,
+        }),
+      });
+
+      const payload = (await response.json().catch(() => null)) as {
+        delivered?: boolean;
+        transport?: string;
+        reason?: string;
+        fallbackEmail?: string;
+        error?: string;
+      } | null;
+
+      if (response.ok && payload?.delivered) {
+        setSubmission({
+          kind: 'delivered',
+          transport: payload.transport || 'relay',
+        });
+        return;
+      }
+
+      if (payload?.reason === 'relay_unconfigured' || response.status === 503) {
+        setSubmission({
+          kind: 'unconfigured',
+          reasonText:
+            payload?.error ||
+            'Automated server mail relay is not configured on this deployment. Your message was not transmitted automatically.',
+          fallbackEmail: payload?.fallbackEmail || PORTFOLIO_METADATA.email,
+        });
+        return;
+      }
+
+      setSubmission({
+        kind: 'error',
+        errorText: payload?.error || 'Could not dispatch message. Please use direct email.',
+      });
+    } catch {
+      setSubmission({
+        kind: 'error',
+        errorText: 'Network error contacting dispatch endpoint. Please use direct email.',
+      });
+    }
   };
 
   const handleReset = () => {
-    setFormData({ name: '', email: '', message: '' });
-    setStatus('idle');
+    setFormData({ name: '', email: '', subject: '', message: '' });
+    setSubmission({ kind: 'idle' });
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+    <section
+      id="contact"
+      className={
+        isStandalonePage
+          ? 'pt-28 sm:pt-32 pb-20 sm:pb-28'
+          : 'py-20 sm:py-28 relative scroll-mt-16'
+      }
+    >
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeader
-          number="07"
-          tag="Channel // Contact"
-          title="Get In Touch"
-          subtitle="Direct contact channels for engineering inquiries, research collaborations, or technical opportunities."
+          number="06"
+          tag="Channel // Coordinates"
+          title="Initiate Technical Correspondence"
+          subtitle="Open for systems & AI research collaborations, engineering internships, architecture discussions, and ByteLogic feedback."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          {/* Direct channels */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3 }}
-            className="md:col-span-5 space-y-4"
-          >
-            <div className="p-6 glass-panel corner-brackets space-y-4">
-              <div className="font-mono text-xs uppercase tracking-widest text-accent">
-                Direct Coordinates
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Direct Verified Coordinates */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="p-6 bg-bg-2 border border-line rounded-[3px] space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-line">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent font-semibold">
+                  Direct Channels
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
+                  {PORTFOLIO_METADATA.location}
+                </span>
               </div>
 
-              <div className="space-y-3 font-mono text-xs">
+              {/* Direct Email with Copy action */}
+              <div className="p-3.5 border border-line bg-bg rounded-[2px] flex items-center justify-between gap-3">
                 <a
                   href={`mailto:${PORTFOLIO_METADATA.email}`}
-                  className="p-3 border border-line bg-surface-soft flex items-center justify-between text-fg-soft hover:text-accent hover:border-accent/40 transition-colors group"
+                  className="flex items-center gap-3 min-w-0 text-fg hover:text-accent transition-colors"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <Mail className="w-4 h-4 text-accent" />
-                    <span>{PORTFOLIO_METADATA.email}</span>
+                  <Mail className="w-4 h-4 text-accent flex-shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
+                      Direct Email
+                    </div>
+                    <div className="font-mono text-xs sm:text-sm truncate">
+                      {PORTFOLIO_METADATA.email}
+                    </div>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition-opacity" />
                 </a>
-
-                <a
-                  href={PORTFOLIO_METADATA.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 border border-line bg-surface-soft flex items-center justify-between text-fg-soft hover:text-accent hover:border-accent/40 transition-colors group"
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="flex-shrink-0 p-2 border border-line hover:border-accent-line rounded-[2px] text-fg-muted hover:text-accent transition-colors cursor-pointer"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <GithubIcon size={16} className="text-accent" />
-                    <span>github.com/nayantsrivastava</span>
-                  </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition-opacity" />
-                </a>
-
-                <a
-                  href={PORTFOLIO_METADATA.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 border border-line bg-surface-soft flex items-center justify-between text-fg-soft hover:text-accent hover:border-accent/40 transition-colors group"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <LinkedinIcon size={16} className="text-accent" />
-                    <span>linkedin.com/in/nayantsrivastava</span>
-                  </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition-opacity" />
-                </a>
+                  {copiedEmail ? (
+                    <Check className="w-3.5 h-3.5 text-[#34D399]" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                </button>
               </div>
 
-              <div className="pt-2 text-[11px] font-mono text-fg-muted leading-relaxed border-t border-line">
-                Typical response latency: &lt; 24h for technical & recruitment inquiries.
+              {/* GitHub */}
+              <a
+                href={PORTFOLIO_METADATA.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 border border-line bg-bg hover:border-accent-line rounded-[2px] flex items-center justify-between gap-3 text-fg-soft hover:text-fg transition-colors group"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <GithubIcon size={16} className="text-accent flex-shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
+                      GitHub
+                    </div>
+                    <div className="font-mono text-xs truncate">
+                      github.com/nayantsrivastava
+                    </div>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-fg-muted group-hover:text-accent flex-shrink-0 transition-colors" />
+              </a>
+
+              {/* LinkedIn */}
+              <a
+                href={PORTFOLIO_METADATA.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 border border-line bg-bg hover:border-accent-line rounded-[2px] flex items-center justify-between gap-3 text-fg-soft hover:text-fg transition-colors group"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <LinkedinIcon size={16} className="text-accent flex-shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
+                      LinkedIn
+                    </div>
+                    <div className="font-mono text-xs truncate">
+                      linkedin.com/in/nayant-srivastava
+                    </div>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-fg-muted group-hover:text-accent flex-shrink-0 transition-colors" />
+              </a>
+
+              <div className="pt-3 border-t border-line font-mono text-[11px] text-fg-muted leading-relaxed">
+                Status: {PORTFOLIO_METADATA.statusBadge}
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Client-side contact form */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: 0.1 }}
-            className="md:col-span-7"
-          >
-            <div className="p-6 sm:p-7 glass-panel corner-brackets">
-              <div className="font-mono text-xs uppercase tracking-widest text-fg-muted mb-4 pb-2 border-b border-line flex items-center justify-between">
-                <span>Message Transmission</span>
-                <span className="text-[10px] text-fg-muted">[v0.1 Mock Handler]</span>
-              </div>
-
-              {status === 'submitted' ? (
-                <div className="py-8 text-center space-y-4 animate-in fade-in duration-200">
-                  <div className="w-10 h-10 border border-accent bg-accent-soft text-accent flex items-center justify-center mx-auto shadow-[0_0_12px_var(--accent-glow)]">
+          {/* Right Column: Validated Transmission Form */}
+          <div className="lg:col-span-7">
+            <div className="p-6 sm:p-8 bg-bg-2 border border-line rounded-[3px]">
+              {submission.kind === 'delivered' ? (
+                <div className="py-8 space-y-5" role="status">
+                  <div className="w-11 h-11 rounded-[2px] border border-[#34D399]/40 bg-[#34D399]/10 flex items-center justify-center text-[#34D399]">
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
-                  <h4 className="font-display text-lg font-bold text-fg">
-                    Transmission Received
-                  </h4>
-                  <p className="font-sans text-xs sm:text-sm text-fg-soft max-w-sm mx-auto leading-relaxed">
-                    Thank you for reaching out. In this v0.1 prototype, submission is client-side simulated. Feel free to connect directly via email or LinkedIn.
-                  </p>
-                  <Button variant="outline" size="sm" onClick={handleReset}>
-                    Send Another Transmission
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-xl font-bold text-fg">
+                      Message Dispatched
+                    </h3>
+                    <p className="text-sm text-fg-soft leading-relaxed">
+                      Confirmed delivery via configured server transport ({submission.transport}).
+                    </p>
+                  </div>
+                  <Button variant="secondary" size="sm" onClick={handleReset}>
+                    Send Another Note
                   </Button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor={`${formId}-name`}
+                        className="block font-mono text-[11px] uppercase tracking-wider text-fg-muted mb-2"
+                      >
+                        Name
+                      </label>
+                      <input
+                        id={`${formId}-name`}
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="Ada Lovelace"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 bg-bg border border-line focus:border-accent rounded-[2px] text-sm font-sans text-fg placeholder:text-fg-muted/50 focus:outline-none transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor={`${formId}-email`}
+                        className="block font-mono text-[11px] uppercase tracking-wider text-fg-muted mb-2"
+                      >
+                        Email
+                      </label>
+                      <input
+                        id={`${formId}-email`}
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="ada@analyticalengine.org"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 bg-bg border border-line focus:border-accent rounded-[2px] text-sm font-sans text-fg placeholder:text-fg-muted/50 focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+
                   <div>
                     <label
-                      htmlFor="contact-name"
-                      className="block font-mono text-xs text-fg-soft mb-1.5 uppercase tracking-wider"
+                      htmlFor={`${formId}-subject`}
+                      className="block font-mono text-[11px] uppercase tracking-wider text-fg-muted mb-2"
                     >
-                      Name
+                      Subject <span className="text-fg-muted/60">(Optional)</span>
                     </label>
                     <input
-                      id="contact-name"
+                      id={`${formId}-subject`}
                       type="text"
-                      required
-                      placeholder="e.g. Dr. Alan Turing"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-surface-soft border border-line text-sm text-fg placeholder:text-fg-muted focus:outline-none focus:border-accent transition-colors font-sans"
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      placeholder="Systems research / ADCTM benchmark / Internship"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-bg border border-line focus:border-accent rounded-[2px] text-sm font-sans text-fg placeholder:text-fg-muted/50 focus:outline-none transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
-                      htmlFor="contact-email"
-                      className="block font-mono text-xs text-fg-soft mb-1.5 uppercase tracking-wider"
+                      htmlFor={`${formId}-message`}
+                      className="block font-mono text-[11px] uppercase tracking-wider text-fg-muted mb-2"
                     >
-                      Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      required
-                      placeholder="you@domain.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-surface-soft border border-line text-sm text-fg placeholder:text-fg-muted focus:outline-none focus:border-accent transition-colors font-sans"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-message"
-                      className="block font-mono text-xs text-fg-soft mb-1.5 uppercase tracking-wider"
-                    >
-                      Message / Inquiry
+                      Message
                     </label>
                     <textarea
-                      id="contact-message"
+                      id={`${formId}-message`}
                       required
-                      rows={4}
-                      placeholder="Discussing engineering opportunities, reinforcement learning architectures, or technical collaboration..."
+                      rows={5}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-surface-soft border border-line text-sm text-fg placeholder:text-fg-muted focus:outline-none focus:border-accent transition-colors font-sans resize-none"
+                      placeholder="Context, engineering question, or collaboration proposal..."
+                      className="w-full px-3.5 py-2.5 bg-bg border border-line focus:border-accent rounded-[2px] text-sm font-sans text-fg placeholder:text-fg-muted/50 focus:outline-none transition-colors resize-y"
                     />
                   </div>
 
-                  <Button
-                    type="submit"
-                    variant="glass"
-                    size="md"
-                    disabled={status === 'submitting'}
-                    className="w-full"
-                  >
-                    {status === 'submitting' ? (
-                      <span>Transmitting...</span>
-                    ) : (
-                      <>
-                        <span>Transmit Message</span>
-                        <Send className="w-3.5 h-3.5" />
-                      </>
-                    )}
-                  </Button>
+                  {/* Honest Error State */}
+                  {submission.kind === 'error' && (
+                    <div
+                      role="alert"
+                      className="p-3.5 border border-[#F59E0B]/40 bg-[#F59E0B]/8 rounded-[2px] flex items-start gap-2.5 text-xs text-fg"
+                    >
+                      <AlertTriangle className="w-4 h-4 text-[#F59E0B] flex-shrink-0 mt-0.5" />
+                      <span>{submission.errorText}</span>
+                    </div>
+                  )}
+
+                  {/* Honest Unconfigured Relay State with Immediate Fallback Controls */}
+                  {submission.kind === 'unconfigured' && (
+                    <div
+                      role="status"
+                      className="p-4 border border-accent-line bg-accent/8 rounded-[2px] space-y-3"
+                    >
+                      <div className="flex items-start gap-2.5 text-xs text-fg leading-relaxed">
+                        <AlertTriangle className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                        <div>
+                          <div className="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold mb-1">
+                            Direct Dispatch Required (Relay Unconfigured)
+                          </div>
+                          <p className="text-fg-soft">{submission.reasonText}</p>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap gap-2.5 pl-6">
+                        <a
+                          href={buildMailtoHref()}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-accent text-[#080B12] font-mono text-[11px] font-semibold uppercase tracking-wider rounded-[2px] hover:bg-accent-hover transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>Open in Mail Client</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={handleCopyDraft}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-line bg-bg hover:border-line-strong text-fg font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
+                        >
+                          {copiedDraft ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-[#34D399]" />
+                              <span>Draft Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5 text-accent" />
+                              <span>Copy Formatted Draft</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                    <span className="font-mono text-[11px] text-fg-muted">
+                      Submits via <code className="text-fg-soft">/api/contact</code> or direct email.
+                    </span>
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      size="md"
+                      disabled={submission.kind === 'submitting'}
+                      className="min-h-[44px]"
+                    >
+                      {submission.kind === 'submitting' ? (
+                        <span>Transmitting...</span>
+                      ) : (
+                        <>
+                          <span>Send Message</span>
+                          <Send className="w-3.5 h-3.5" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </form>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -55,11 +55,11 @@ const costScalingData = SCALING_STEPS.map((x) => ({
 const scalingChartConfig: ChartConfig = {
   modeled: {
     label: 'Modeled Elasticity Curve',
-    color: '#d4af37',
+    color: '#70B7FF',
   },
   linearRef: {
     label: 'Linear 1:1 Reference (β = 1.0)',
-    color: '#7c8891',
+    color: '#69788E',
   },
 };
 
@@ -161,20 +161,20 @@ export function ComputeCostScalingChart() {
         <AreaChart data={data} margin={{ top: 12, right: 16, left: 0, bottom: 4 }}>
           <defs>
             <linearGradient id="modeledElasticityFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#d4af37" stopOpacity={0.32} />
-              <stop offset="95%" stopColor="#d4af37" stopOpacity={0.02} />
+              <stop offset="5%" stopColor="#70B7FF" stopOpacity={0.28} />
+              <stop offset="95%" stopColor="#70B7FF" stopOpacity={0.02} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(254,255,255,0.07)" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" vertical={false} />
           <XAxis
             dataKey="scale"
-            tick={{ fill: '#7c8891', fontSize: 11, fontFamily: 'var(--font-mono)' }}
-            axisLine={{ stroke: 'rgba(254,255,255,0.14)' }}
+            tick={{ fill: '#69788E', fontSize: 11, fontFamily: 'var(--font-mono)' }}
+            axisLine={{ stroke: 'rgba(255,255,255,0.12)' }}
             tickLine={false}
           />
           <YAxis
             tickFormatter={(v) => `${v}×`}
-            tick={{ fill: '#7c8891', fontSize: 11, fontFamily: 'var(--font-mono)' }}
+            tick={{ fill: '#69788E', fontSize: 11, fontFamily: 'var(--font-mono)' }}
             axisLine={false}
             tickLine={false}
             width={48}
@@ -195,7 +195,7 @@ export function ComputeCostScalingChart() {
             type="monotone"
             dataKey="linearRef"
             name="Linear 1:1 Reference (β = 1.0)"
-            stroke="#7c8891"
+            stroke="#69788E"
             strokeWidth={1.5}
             strokeDasharray="4 4"
             fill="transparent"
@@ -206,7 +206,7 @@ export function ComputeCostScalingChart() {
             type="monotone"
             dataKey="modeled"
             name="Modeled Elasticity Curve"
-            stroke="#d4af37"
+            stroke="#70B7FF"
             strokeWidth={2.5}
             fill="url(#modeledElasticityFill)"
             isAnimationActive={true}
@@ -243,28 +243,28 @@ const inferencePricingData = [
     multiplier: 1.0,
     label: '1.0×',
     note: 'Parallel prompt processing',
-    fill: '#7c8891',
+    fill: '#69788E',
   },
   {
     tier: 'Output Tokens (Lower Bound)',
     multiplier: 2.6,
     label: '2.6×',
     note: 'High-throughput open-weight',
-    fill: '#c29b27',
+    fill: '#4C8DD6',
   },
   {
     tier: 'Output Tokens (Upper Bound)',
     multiplier: 4.7,
     label: '4.7×',
     note: 'Leading proprietary frontier',
-    fill: '#d4af37',
+    fill: '#70B7FF',
   },
 ];
 
 const inferenceChartConfig: ChartConfig = {
   multiplier: {
     label: 'Relative Price Multiplier (Input = 1.0×)',
-    color: '#d4af37',
+    color: '#70B7FF',
   },
 };
 
@@ -296,34 +296,34 @@ export function InferenceTokenEconomicsChart() {
             >
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="rgba(254,255,255,0.07)"
+                stroke="rgba(255,255,255,0.07)"
                 horizontal={false}
               />
               <XAxis
                 type="number"
                 domain={[0, 5.5]}
                 tickFormatter={(v) => `${v}×`}
-                tick={{ fill: '#7c8891', fontSize: 11, fontFamily: 'var(--font-mono)' }}
-                axisLine={{ stroke: 'rgba(254,255,255,0.14)' }}
+                tick={{ fill: '#69788E', fontSize: 11, fontFamily: 'var(--font-mono)' }}
+                axisLine={{ stroke: 'rgba(255,255,255,0.12)' }}
                 tickLine={false}
               />
               <YAxis
                 type="category"
                 dataKey="tier"
                 width={175}
-                tick={{ fill: '#feffff', fontSize: 11, fontFamily: 'var(--font-mono)' }}
+                tick={{ fill: '#F5F7FC', fontSize: 11, fontFamily: 'var(--font-mono)' }}
                 axisLine={false}
                 tickLine={false}
               />
               <ChartTooltip
-                cursor={{ fill: 'rgba(254,255,255,0.04)' }}
+                cursor={{ fill: 'rgba(255,255,255,0.04)' }}
                 content={
                   <ChartTooltipContent
                     valueFormatter={(val) => `${val}× Input Baseline`}
                   />
                 }
               />
-              <ReferenceLine x={1.0} stroke="rgba(254,255,255,0.25)" strokeDasharray="3 3" />
+              <ReferenceLine x={1.0} stroke="rgba(255,255,255,0.22)" strokeDasharray="3 3" />
               <Bar
                 dataKey="multiplier"
                 name="Price Multiplier"
@@ -338,7 +338,7 @@ export function InferenceTokenEconomicsChart() {
                 <LabelList
                   dataKey="label"
                   position="right"
-                  fill="#feffff"
+                  fill="#F5F7FC"
                   fontSize={12}
                   fontFamily="var(--font-mono)"
                   fontWeight={600}
@@ -385,21 +385,21 @@ const outlookBaseCaseData = [
     value: 519.8,
     label: '$519.8B',
     interval80: '$452.2B – $593.6B',
-    fill: '#019aa2',
+    fill: '#69788E',
   },
   {
     metric: 'AI Infrastructure CAPEX',
     value: 523.1,
     label: '$523.1B',
     interval80: '$453.0B – $599.8B',
-    fill: '#d4af37',
+    fill: '#70B7FF',
   },
 ];
 
 const outlookChartConfig: ChartConfig = {
   value: {
     label: '2032 Base-Case Projection ($B)',
-    color: '#d4af37',
+    color: '#70B7FF',
   },
 };
 
@@ -431,25 +431,25 @@ export function MarketOutlook2032Chart() {
             >
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="rgba(254,255,255,0.07)"
+                stroke="rgba(255,255,255,0.07)"
                 vertical={false}
               />
               <XAxis
                 dataKey="metric"
-                tick={{ fill: '#feffff', fontSize: 11, fontFamily: 'var(--font-mono)' }}
-                axisLine={{ stroke: 'rgba(254,255,255,0.14)' }}
+                tick={{ fill: '#F5F7FC', fontSize: 11, fontFamily: 'var(--font-mono)' }}
+                axisLine={{ stroke: 'rgba(255,255,255,0.12)' }}
                 tickLine={false}
               />
               <YAxis
                 domain={[0, 600]}
                 tickFormatter={(v) => `$${v}B`}
-                tick={{ fill: '#7c8891', fontSize: 11, fontFamily: 'var(--font-mono)' }}
+                tick={{ fill: '#69788E', fontSize: 11, fontFamily: 'var(--font-mono)' }}
                 axisLine={false}
                 tickLine={false}
                 width={56}
               />
               <ChartTooltip
-                cursor={{ fill: 'rgba(254,255,255,0.04)' }}
+                cursor={{ fill: 'rgba(255,255,255,0.04)' }}
                 content={
                   <ChartTooltipContent
                     valueFormatter={(val) => `$${val}B USD`}
@@ -470,7 +470,7 @@ export function MarketOutlook2032Chart() {
                 <LabelList
                   dataKey="label"
                   position="top"
-                  fill="#feffff"
+                  fill="#F5F7FC"
                   fontSize={13}
                   fontFamily="var(--font-mono)"
                   fontWeight={700}

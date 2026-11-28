@@ -132,7 +132,7 @@ export const AnimatedHeroName: React.FC<AnimatedHeroNameProps> = ({
       <div className="relative inline-flex items-center whitespace-nowrap">
         <span
           aria-hidden="true"
-          className={`inline-flex items-center whitespace-nowrap break-normal ${hasResolved ? 'metallic-text-sweep' : ''}`}
+          className="inline-flex items-center whitespace-nowrap break-normal"
         >
           {displayText.map((char, idx) => {
             const isResolved = idx < resolvedCount || hasResolved;
@@ -151,8 +151,8 @@ export const AnimatedHeroName: React.FC<AnimatedHeroNameProps> = ({
                 key={idx}
                 className={`inline-block flex-shrink-0 transition-colors duration-150 ${
                   !isResolved
-                    ? 'text-[#dfb15b] opacity-90'
-                    : 'text-[#feffff]'
+                    ? 'text-accent opacity-90'
+                    : 'text-fg'
                 }`}
               >
                 {char}
@@ -163,7 +163,7 @@ export const AnimatedHeroName: React.FC<AnimatedHeroNameProps> = ({
 
         {/* Subtle terminal interactive hint on hover positioned cleanly without disrupting centering */}
         {showHint && (
-          <span className="hidden sm:inline-block absolute left-full ml-3.5 top-1/2 -translate-y-1/2 font-mono text-[10px] uppercase tracking-widest text-[#dfb15b]/50 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+          <span className="hidden sm:inline-block absolute left-full ml-3.5 top-1/2 -translate-y-1/2 font-mono text-[10px] uppercase tracking-widest text-accent/60 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
             [re-scramble]
           </span>
         )}

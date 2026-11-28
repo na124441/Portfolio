@@ -148,15 +148,15 @@ export const ExperimentInspector: React.FC = () => {
     <div className="space-y-8">
       {/* Category filter pills */}
       <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-        <span className="text-white/40 uppercase tracking-wider mr-2">Filter Lab:</span>
+        <span className="text-fg-muted uppercase tracking-wider mr-2">Filter Lab:</span>
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-3 py-1 border transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 border rounded-[2px] transition-colors cursor-pointer ${
               selectedCategory === cat
-                ? 'border-[#d4af37] bg-[#d4af37]/10 text-[#dfb15b]'
-                : 'border-white/10 bg-white/[0.02] text-white/60 hover:text-white hover:border-white/20'
+                ? 'border-accent bg-accent/10 text-accent font-semibold'
+                : 'border-line bg-bg-2 text-fg-soft hover:text-fg hover:border-line-strong'
             }`}
           >
             {cat}
@@ -173,20 +173,20 @@ export const ExperimentInspector: React.FC = () => {
           return (
             <article
               key={exp.id}
-              className={`p-6 sm:p-8 glass-panel corner-brackets transition-all duration-200 ${
+              className={`p-6 sm:p-8 bg-bg-2 border rounded-[3px] transition-colors duration-200 ${
                 isExpanded
-                  ? 'border-[#d4af37]/45 shadow-[0_0_24px_rgba(212,175,55,0.06)]'
-                  : 'hover:border-white/25'
+                  ? 'border-accent-line'
+                  : 'border-line hover:border-line-strong'
               }`}
             >
               {/* Header metadata bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-line">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs font-semibold text-[#dfb15b]">
+                  <span className="font-mono text-xs font-semibold text-accent">
                     {exp.category}
                   </span>
-                  <span className="text-white/30 font-mono text-xs">·</span>
-                  <span className="font-mono text-xs text-white/40">{exp.date}</span>
+                  <span className="text-fg-muted font-mono text-xs">·</span>
+                  <span className="font-mono text-xs text-fg-muted">{exp.date}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant={STATUS_VARIANTS[exp.status] || 'default'} size="sm">
@@ -194,7 +194,7 @@ export const ExperimentInspector: React.FC = () => {
                   </Badge>
                   <button
                     onClick={() => toggleExpand(exp.id)}
-                    className="p-1 text-white/50 hover:text-[#dfb15b] transition-colors"
+                    className="p-1.5 text-fg-soft hover:text-accent transition-colors cursor-pointer"
                     aria-label={isExpanded ? 'Collapse inspection' : 'Expand inspection'}
                   >
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -205,47 +205,47 @@ export const ExperimentInspector: React.FC = () => {
               {/* Title */}
               <h3
                 onClick={() => toggleExpand(exp.id)}
-                className="font-display text-lg sm:text-xl font-bold text-[#feffff] hover:text-[#dfb15b] transition-colors cursor-pointer mb-3"
+                className="font-display text-lg sm:text-xl font-bold text-fg hover:text-accent transition-colors cursor-pointer mb-3"
               >
                 {exp.title}
               </h3>
 
               {/* Hypothesis callout */}
-              <div className="p-4 bg-white/[0.02] border-l-2 border-[#d4af37] mb-4">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#dfb15b] block mb-1">
-                  Core Hypothesis:
+              <div className="p-4 bg-surface/60 border-l-2 border-accent mb-4 rounded-r-[2px]">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-accent block mb-1">
+                  Core Hypothesis
                 </span>
-                <p className="font-sans text-xs sm:text-sm text-white/90 italic leading-relaxed">
-                  "{exp.hypothesis}"
+                <p className="font-sans text-xs sm:text-sm text-fg italic leading-relaxed">
+                  &ldquo;{exp.hypothesis}&rdquo;
                 </p>
               </div>
 
               {/* Setup & Observation side-by-side */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans mb-4">
-                <div className="p-4 border border-white/5 bg-white/[0.01] space-y-1.5">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 block">
-                    Experimental Setup:
+                <div className="p-4 border border-line bg-bg/60 rounded-[2px] space-y-1.5">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-fg-muted block">
+                    Experimental Setup
                   </span>
-                  <p className="text-white/70 leading-relaxed">{exp.setup}</p>
+                  <p className="text-fg-soft leading-relaxed">{exp.setup}</p>
                 </div>
-                <div className="p-4 border border-white/5 bg-white/[0.01] space-y-1.5">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#dfb15b] block">
-                    Observed Empirical Result:
+                <div className="p-4 border border-line bg-bg/60 rounded-[2px] space-y-1.5">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-accent block">
+                    Observed Empirical Result
                   </span>
-                  <p className="text-white/80 leading-relaxed">{exp.observation}</p>
+                  <p className="text-fg leading-relaxed">{exp.observation}</p>
                 </div>
               </div>
 
               {/* EXPANDED SECTION: Detailed telemetry, code, and conclusions */}
               {isExpanded && (
-                <div className="pt-4 mt-4 border-t border-white/10 space-y-5 animate-in fade-in duration-200">
+                <div className="pt-4 mt-4 border-t border-line space-y-5">
                   {/* Detailed conclusion */}
-                  <div className="p-4 border border-white/10 bg-black/40 space-y-1.5">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#dfb15b] flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#22c55e]" />
-                      Scientific Conclusion & Verification:
+                  <div className="p-4 border border-line bg-bg rounded-[2px] space-y-1.5">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-accent flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" />
+                      Scientific Conclusion & Verification
                     </span>
-                    <p className="font-sans text-xs sm:text-sm text-white/90 leading-relaxed">
+                    <p className="font-sans text-xs sm:text-sm text-fg leading-relaxed">
                       {exp.conclusion}
                     </p>
                   </div>
@@ -253,9 +253,9 @@ export const ExperimentInspector: React.FC = () => {
                   {/* Implementation code tabs if available */}
                   {codeSnippets && codeSnippets.length > 0 && (
                     <div>
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-white/50 mb-2 flex items-center gap-2">
-                        <Terminal className="w-3.5 h-3.5 text-[#dfb15b]" />
-                        <span>Core Mathematical Implementation Kernel:</span>
+                      <div className="font-mono text-[11px] uppercase tracking-wider text-fg-muted mb-2 flex items-center gap-2">
+                        <Terminal className="w-3.5 h-3.5 text-accent" />
+                        <span>Core Mathematical Implementation Kernel</span>
                       </div>
                       <CodeViewer title={exp.title} tabs={codeSnippets} />
                     </div>
@@ -264,23 +264,23 @@ export const ExperimentInspector: React.FC = () => {
               )}
 
               {/* Action and metric footer */}
-              <div className="pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-4">
                 {exp.metrics && exp.metrics.length > 0 ? (
                   <div className="flex flex-wrap items-center gap-4">
                     {exp.metrics.map((m) => (
                       <div key={m.label} className="font-mono text-xs flex items-baseline gap-2">
-                        <span className="text-white/40 text-[11px]">{m.label}:</span>
-                        <span className="text-metallic-gold font-semibold">{m.value}</span>
+                        <span className="text-fg-muted text-[11px]">{m.label}:</span>
+                        <span className="text-accent font-semibold">{m.value}</span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="font-mono text-[11px] text-white/40">In development</div>
+                  <div className="font-mono text-[11px] text-fg-muted">In development</div>
                 )}
 
                 <button
                   onClick={() => toggleExpand(exp.id)}
-                  className="inline-flex items-center gap-1 font-mono text-xs text-[#dfb15b] hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:text-fg transition-colors cursor-pointer"
                 >
                   <span>{isExpanded ? 'Collapse Inspector' : 'Inspect Details & Code'}</span>
                   {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}

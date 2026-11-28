@@ -1,6 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ADCTM_PROJECT,
   SPACECRAFT_PROJECT,
@@ -11,16 +14,192 @@ import {
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { AdctmControlLoopSvg } from '@/components/ui/AdctmControlLoopSvg';
+import { SpacecraftAvionicsSvg } from '@/components/ui/SpacecraftAvionicsSvg';
 import { ArrowRight, ArrowUpRight, Cpu, ShieldCheck, Zap, Layers, Activity } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+
+gsap.registerPlugin(ScrollTrigger);
+
+/* Custom Swiss Technical SVG Diagrams for Applied Engineering Systems */
+const MindlitePipelineDiagram: React.FC = () => (
+  <svg
+    viewBox="0 0 420 132"
+    className="w-full h-auto select-none"
+    role="img"
+    aria-label="MINDLITE C++20 SIMD inference latency comparison"
+  >
+    <g stroke="rgba(255,255,255,0.06)" strokeWidth="1">
+      <line x1="16" y1="26" x2="404" y2="26" />
+      <line x1="16" y1="68" x2="404" y2="68" />
+      <line x1="16" y1="110" x2="404" y2="110" />
+    </g>
+    <text x="16" y="18" fill="#69788E" fontSize="9" fontFamily="monospace">
+      INFERENCE LATENCY PROFILE (RELATIVE TO PYTORCH BASELINE)
+    </text>
+
+    {/* Baseline PyTorch Bar */}
+    <text x="16" y="47" fill="#A0AEC0" fontSize="10" fontFamily="monospace">PyTorch Baseline</text>
+    <rect x="138" y="37" width="210" height="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" />
+    <text x="356" y="48" fill="#A0AEC0" fontSize="10" fontFamily="monospace">1.0x</text>
+
+    {/* MINDLITE C++20 INT8 Bar */}
+    <text x="16" y="88" fill="#F5F7FC" fontSize="10" fontFamily="monospace" fontWeight="bold">MINDLITE C++20</text>
+    <rect x="138" y="78" width="62" height="14" fill="rgba(112,183,255,0.22)" stroke="#70B7FF" />
+    <rect x="138" y="78" width="4" height="14" fill="#70B7FF" />
+    <text x="208" y="89" fill="#70B7FF" fontSize="10" fontFamily="monospace" fontWeight="bold">
+      3.4x FASTER · &lt;15MB
+    </text>
+
+    {/* Contiguous Cache Line Representation */}
+    <text x="16" y="124" fill="#69788E" fontSize="8.5" fontFamily="monospace">
+      CONTIGUOUS INT8 WEIGHT PACKING · AVX2 / NEON · ZERO HEAP CHURN
+    </text>
+  </svg>
+);
+
+const OmnixRenderGraphDiagram: React.FC = () => (
+  <svg
+    viewBox="0 0 380 132"
+    className="w-full h-auto select-none"
+    role="img"
+    aria-label="Omnix Engine Vulkan 1.3 render graph frame budget"
+  >
+    <text x="12" y="18" fill="#69788E" fontSize="9" fontFamily="monospace">
+      VULKAN 1.3 RENDER GRAPH PASSES (&lt; 1.8 ms FRAME)
+    </text>
+    {[
+      { x: 12, w: 78, label: 'ECS SYNC', sub: '0.28ms', active: false },
+      { x: 102, w: 86, label: 'COMPUTE', sub: '500k pt', active: true },
+      { x: 200, w: 86, label: 'CULLING', sub: 'Indirect', active: false },
+      { x: 298, w: 70, label: 'BINDLESS', sub: '0.90ms', active: true },
+    ].map((pass, idx) => (
+      <g key={pass.label}>
+        <rect
+          x={pass.x}
+          y="36"
+          width={pass.w}
+          height="52"
+          fill={pass.active ? 'rgba(112,183,255,0.12)' : '#080B12'}
+          stroke={pass.active ? '#70B7FF' : 'rgba(255,255,255,0.14)'}
+        />
+        <text x={pass.x + 8} y="56" fill="#F5F7FC" fontSize="9" fontFamily="monospace" fontWeight="bold">
+          {pass.label}
+        </text>
+        <text x={pass.x + 8} y="74" fill={pass.active ? '#70B7FF' : '#A0AEC0'} fontSize="8.5" fontFamily="monospace">
+          {pass.sub}
+        </text>
+        {idx < 3 && (
+          <line x1={pass.x + pass.w} y1="62" x2={pass.x + pass.w + 12} y2="62" stroke="#70B7FF" strokeWidth="1.2" />
+        )}
+      </g>
+    ))}
+    <line x1="12" y1="106" x2="368" y2="106" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+    <rect x="12" y="103" width="142" height="6" fill="#70B7FF" />
+    <text x="12" y="124" fill="#A0AEC0" fontSize="8.5" fontFamily="monospace">
+      1.8 ms ACTUAL VS 16.6 ms (60 FPS) BUDGET
+    </text>
+  </svg>
+);
+
+const AstraTopologyDiagram: React.FC = () => (
+  <svg
+    viewBox="0 0 420 156"
+    className="w-full h-auto select-none"
+    role="img"
+    aria-label="ASTRA distributed spatial-temporal graph recovery topology"
+  >
+    <text x="12" y="18" fill="#69788E" fontSize="9" fontFamily="monospace">
+      SPATIAL-TEMPORAL GRAPH IMPUTATION (99.4% RECOVERY)
+    </text>
+    {/* Graph Edges */}
+    <g stroke="rgba(160,174,192,0.28)" strokeWidth="1.2">
+      <line x1="65" y1="60" x2="155" y2="46" />
+      <line x1="65" y1="60" x2="145" y2="112" />
+      <line x1="155" y1="46" x2="255" y2="78" stroke="#70B7FF" strokeDasharray="3 3" />
+      <line x1="145" y1="112" x2="255" y2="78" stroke="#70B7FF" strokeDasharray="3 3" />
+      <line x1="255" y1="78" x2="355" y2="56" />
+      <line x1="255" y1="78" x2="350" y2="118" />
+      <line x1="155" y1="46" x2="355" y2="56" strokeOpacity="0.4" />
+    </g>
+    {/* Live Telemetry Nodes */}
+    {[
+      { cx: 65, cy: 60, label: 'N0', state: 'ok' },
+      { cx: 155, cy: 46, label: 'N1', state: 'ok' },
+      { cx: 145, cy: 112, label: 'N2', state: 'ok' },
+      { cx: 255, cy: 78, label: 'N3*', state: 'recovered' },
+      { cx: 355, cy: 56, label: 'N4', state: 'ok' },
+      { cx: 350, cy: 118, label: 'N5', state: 'ok' },
+    ].map((node) => (
+      <g key={node.label}>
+        <circle
+          cx={node.cx}
+          cy={node.cy}
+          r={node.state === 'recovered' ? 16 : 12}
+          fill={node.state === 'recovered' ? 'rgba(112,183,255,0.14)' : '#0E1420'}
+          stroke={node.state === 'recovered' ? '#70B7FF' : 'rgba(255,255,255,0.22)'}
+          strokeWidth={node.state === 'recovered' ? '1.8' : '1.2'}
+          strokeDasharray={node.state === 'recovered' ? '3 2' : undefined}
+        />
+        <text
+          x={node.cx}
+          y={node.cy + 3.5}
+          textAnchor="middle"
+          fill={node.state === 'recovered' ? '#70B7FF' : '#F5F7FC'}
+          fontSize="9"
+          fontFamily="monospace"
+          fontWeight="bold"
+        >
+          {node.label}
+        </text>
+      </g>
+    ))}
+    <text x="12" y="146" fill="#A0AEC0" fontSize="8.5" fontFamily="monospace">
+      N3* DROPPED PACKET RECONSTRUCTED VIA DYNAMIC GAT + KALMAN PRIOR
+    </text>
+  </svg>
+);
 
 export const ProjectsSection: React.FC = () => {
-  const shouldReduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
 
-  // Tier S Flagships Data with Architectural Signal Flow Pipelines & Invariants
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray<HTMLElement>('.project-case-reveal').forEach((el) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 86%',
+                once: true,
+              },
+            }
+          );
+        });
+      });
+
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        gsap.set('.project-case-reveal', { opacity: 1, y: 0 });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const FLAGSHIP_DATA = [
     {
       project: ADCTM_PROJECT,
+      code: 'CASE STUDY // 01',
       tagline: 'Hyperscale Thermal Control · Fourier Neural Operators · Safe RL',
       metrics: [
         { label: 'Energy Reduction', value: '28.4%', note: 'Safe-SAC vs PID baseline' },
@@ -40,17 +219,19 @@ export const ProjectsSection: React.FC = () => {
         'Decoupled telemetry ingestion runs asynchronously at 10Hz via ZeroMQ to safeguard real-time control deadlines.',
         'Spectral Fourier Neural Operator evaluates 3D convection thermodynamics in constant time without meshing.',
       ],
+      visual: <AdctmControlLoopSvg compact />,
       primaryCta: {
         label: 'Explore Full Case Study & Live Simulator',
         href: '/projects/adctm',
       },
       secondaryCta: {
         label: 'Research Architecture',
-        href: 'https://github.com/nayantsrivastava',
+        href: 'https://github.com/na124441/ADCTM',
       },
     },
     {
       project: SPACECRAFT_PROJECT,
+      code: 'CASE STUDY // 02',
       tagline: 'Deep-Space Telemetry · Extreme Value Theory · Bare-Metal ARM',
       metrics: [
         { label: 'Inference Latency', value: '4.2 ms', note: 'Bare-metal ARM Cortex-M4' },
@@ -70,162 +251,162 @@ export const ProjectsSection: React.FC = () => {
         'Extreme Value Theory (EVT) statistical pre-filtering for heavy-tailed aerospace radiation events.',
         'Quantized INT8 graph message passing verified for radiation-hardened space-grade microcontrollers.',
       ],
+      visual: <SpacecraftAvionicsSvg compact />,
       primaryCta: {
         label: 'Read Architecture Case Study',
         href: '/projects/self-aware-spacecraft',
       },
       secondaryCta: {
         label: 'Avionics Notes',
-        href: 'https://github.com/nayantsrivastava',
+        href: SPACECRAFT_PROJECT.links[0]?.url || 'https://github.com/nayantsrivastava',
       },
     },
   ];
 
-  // Tier A Systems Data
-  const APPLIED_SYSTEMS = [
-    {
-      project: MINDLITE_PROJECT,
-      discipline: 'C++20 RUNTIME & QUANTIZATION',
-      highlightMetric: { value: '3.4x', label: 'Inference Speedup' },
-      hardwareFootprint: '< 15 MB Binary',
-      constraints: ['Zero External Dependencies', 'SIMD Intrinsics (AVX2/NEON)', 'INT8 Quantization', 'CMake'],
-      actionLabel: 'Source Code & Benchmarks',
-    },
-    {
-      project: OMNIX_PROJECT,
-      discipline: 'GRAPHICS & COMPUTE SIMULATION',
-      highlightMetric: { value: '< 1.8 ms', label: 'Frame Time' },
-      hardwareFootprint: 'Vulkan 1.3 Pipeline',
-      constraints: ['Bindless Descriptor Indexing', 'Custom VMA Memory Pools', 'Data-Oriented ECS', 'Tracy Profiler'],
-      actionLabel: 'Engine Architecture & Specs',
-    },
-    {
-      project: ASTRA_PROJECT,
-      discipline: 'DISTRIBUTED SYSTEMS & GRAPH AI',
-      highlightMetric: { value: '99.4%', label: 'Packet Recovery' },
-      hardwareFootprint: 'Linux Kernel / ZeroMQ',
-      constraints: ['Dynamic Graph Attention', 'Matrix Imputation Kernels', 'Protobuf Serialization', 'C++20'],
-      actionLabel: 'Research Prototype Code',
-    },
-  ];
-
   return (
-    <section id="projects" className="py-20 sm:py-28 border-b border-line relative">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="py-20 sm:py-28 border-b border-line relative scroll-mt-16"
+    >
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeader
           number="02"
-          tag="ENGINEERING / 02 · ARCHITECTURE & EVIDENCE"
-          title="Flagship Systems & Engineering Architecture"
-          subtitle="Autonomous reinforcement learning, radiation-tolerant neural avionics, and low-level C++ runtimes evaluated under physical and mathematical constraints."
+          tag="ENGINEERING / FLAGSHIP CASE STUDIES"
+          title="Engineered Systems & Research Architecture"
+          subtitle="Autonomous reinforcement learning, radiation-tolerant neural avionics, and low-level C++ runtimes evaluated under physical, thermodynamic, and hardware constraints."
         />
 
         {/* ================================================================= */}
         {/* TIER S: FLAGSHIP ARCHITECTURAL CASE STUDIES                      */}
         {/* ================================================================= */}
-        <div className="mb-16">
-          <div className="flex items-center gap-3 mb-8 font-mono text-xs uppercase tracking-widest text-fg-muted">
-            <span className="text-accent font-semibold">[ 01 ]</span>
-            <span>FLAGSHIP CASE STUDIES // DEEP-DIVE SPECIFICATIONS</span>
-            <div className="h-[1px] flex-1 bg-line" />
-          </div>
-
-          <div className="space-y-12">
-            {FLAGSHIP_DATA.map(({ project, tagline, metrics, pipeline, invariants, primaryCta, secondaryCta }, idx) => (
-              <motion.article
+        <div className="space-y-14 mb-20">
+          {FLAGSHIP_DATA.map(
+            ({ project, code, tagline, metrics, pipeline, invariants, visual, primaryCta, secondaryCta }) => (
+              <article
                 key={project.slug}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.12 }}
-                className="p-6 sm:p-8 md:p-10 border border-line surface-raised transition-colors duration-200 hover:border-accent/30 relative"
+                className="project-case-reveal bg-bg-2 border border-line hover:border-line-strong transition-colors p-6 sm:p-8 lg:p-10 corner-brackets space-y-8"
               >
                 {/* Top Metadata Header */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-line">
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-line">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <Badge variant="gold" size="sm">
                       TIER S · FLAGSHIP
                     </Badge>
-                    <span className="font-mono text-xs text-fg-soft">
-                      {project.timeline}
-                    </span>
-                    <span className="hidden sm:inline text-fg-muted">·</span>
-                    <span className="hidden sm:inline font-mono text-xs text-fg-muted">
+                    <span className="font-mono text-[11px] text-fg-muted">{code}</span>
+                    <span className="text-line-strong hidden sm:inline">/</span>
+                    <span className="font-mono text-[11px] text-fg-soft">{project.timeline}</span>
+                    <span className="hidden md:inline text-line-strong">·</span>
+                    <span className="hidden md:inline font-mono text-[11px] text-fg-muted">
                       {project.role}
                     </span>
                   </div>
-                  <div className="font-mono text-xs text-accent tracking-wider">
+                  <div className="font-mono text-[11px] text-accent tracking-wider uppercase">
                     {project.status}
                   </div>
                 </div>
 
-                {/* Monumental Title & Thesis */}
-                <div className="mb-6">
-                  <div className="font-mono text-xs text-accent uppercase tracking-widest mb-2">
-                    {tagline}
+                {/* Title, Thesis, and Category Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <div className="lg:col-span-8 space-y-3">
+                    <div className="font-mono text-[11px] text-accent uppercase tracking-[0.16em]">
+                      {tagline}
+                    </div>
+                    <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-fg leading-[1.1] tracking-[-0.025em]">
+                      {project.title}
+                    </h3>
+                    <p className="font-sans text-sm sm:text-base text-fg font-medium leading-relaxed">
+                      {project.oneLineThesis}
+                    </p>
+                    <p className="font-sans text-sm text-fg-soft leading-relaxed max-w-3xl">
+                      {project.shortDescription}
+                    </p>
                   </div>
-                  <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-fg mb-3 leading-tight tracking-tight">
-                    {project.title}
-                  </h3>
-                  <p className="font-sans text-sm sm:text-base text-fg-soft leading-relaxed max-w-3xl">
-                    {project.oneLineThesis}
-                  </p>
+
+                  {/* Category + Role Summary Column */}
+                  <div className="lg:col-span-4 p-4 bg-bg border border-line space-y-3">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted">
+                      Domains &amp; Constraints
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.category.map((cat) => (
+                        <Badge key={cat} variant="outline" size="sm">
+                          {cat}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
-                {/* 4-Column Quantitative Benchmarks Grid */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 my-6">
-                  {metrics.map((m) => (
+                {/* 4-Column Quantitative Benchmark Metrics */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  {metrics.map((m, mIdx) => (
                     <div
                       key={m.label}
-                      className="p-3.5 sm:p-4 bg-surface-soft border border-line hover:border-line-hi transition-colors"
+                      className="p-4 bg-bg border border-line hover:border-accent-line transition-colors relative"
                     >
-                      <div className="font-mono text-[10px] uppercase tracking-widest text-fg-muted mb-1.5">
+                      {mIdx === 0 && (
+                        <div className="absolute top-0 left-0 right-0 h-[2px] bg-accent" aria-hidden="true" />
+                      )}
+                      <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted mb-1.5">
                         {m.label}
                       </div>
                       <div className="font-mono text-2xl sm:text-3xl font-bold text-accent tabular-nums tracking-tight">
                         {m.value}
                       </div>
-                      <div className="font-mono text-[11px] text-fg-muted mt-1 leading-snug">
+                      <div className="font-mono text-[11px] text-fg-soft mt-1.5 leading-snug">
                         {m.note}
                       </div>
                     </div>
                   ))}
                 </div>
 
-                {/* Architecture Signal Flow Pipeline */}
-                <div className="my-7 p-4 sm:p-5 bg-surface-soft border border-line">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-fg-muted mb-3 flex items-center justify-between">
+                {/* Prominent Interactive Technical Visualization */}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted">
+                    <span>Interactive Architecture &amp; Telemetry Schematic</span>
+                    <span className="text-accent">Click subsystem nodes to inspect</span>
+                  </div>
+                  {visual}
+                </div>
+
+                {/* 5-Stage Execution Pipeline */}
+                <div className="p-4 sm:p-5 bg-bg border border-line space-y-3">
+                  <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-fg-muted flex items-center justify-between">
                     <span className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" aria-hidden="true" />
                       End-to-End Execution Pipeline
                     </span>
                     <span className="text-accent">Deterministic Signal Flow</span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 font-mono">
+                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5 font-mono">
                     {pipeline.map((node, i) => {
                       const IconComponent = node.icon;
                       return (
                         <div
                           key={node.step}
-                          className="p-3 bg-surface-soft border border-line flex flex-col justify-between relative group hover:border-line-hi transition-colors"
+                          className="p-3 bg-bg-2 border border-line flex flex-col justify-between relative hover:border-accent-line transition-colors"
                         >
                           <div className="flex items-center justify-between mb-2">
-                            <span className="text-[10px] text-accent font-bold">
+                            <span className="text-[10px] text-accent font-bold tabular-nums">
                               {node.step}
                             </span>
-                            <IconComponent className="w-3.5 h-3.5 text-fg-muted group-hover:text-accent transition-colors" />
+                            <IconComponent className="w-3.5 h-3.5 text-fg-muted" />
                           </div>
                           <div>
-                            <div className="text-xs text-fg font-medium leading-tight">
+                            <div className="text-xs text-fg font-semibold leading-tight">
                               {node.name}
                             </div>
-                            <div className="text-[10px] text-fg-muted mt-1 leading-tight">
+                            <div className="text-[10px] text-fg-soft mt-1 leading-tight">
                               {node.spec}
                             </div>
                           </div>
                           {i < pipeline.length - 1 && (
-                            <div className="hidden sm:block absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 text-fg-muted pointer-events-none text-[10px]">
+                            <div
+                              className="hidden sm:block absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 text-fg-muted pointer-events-none text-[10px]"
+                              aria-hidden="true"
+                            >
                               →
                             </div>
                           )}
@@ -235,27 +416,30 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Core Engineering Invariants */}
-                <div className="my-6 space-y-2">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-fg-muted mb-2">
-                    Architectural Invariants & Design Principles
+                {/* Engineering Principles */}
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-fg-muted">
+                    Engineering Principles &amp; Invariants
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     {invariants.map((inv, i) => (
                       <div
                         key={i}
-                        className="text-xs font-mono text-fg-soft bg-surface-soft border-l-2 border-accent/40 pl-3 py-1.5 leading-relaxed"
+                        className="text-xs font-sans text-fg-soft bg-bg border-l-2 border-accent pl-3.5 pr-3 py-2.5 leading-relaxed"
                       >
+                        <span className="font-mono text-[10px] text-accent block mb-1">
+                          PRINCIPLE 0{i + 1}
+                        </span>
                         {inv}
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Technology Domains */}
-                <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4">
+                {/* Stack & Links Footer */}
+                <div className="pt-5 border-t border-line flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="flex flex-wrap gap-1.5 items-center">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-fg-muted mr-1">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted mr-1">
                       Stack:
                     </span>
                     {project.technologies.flatMap((tech) =>
@@ -267,140 +451,245 @@ export const ProjectsSection: React.FC = () => {
                     )}
                   </div>
 
-                  {/* CTAs */}
-                  <div className="flex flex-wrap items-center gap-3">
-                    <Button
-                      href={secondaryCta.href}
-                      variant="ghost"
-                      size="sm"
-                      isExternal
-                    >
-                      {secondaryCta.label}
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <Button href={secondaryCta.href} variant="outline" size="sm" isExternal>
+                      <span>{secondaryCta.label}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </Button>
-                    <Button
-                      href={primaryCta.href}
-                      variant="primary"
-                      size="sm"
-                    >
-                      {primaryCta.label}
+                    <Button href={primaryCta.href} variant="primary" size="sm">
+                      <span>{primaryCta.label}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Button>
                   </div>
                 </div>
-              </motion.article>
-            ))}
-          </div>
+              </article>
+            )
+          )}
         </div>
 
         {/* ================================================================= */}
-        {/* TIER A: APPLIED SYSTEMS & RUNTIMES (3-COLUMN GRID)               */}
+        {/* TIER A: APPLIED ENGINEERING SYSTEMS (DIFFERENTIATED LAYOUTS)      */}
         {/* ================================================================= */}
         <div>
-          <div className="flex items-center gap-3 mb-8 font-mono text-xs uppercase tracking-widest text-fg-muted">
-            <span className="text-accent font-semibold">[ 02 ]</span>
-            <span>APPLIED RUNTIMES & LOW-LEVEL SYSTEMS // TIER A</span>
-            <div className="h-[1px] flex-1 bg-line" />
+          <div className="flex items-center gap-3 mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-muted">
+            <span className="text-accent font-semibold">[ 03 ]</span>
+            <span>APPLIED RUNTIMES, GRAPHICS &amp; DISTRIBUTED TELEMETRY // TIER A</span>
+            <div className="h-px flex-1 bg-line" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {APPLIED_SYSTEMS.map(({ project, discipline, highlightMetric, hardwareFootprint, constraints, actionLabel }, idx) => (
-              <motion.article
-                key={project.slug}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.1 }}
-                className="p-6 border border-line surface-raised flex flex-col justify-between hover:border-accent/30 transition-colors duration-200"
-              >
-                <div>
-                  {/* Card Header */}
-                  <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-line">
-                    <span className="font-mono text-[10px] text-accent uppercase tracking-wider font-semibold">
-                      {discipline}
-                    </span>
-                    <span className="font-mono text-[10px] text-fg-muted">
-                      {project.timeline}
-                    </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* 1. MINDLITE — 7 Columns */}
+            <article className="project-case-reveal lg:col-span-7 bg-bg-2 border border-line hover:border-accent-line transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">
+                  <span className="font-mono text-[10px] text-accent uppercase tracking-[0.16em] font-semibold">
+                    C++20 RUNTIME &amp; QUANTIZATION
+                  </span>
+                  <span className="font-mono text-[10px] text-fg-muted">
+                    {MINDLITE_PROJECT.status} · {MINDLITE_PROJECT.timeline}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                  <div className="sm:col-span-8 space-y-2">
+                    <h4 className="font-display text-xl sm:text-2xl font-bold text-fg leading-snug">
+                      MINDLITE
+                    </h4>
+                    <p className="font-sans text-sm text-fg font-medium leading-snug">
+                      {MINDLITE_PROJECT.oneLineThesis}
+                    </p>
+                    <p className="font-sans text-xs text-fg-soft leading-relaxed">
+                      {MINDLITE_PROJECT.shortDescription}
+                    </p>
                   </div>
 
-                  {/* Title & Description */}
-                  <h4 className="font-display text-xl font-bold text-fg mb-2 leading-snug">
-                    {project.title}
-                  </h4>
-                  <p className="font-sans text-xs text-fg-soft leading-relaxed mb-5">
-                    {project.oneLineThesis}
-                  </p>
-
-                  {/* Highlight Metric */}
-                  <div className="p-3 bg-surface-soft border border-line mb-5 flex items-baseline justify-between">
+                  <div className="sm:col-span-4 p-3.5 bg-bg border border-line space-y-2">
                     <div>
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
-                        {highlightMetric.label}
+                      <div className="font-mono text-[9px] uppercase tracking-wider text-fg-muted">
+                        Inference Speedup
                       </div>
                       <div className="font-mono text-2xl font-bold text-accent tabular-nums">
-                        {highlightMetric.value}
+                        3.4x
                       </div>
                     </div>
-                    <div className="font-mono text-[11px] text-fg-muted text-right">
-                      {hardwareFootprint}
+                    <div className="pt-2 border-t border-line font-mono text-[10px] text-fg-soft">
+                      &lt; 15 MB Binary · 45k samples/s
                     </div>
-                  </div>
-
-                  {/* Architectural Constraints */}
-                  <div className="space-y-1.5 mb-6">
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-fg-muted">
-                      Runtime Invariants
-                    </div>
-                    <ul className="space-y-1">
-                      {constraints.map((c) => (
-                        <li key={c} className="font-mono text-[11px] text-fg-soft flex items-center gap-1.5">
-                          <span className="w-1 h-1 rounded-full bg-accent/60 inline-block" />
-                          <span>{c}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </div>
 
-                {/* Card Footer CTA */}
-                <div className="pt-4 border-t border-line">
-                  <Button
-                    href={project.links[0]?.url || '#'}
-                    variant="outline"
-                    size="sm"
-                    className="w-full justify-between"
-                    isExternal
-                  >
-                    <span>{actionLabel}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Button>
+                {/* Custom SIMD Diagram */}
+                <div className="p-3.5 bg-bg border border-line">
+                  <MindlitePipelineDiagram />
                 </div>
-              </motion.article>
-            ))}
+
+                <div className="flex flex-wrap gap-1.5">
+                  {['Zero External Dependencies', 'SIMD (AVX2/NEON)', 'INT8 Quantization', 'CMake'].map(
+                    (tag) => (
+                      <Badge key={tag} variant="outline" size="sm">
+                        {tag}
+                      </Badge>
+                    )
+                  )}
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                <Button href={`/projects/${MINDLITE_PROJECT.slug}`} variant="secondary" size="sm">
+                  <span>Read Case Study</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Button>
+                <Button href={MINDLITE_PROJECT.links[0]?.url || '#'} variant="ghost" size="sm" isExternal>
+                  <span>Source &amp; Benchmarks</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Button>
+              </div>
+            </article>
+
+            {/* 2. OMNIX ENGINE — 5 Columns */}
+            <article className="project-case-reveal lg:col-span-5 bg-bg-2 border border-line hover:border-accent-line transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">
+                  <span className="font-mono text-[10px] text-accent uppercase tracking-[0.16em] font-semibold">
+                    GRAPHICS &amp; COMPUTE ENGINE
+                  </span>
+                  <span className="font-mono text-[10px] text-fg-muted">
+                    {OMNIX_PROJECT.status}
+                  </span>
+                </div>
+
+                <div className="flex items-baseline justify-between gap-4">
+                  <h4 className="font-display text-xl sm:text-2xl font-bold text-fg leading-snug">
+                    OMNIX ENGINE
+                  </h4>
+                  <div className="text-right font-mono shrink-0">
+                    <span className="text-xl font-bold text-accent tabular-nums">&lt; 1.8 ms</span>
+                    <span className="block text-[9px] text-fg-muted uppercase">Frame Time</span>
+                  </div>
+                </div>
+
+                <p className="font-sans text-xs sm:text-sm text-fg-soft leading-relaxed">
+                  {OMNIX_PROJECT.shortDescription}
+                </p>
+
+                <div className="p-3.5 bg-bg border border-line">
+                  <OmnixRenderGraphDiagram />
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {['Vulkan 1.3', 'Bindless Descriptors', 'VMA Pools', 'Data-Oriented ECS'].map((tag) => (
+                    <Badge key={tag} variant="outline" size="sm">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                <Button href={`/projects/${OMNIX_PROJECT.slug}`} variant="secondary" size="sm">
+                  <span>Architecture</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Button>
+                <Button href={OMNIX_PROJECT.links[0]?.url || '#'} variant="ghost" size="sm" isExternal>
+                  <span>Engine Specs</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Button>
+              </div>
+            </article>
+
+            {/* 3. ASTRA — Full-Width Split Editorial Band (12 Columns) */}
+            <article className="project-case-reveal lg:col-span-12 bg-bg-2 border border-line hover:border-accent-line transition-colors p-6 sm:p-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-7 space-y-4">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="font-mono text-[10px] text-accent uppercase tracking-[0.16em] font-semibold">
+                      DISTRIBUTED SYSTEMS &amp; GRAPH AI
+                    </span>
+                    <span className="text-line-strong">·</span>
+                    <span className="font-mono text-[10px] text-fg-muted">
+                      {ASTRA_PROJECT.status} · {ASTRA_PROJECT.timeline}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-baseline justify-between gap-4">
+                    <h4 className="font-display text-xl sm:text-2xl font-bold text-fg">
+                      ASTRA: Adaptive Spatial-Temporal Telemetry Reasoning
+                    </h4>
+                  </div>
+
+                  <p className="font-sans text-sm text-fg font-medium leading-relaxed">
+                    {ASTRA_PROJECT.oneLineThesis}
+                  </p>
+                  <p className="font-sans text-xs sm:text-sm text-fg-soft leading-relaxed">
+                    {ASTRA_PROJECT.shortDescription}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {['Dynamic Graph Attention', 'Matrix Imputation', 'Kalman Filters', 'ZeroMQ', 'Protobuf', 'C++20'].map(
+                      (tag) => (
+                        <Badge key={tag} variant="outline" size="sm">
+                          {tag}
+                        </Badge>
+                      )
+                    )}
+                  </div>
+
+                  <div className="pt-3 flex flex-wrap items-center gap-3">
+                    <Button href={`/projects/${ASTRA_PROJECT.slug}`} variant="secondary" size="sm">
+                      <span>Read Case Study</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Button>
+                    <Button href={ASTRA_PROJECT.links[0]?.url || '#'} variant="ghost" size="sm" isExternal>
+                      <span>Research Prototype Code</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 space-y-3">
+                  <div className="p-4 bg-bg border border-line">
+                    <AstraTopologyDiagram />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 font-mono">
+                    <div className="p-3 bg-bg border border-line">
+                      <span className="text-[9px] uppercase tracking-wider text-fg-muted block">
+                        Packet Recovery
+                      </span>
+                      <span className="text-xl font-bold text-accent tabular-nums">99.4%</span>
+                    </div>
+                    <div className="p-3 bg-bg border border-line">
+                      <span className="text-[9px] uppercase tracking-wider text-fg-muted block">
+                        Transport Stack
+                      </span>
+                      <span className="text-sm font-semibold text-fg">ZeroMQ · Linux</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
 
-        {/* ================================================================= */}
-        {/* COMPREHENSIVE ARCHIVE & REPOSITORY FOOTER                         */}
-        {/* ================================================================= */}
-        <div className="mt-12 p-6 sm:p-8 border border-line bg-surface-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        {/* Repository Directory Footer Bar */}
+        <div className="mt-10 p-6 sm:p-8 border border-line bg-bg-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <div className="font-mono text-xs text-accent uppercase tracking-widest mb-1.5 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+            <div className="font-mono text-xs text-accent uppercase tracking-[0.16em] mb-1.5 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
               Full Engineering Repository Directory
             </div>
             <p className="font-sans text-sm text-fg-soft max-w-xl leading-relaxed">
               Explore complete benchmark suites, mathematical derivations, ablation studies, and historical system prototypes across all engineering domains.
             </p>
           </div>
-          <Button href="/work" variant="primary" size="sm" className="whitespace-nowrap">
-            View All Systems & Archives
+          <Link
+            href="/work"
+            className="inline-flex items-center gap-2 px-5 py-3 bg-accent text-accent-ink hover:bg-accent-hi font-mono text-xs font-semibold uppercase tracking-[0.14em] rounded-[2px] transition-colors whitespace-nowrap"
+          >
+            <span>View All Systems &amp; Archives</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </Button>
+          </Link>
         </div>
       </div>
     </section>
   );
 };
-

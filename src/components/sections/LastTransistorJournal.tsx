@@ -1,10 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
-import { Gamepad2, Compass, Layers, Cpu, Radio, ChevronRight, BookOpen } from 'lucide-react';
+import { Gamepad2 } from 'lucide-react';
 
 interface JournalPhase {
   phase: string;
@@ -74,33 +72,32 @@ const JOURNAL_PHASES: JournalPhase[] = [
 
 export const LastTransistorJournal: React.FC = () => {
   const [activePhaseIndex, setActivePhaseIndex] = useState(1);
-
   const activePhase = JOURNAL_PHASES[activePhaseIndex] || JOURNAL_PHASES[0];
 
   return (
-    <section className="p-6 sm:p-8 glass-panel corner-brackets border-[#a855f7]/30 space-y-8">
+    <section className="p-6 sm:p-8 bg-[#05070C] border border-line-strong corner-brackets space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-line">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 border border-[#a855f7]/40 bg-[#a855f7]/10 flex items-center justify-center text-[#a855f7]">
+          <div className="w-9 h-9 border border-accent-line bg-accent-soft flex items-center justify-center text-accent">
             <Gamepad2 className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-display text-xl font-bold text-[#feffff]">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-display text-xl font-bold tracking-[0.02em] text-fg">
                 Last Transistor: Architecture Journal
               </h3>
-              <Badge variant="outline" size="sm" className="text-[#a855f7] border-[#a855f7]/40">
+              <Badge variant="gold" size="sm">
                 Long-term Horizon
               </Badge>
             </div>
-            <p className="font-mono text-xs text-white/50">
+            <p className="font-mono text-xs text-fg-muted mt-0.5">
               An open engineering log detailing custom engine milestones, mathematical breakthroughs, and failure autopsies.
             </p>
           </div>
         </div>
 
-        <span className="font-mono text-xs text-[#a855f7] uppercase tracking-wider">
+        <span className="font-mono text-xs text-accent uppercase tracking-wider">
           Living Document
         </span>
       </div>
@@ -112,15 +109,16 @@ export const LastTransistorJournal: React.FC = () => {
           return (
             <button
               key={phase.phase}
+              type="button"
               onClick={() => setActivePhaseIndex(idx)}
-              className={`p-3 text-left border transition-all cursor-pointer ${
+              className={`p-3 text-left border transition-colors cursor-pointer ${
                 isSelected
-                  ? 'border-[#a855f7] bg-[#a855f7]/15 text-[#feffff]'
-                  : 'border-white/10 bg-white/[0.02] text-white/60 hover:border-white/20 hover:text-white'
+                  ? 'border-accent bg-accent-soft text-fg'
+                  : 'border-line bg-bg text-fg-soft hover:border-line-strong hover:text-fg'
               }`}
             >
               <div className="flex items-center justify-between text-[10px] font-mono mb-1">
-                <span className={isSelected ? 'text-[#a855f7] font-bold' : 'text-white/40'}>
+                <span className={isSelected ? 'text-accent font-bold' : 'text-fg-muted'}>
                   {phase.phase}
                 </span>
                 <span className="text-[9px] uppercase tracking-wider">{phase.status}</span>
@@ -134,13 +132,13 @@ export const LastTransistorJournal: React.FC = () => {
       </div>
 
       {/* Active Phase Deep Dive Card */}
-      <div className="p-6 bg-black/40 border border-white/10 space-y-6 animate-in fade-in duration-150">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-white/5">
+      <div className="p-6 bg-bg border border-line space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-line">
           <div>
-            <span className="font-mono text-xs text-[#a855f7] uppercase tracking-wider font-semibold block mb-1">
+            <span className="font-mono text-xs text-accent uppercase tracking-wider font-semibold block mb-1">
               {activePhase.phase} // {activePhase.timeline}
             </span>
-            <h4 className="font-display text-lg font-bold text-[#feffff]">
+            <h4 className="font-display text-lg font-bold text-fg">
               {activePhase.title}
             </h4>
           </div>
@@ -152,41 +150,40 @@ export const LastTransistorJournal: React.FC = () => {
           </Badge>
         </div>
 
-        <p className="font-sans text-sm text-white/80 leading-relaxed">
+        <p className="font-sans text-sm text-fg-soft leading-relaxed">
           {activePhase.description}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
-          <div className="p-4 bg-white/[0.02] border border-white/5 space-y-1.5">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#a855f7] block">
+          <div className="p-4 bg-bg-2 border border-line space-y-1.5">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-accent block">
               Algorithmic Breakthrough:
             </span>
-            <p className="text-white/80 leading-relaxed">{activePhase.breakthrough}</p>
+            <p className="text-fg-soft leading-relaxed">{activePhase.breakthrough}</p>
           </div>
 
-          <div className="p-4 bg-white/[0.02] border border-white/5 space-y-1.5">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-red-400/80 block">
+          <div className="p-4 bg-bg-2 border border-line space-y-1.5">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-red-400 block">
               Core Technical Challenge:
             </span>
-            <p className="text-white/80 leading-relaxed">{activePhase.hardProblem}</p>
+            <p className="text-fg-soft leading-relaxed">{activePhase.hardProblem}</p>
           </div>
         </div>
 
-        {/* Stack chips */}
-        <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/5">
+        <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line">
           <div className="flex flex-wrap gap-1.5">
             {activePhase.stack.map((item) => (
               <span
                 key={item}
-                className="font-mono text-[10px] text-white/50 bg-white/[0.03] border border-white/10 px-2 py-0.5"
+                className="font-mono text-[10px] text-fg-soft bg-bg-2 border border-line px-2 py-0.5"
               >
                 {item}
               </span>
             ))}
           </div>
 
-          <span className="font-mono text-[11px] text-white/40">
-            Recorded in internal dev logs
+          <span className="font-mono text-[11px] text-fg-muted">
+            Recorded in engineering journal
           </span>
         </div>
       </div>
