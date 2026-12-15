@@ -16,10 +16,10 @@ interface HomeSectionItem {
 
 const HOME_SECTIONS: readonly HomeSectionItem[] = [
   { id: 'top', index: '01', label: 'Overview' },
-  { id: 'projects', index: '02', label: 'Engineering' },
+  { id: 'projects', index: '02', label: 'Work' },
   { id: 'currently-building', index: '03', label: 'Building' },
-  { id: 'lab', index: '04', label: 'The Lab' },
-  { id: 'now', index: '05', label: 'Focus' },
+  { id: 'lab', index: '04', label: 'Lab' },
+  { id: 'now', index: '05', label: 'Now' },
   { id: 'contact', index: '06', label: 'Contact' },
 ];
 
@@ -37,13 +37,20 @@ export const Navbar: React.FC = () => {
   const isHome = pathname === '/';
 
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSectionId, setActiveSectionId] = useState<string>('top');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
-  // Scroll depth state
+  // Scroll depth & progress hairline
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0) {
+        setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)));
+      }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -70,7 +77,6 @@ export const Navbar: React.FC = () => {
           }
         });
 
-        // Pick first matching visible section in document order or highest ratio
         let bestId = '';
         let bestScore = -1;
         for (const sec of HOME_SECTIONS) {
@@ -145,63 +151,46 @@ export const Navbar: React.FC = () => {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  const activeSectionMeta =
-    HOME_SECTIONS.find((s) => s.id === activeSectionId) ?? HOME_SECTIONS[0];
-
   return (
     <>
-      {/* Accessible Skip Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:px-3.5 focus:py-2 focus:bg-accent focus:text-[#080B12] focus:font-mono focus:text-xs focus:font-semibold focus:rounded-[2px]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:px-3.5 focus:py-2 focus:bg-accent focus:text-accent-ink focus:font-mono focus:text-xs focus:font-semibold focus:rounded-[2px]"
       >
         Skip to main content
       </a>
 
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-40 transition-colors duration-200 border-b',
+          'fixed top-0 left-0 right-0 z-40 transition-colors duration-300',
           isScrolled
-            ? 'bg-bg/92 backdrop-blur-md border-line'
-            : 'bg-bg/75 backdrop-blur-sm border-line'
+            ? 'bg-bg/88 backdrop-blur-md border-b border-line'
+            : 'bg-transparent border-b border-transparent'
         )}
       >
-        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
-          {/* Left: Monogram & Name + Live Section Indicator */}
-          <div className="flex items-center gap-3 min-w-0">
-            <Link
-              href="/"
-              className="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded-[2px] py-1"
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[68px] flex items-center justify-between gap-4">
+          {/* Left: Signature Eclipse Mark & Typographic Wordmark */}
+          <Link
+            href="/"
+            className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded-[2px] py-1 min-w-0"
+          >
+            {/* Miniature gilded eclipse mark echoing the portrait */}
+            <span
+              className="relative w-5 h-5 flex items-center justify-center shrink-0"
+              aria-hidden="true"
             >
-              <div className="w-7 h-7 border border-accent-line flex items-center justify-center bg-accent/10 group-hover:bg-accent transition-colors rounded-[2px] flex-shrink-0">
-                <span className="font-mono text-[11px] font-bold text-accent group-hover:text-[#080B12] transition-colors">
-                  NS
-                </span>
-              </div>
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="font-display text-xs sm:text-sm font-bold tracking-tight text-fg truncate">
-                  {PORTFOLIO_METADATA.name}
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-fg-muted hidden sm:block">
-                  {PORTFOLIO_METADATA.role}
-                </span>
-              </div>
-            </Link>
+              <span className="w-3.5 h-3.5 rounded-full bg-accent/85 group-hover:scale-110 transition-transform duration-300" />
+              <span className="absolute right-0.5 w-3 h-3 rounded-full bg-bg border border-fg/20 group-hover:translate-x-0.5 transition-transform duration-300" />
+            </span>
 
-            {isHome && (
-              <div
-                aria-live="polite"
-                className="hidden xl:inline-flex items-center gap-1.5 pl-3 ml-1 border-l border-line font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted"
-              >
-                <span className="text-accent font-semibold">{activeSectionMeta.index}</span>
-                <span>{activeSectionMeta.label}</span>
-              </div>
-            )}
-          </div>
+            <span className="font-display text-sm sm:text-[15px] font-bold tracking-[-0.02em] text-fg truncate">
+              {PORTFOLIO_METADATA.name}
+            </span>
+          </Link>
 
-          {/* Center: Desktop Primary Navigation */}
+          {/* Center: Editorial Primary Navigation */}
           <nav
-            className="hidden md:flex items-center gap-5"
+            className="hidden md:flex items-center gap-6 lg:gap-8"
             aria-label={isHome ? 'Page sections' : 'Site navigation'}
           >
             {isHome
@@ -214,14 +203,11 @@ export const Navbar: React.FC = () => {
                       onClick={(e) => scrollToSection(e, sec.id)}
                       aria-current={active ? 'location' : undefined}
                       className={cn(
-                        'font-mono text-[11px] uppercase tracking-[0.14em] transition-colors relative py-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded-[2px]',
-                        active ? 'text-accent font-semibold' : 'text-fg-soft hover:text-fg'
+                        'editorial-link font-mono text-[11px] uppercase tracking-[0.16em] transition-colors py-1.5',
+                        active ? 'text-accent font-medium' : 'text-fg-soft hover:text-fg'
                       )}
                     >
                       {sec.label}
-                      {active && (
-                        <span className="absolute -bottom-[1px] left-0 right-0 h-[1.5px] bg-accent" />
-                      )}
                     </a>
                   );
                 })
@@ -233,26 +219,23 @@ export const Navbar: React.FC = () => {
                       href={link.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'font-mono text-[11px] uppercase tracking-[0.14em] transition-colors relative py-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded-[2px]',
-                        active ? 'text-accent font-semibold' : 'text-fg-soft hover:text-fg'
+                        'editorial-link font-mono text-[11px] uppercase tracking-[0.16em] transition-colors py-1.5',
+                        active ? 'text-accent font-medium' : 'text-fg-soft hover:text-fg'
                       )}
                     >
                       {link.label}
-                      {active && (
-                        <span className="absolute -bottom-[1px] left-0 right-0 h-[1.5px] bg-accent" />
-                      )}
                     </Link>
                   );
                 })}
           </nav>
 
-          {/* Right: Hub Links & Command Palette */}
-          <div className="flex items-center gap-2">
+          {/* Right: Hub Routes & Index Palette Trigger */}
+          <div className="flex items-center gap-4">
             {isHome && (
-              <div className="hidden lg:flex items-center gap-3 mr-1 pr-3 border-r border-line font-mono text-[11px] uppercase tracking-[0.12em]">
+              <div className="hidden lg:flex items-center gap-5 pr-4 border-r border-line font-mono text-[11px] uppercase tracking-[0.14em]">
                 <Link
                   href="/work"
-                  className="text-fg-muted hover:text-accent transition-colors"
+                  className="text-fg-muted hover:text-fg transition-colors"
                 >
                   Archive
                 </Link>
@@ -262,18 +245,24 @@ export const Navbar: React.FC = () => {
                 >
                   ByteLogic
                 </Link>
+                <Link
+                  href="/about"
+                  className="text-fg-muted hover:text-fg transition-colors"
+                >
+                  About
+                </Link>
               </div>
             )}
 
             <button
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
-              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 border border-line bg-bg-2 hover:border-accent-line text-[11px] font-mono text-fg-soft hover:text-fg transition-colors rounded-[2px] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 border border-line hover:border-accent-line bg-bg-2/70 text-[11px] font-mono text-fg-soft hover:text-fg transition-colors rounded-[2px] cursor-pointer"
               aria-label="Open command palette (Cmd+K)"
             >
-              <Search className="w-3.5 h-3.5 text-accent" />
-              <span className="hidden lg:inline">Navigate</span>
-              <kbd className="px-1.5 py-0.5 text-[9px] bg-bg border border-line text-fg-muted rounded-[1px]">
+              <Search className="w-3 h-3 text-accent" />
+              <span className="hidden lg:inline">Index</span>
+              <kbd className="px-1 py-0.5 text-[9px] text-fg-muted border border-line rounded-[1px]">
                 ⌘K
               </kbd>
             </button>
@@ -281,7 +270,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
-              className="sm:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-fg-soft hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+              className="sm:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-fg-soft hover:text-accent"
               aria-label="Search site"
             >
               <Search className="w-4 h-4 text-accent" />
@@ -293,31 +282,39 @@ export const Navbar: React.FC = () => {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-fg-soft hover:text-accent border border-line bg-bg-2 rounded-[2px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+              className="md:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-fg-soft hover:text-accent border border-line bg-bg-2/80 rounded-[2px]"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Responsive Mobile Drawer */}
+        {/* Ultra-thin gilded reading progress hairline */}
+        <div className="h-px w-full bg-transparent relative overflow-hidden">
+          <div
+            className="h-full bg-gradient-to-r from-accent-lo via-accent to-accent-hi transition-[width] duration-75"
+            style={{ width: `${scrollProgress}%` }}
+          />
+        </div>
+
+        {/* Editorial Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div
             id="mobile-nav-drawer"
-            className="md:hidden fixed inset-x-0 top-16 bottom-0 bg-bg/98 backdrop-blur-md border-t border-line px-4 py-6 overflow-y-auto z-40"
+            className="md:hidden fixed inset-x-0 top-[68px] bottom-0 bg-bg/98 backdrop-blur-lg border-t border-line px-5 py-8 overflow-y-auto z-40"
           >
-            <div className="max-w-lg mx-auto space-y-6">
+            <div className="max-w-lg mx-auto space-y-8">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setCommandPaletteOpen(true);
                 }}
-                className="w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 bg-bg-2 border border-line rounded-[2px] text-xs font-mono text-fg-soft"
+                className="w-full min-h-[46px] flex items-center justify-between px-4 py-2.5 bg-bg-2 border border-line rounded-[2px] text-xs font-mono text-fg-soft"
               >
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-2.5">
                   <Search className="w-4 h-4 text-accent" />
-                  Quick Jump &amp; Search
+                  Search projects, writing &amp; lab
                 </span>
                 <kbd className="text-[10px] text-accent border border-accent-line px-1.5 py-0.5 rounded-[2px]">
                   ⌘K
@@ -325,11 +322,11 @@ export const Navbar: React.FC = () => {
               </button>
 
               {isHome && (
-                <div className="space-y-2">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted px-1">
-                    On This Page
+                <div className="space-y-3">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg-muted">
+                    Sections
                   </div>
-                  <div className="bg-bg-2 border border-line rounded-[2px] divide-y divide-line">
+                  <div className="divide-y divide-line border-t border-b border-line">
                     {HOME_SECTIONS.map((sec) => {
                       const active = activeSectionId === sec.id;
                       return (
@@ -338,15 +335,19 @@ export const Navbar: React.FC = () => {
                           href={`#${sec.id}`}
                           onClick={(e) => scrollToSection(e, sec.id)}
                           className={cn(
-                            'min-h-[44px] px-4 flex items-center justify-between font-mono text-xs uppercase tracking-wider',
-                            active ? 'text-accent bg-accent/8' : 'text-fg-soft hover:text-fg'
+                            'min-h-[52px] py-3 flex items-baseline justify-between',
+                            active ? 'text-accent' : 'text-fg hover:text-accent'
                           )}
                         >
-                          <span>
-                            <span className="text-fg-muted mr-3">{sec.index}</span>
-                            {sec.label}
+                          <span className="flex items-baseline gap-4">
+                            <span className="font-serif italic text-base text-accent">
+                              {sec.index}
+                            </span>
+                            <span className="font-display text-xl font-semibold tracking-tight">
+                              {sec.label}
+                            </span>
                           </span>
-                          {active && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
+                          <span className="font-mono text-xs text-fg-muted">↓</span>
                         </a>
                       );
                     })}
@@ -354,11 +355,11 @@ export const Navbar: React.FC = () => {
                 </div>
               )}
 
-              <div className="space-y-2">
-                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted px-1">
-                  All Routes
+              <div className="space-y-3">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg-muted">
+                  Directory
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-2 border-t border-line pt-4">
                   {[
                     ...ROUTE_LINKS,
                     { label: 'Now', href: '/now' },
@@ -371,13 +372,12 @@ export const Navbar: React.FC = () => {
                         href={link.href}
                         onClick={() => setMobileMenuOpen(false)}
                         className={cn(
-                          'min-h-[44px] px-3.5 border rounded-[2px] flex items-center font-mono text-xs uppercase tracking-wider',
-                          active
-                            ? 'border-accent-line bg-accent/10 text-accent'
-                            : 'border-line bg-bg-2 text-fg-soft hover:text-fg'
+                          'min-h-[44px] flex items-center justify-between border-b border-line/60 font-display text-base font-medium',
+                          active ? 'text-accent' : 'text-fg-soft hover:text-fg'
                         )}
                       >
-                        {link.label}
+                        <span>{link.label}</span>
+                        <span className="font-mono text-xs text-fg-muted">↗</span>
                       </Link>
                     );
                   })}
@@ -388,47 +388,6 @@ export const Navbar: React.FC = () => {
         )}
       </header>
 
-      {/* Subtle Ultra-Wide Desktop Right-Edge Section Rail on Homepage */}
-      {isHome && (
-        <aside
-          aria-label="Section Progress Rail"
-          className="hidden min-[1660px]:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-2.5"
-        >
-          {HOME_SECTIONS.map((sec) => {
-            const active = activeSectionId === sec.id;
-            return (
-              <a
-                key={sec.id}
-                href={`#${sec.id}`}
-                onClick={(e) => scrollToSection(e, sec.id)}
-                className="group flex items-center gap-2.5 py-0.5 focus-visible:outline-none"
-                aria-label={`Jump to ${sec.label}`}
-              >
-                <span
-                  className={cn(
-                    'font-mono text-[10px] uppercase tracking-[0.14em] transition-opacity',
-                    active
-                      ? 'text-accent opacity-100 font-semibold'
-                      : 'text-fg-muted opacity-0 group-hover:opacity-100'
-                  )}
-                >
-                  {sec.index} {sec.label}
-                </span>
-                <span
-                  className={cn(
-                    'h-[2px] transition-all rounded-[1px]',
-                    active
-                      ? 'w-5 bg-accent'
-                      : 'w-2.5 bg-fg-muted/40 group-hover:w-4 group-hover:bg-fg-soft'
-                  )}
-                />
-              </a>
-            );
-          })}
-        </aside>
-      )}
-
-      {/* Global Command Palette */}
       <CommandPalette
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}

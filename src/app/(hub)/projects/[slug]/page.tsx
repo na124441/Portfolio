@@ -61,11 +61,11 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
             {project.title}
           </h1>
 
-          <p className="font-sans text-base sm:text-xl text-fg-soft leading-relaxed max-w-3xl mb-8">
+          <p className="font-serif italic text-xl sm:text-2xl text-fg-soft leading-relaxed max-w-3xl mb-8">
             {project.oneLineThesis}
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 bg-bg-2 border border-line corner-brackets font-mono text-xs mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-t border-b border-line font-mono text-xs mb-8">
             <div>
               <div className="text-fg-muted uppercase tracking-widest text-[10px] mb-1">
                 Status

@@ -152,282 +152,267 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       id="contact"
       className={
         isStandalonePage
-          ? 'pt-28 sm:pt-32 pb-20 sm:pb-28'
-          : 'py-20 sm:py-28 relative scroll-mt-16'
+          ? 'pt-28 sm:pt-32 pb-24 sm:pb-32'
+          : 'py-24 sm:py-32 relative scroll-mt-16'
       }
     >
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeader
           number="06"
-          tag="Channel // Coordinates"
-          title="Initiate Technical Correspondence"
-          subtitle="Open for systems & AI research collaborations, engineering internships, architecture discussions, and ByteLogic feedback."
+          tag="Correspondence — Direct Coordinates"
+          title="Let’s build something"
+          italicAccent="enduring."
+          subtitle="Open to systems & AI research collaborations, engineering internships, architecture reviews, and ByteLogic dialogue."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Direct Verified Coordinates */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="p-6 bg-bg-2 border border-line rounded-[3px] space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-line">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent font-semibold">
-                  Direct Channels
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
-                  {PORTFOLIO_METADATA.location}
-                </span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column: Open Direct Coordinates */}
+          <div className="lg:col-span-5 space-y-8 border-t border-line pt-7">
+            <div className="space-y-2">
+              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-fg-muted">
+                Direct Email
               </div>
-
-              {/* Direct Email with Copy action */}
-              <div className="p-3.5 border border-line bg-bg rounded-[2px] flex items-center justify-between gap-3">
+              <div className="flex items-center justify-between gap-3">
                 <a
                   href={`mailto:${PORTFOLIO_METADATA.email}`}
-                  className="flex items-center gap-3 min-w-0 text-fg hover:text-accent transition-colors"
+                  className="font-display text-xl sm:text-2xl font-bold text-fg hover:text-accent transition-colors truncate"
                 >
-                  <Mail className="w-4 h-4 text-accent flex-shrink-0" />
-                  <div className="min-w-0">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
-                      Direct Email
-                    </div>
-                    <div className="font-mono text-xs sm:text-sm truncate">
-                      {PORTFOLIO_METADATA.email}
-                    </div>
-                  </div>
+                  {PORTFOLIO_METADATA.email}
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="flex-shrink-0 p-2 border border-line hover:border-accent-line rounded-[2px] text-fg-muted hover:text-accent transition-colors cursor-pointer"
+                  className="flex-shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-line hover:border-accent-line rounded-[2px] font-mono text-[10px] uppercase tracking-wider text-fg-muted hover:text-accent transition-colors cursor-pointer"
                 >
                   {copiedEmail ? (
-                    <Check className="w-3.5 h-3.5 text-[#34D399]" />
+                    <>
+                      <Check className="w-3 h-3 text-signal-ok" />
+                      <span className="text-signal-ok">Copied</span>
+                    </>
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <>
+                      <Copy className="w-3 h-3" />
+                      <span>Copy</span>
+                    </>
                   )}
                 </button>
               </div>
+            </div>
 
-              {/* GitHub */}
+            <div className="divide-y divide-line border-t border-b border-line">
               <a
                 href={PORTFOLIO_METADATA.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3.5 border border-line bg-bg hover:border-accent-line rounded-[2px] flex items-center justify-between gap-3 text-fg-soft hover:text-fg transition-colors group"
+                className="py-4 flex items-center justify-between gap-3 text-fg-soft hover:text-fg transition-colors group"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <GithubIcon size={16} className="text-accent flex-shrink-0" />
-                  <div className="min-w-0">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
-                      GitHub
-                    </div>
-                    <div className="font-mono text-xs truncate">
-                      github.com/nayantsrivastava
-                    </div>
-                  </div>
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-fg-muted w-20">
+                    GitHub
+                  </span>
+                  <span className="font-mono text-xs truncate">
+                    github.com/nayantsrivastava
+                  </span>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-fg-muted group-hover:text-accent flex-shrink-0 transition-colors" />
               </a>
 
-              {/* LinkedIn */}
               <a
                 href={PORTFOLIO_METADATA.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3.5 border border-line bg-bg hover:border-accent-line rounded-[2px] flex items-center justify-between gap-3 text-fg-soft hover:text-fg transition-colors group"
+                className="py-4 flex items-center justify-between gap-3 text-fg-soft hover:text-fg transition-colors group"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <LinkedinIcon size={16} className="text-accent flex-shrink-0" />
-                  <div className="min-w-0">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
-                      LinkedIn
-                    </div>
-                    <div className="font-mono text-xs truncate">
-                      linkedin.com/in/nayant-srivastava
-                    </div>
-                  </div>
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-fg-muted w-20">
+                    LinkedIn
+                  </span>
+                  <span className="font-mono text-xs truncate">
+                    linkedin.com/in/nayant-srivastava
+                  </span>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-fg-muted group-hover:text-accent flex-shrink-0 transition-colors" />
               </a>
+            </div>
 
-              <div className="pt-3 border-t border-line font-mono text-[11px] text-fg-muted leading-relaxed">
-                Status: {PORTFOLIO_METADATA.statusBadge}
-              </div>
+            <div className="flex items-center justify-between font-mono text-[11px] text-fg-muted">
+              <span>{PORTFOLIO_METADATA.location}</span>
+              <span className="text-accent">{PORTFOLIO_METADATA.statusBadge}</span>
             </div>
           </div>
 
-          {/* Right Column: Validated Transmission Form */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 bg-bg-2 border border-line rounded-[3px]">
-              {submission.kind === 'delivered' ? (
-                <div className="py-8 space-y-5" role="status">
-                  <div className="w-11 h-11 rounded-[2px] border border-[#34D399]/40 bg-[#34D399]/10 flex items-center justify-center text-[#34D399]">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <h3 className="font-display text-xl font-bold text-fg">
-                      Message Dispatched
-                    </h3>
-                    <p className="text-sm text-fg-soft leading-relaxed">
-                      Confirmed delivery via configured server transport ({submission.transport}).
-                    </p>
-                  </div>
-                  <Button variant="secondary" size="sm" onClick={handleReset}>
-                    Send Another Note
-                  </Button>
+          {/* Right Column: Editorial Correspondence Form */}
+          <div className="lg:col-span-7 border-t border-line pt-7">
+            {submission.kind === 'delivered' ? (
+              <div className="py-10 space-y-5 border-b border-line" role="status">
+                <div className="w-10 h-10 rounded-[2px] border border-signal-ok/40 bg-signal-ok/10 flex items-center justify-center text-signal-ok">
+                  <CheckCircle2 className="w-5 h-5" />
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor={`${formId}-name`}
-                        className="block font-mono text-[11px] uppercase tracking-wider text-fg-muted mb-2"
-                      >
-                        Name
-                      </label>
-                      <input
-                        id={`${formId}-name`}
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="Ada Lovelace"
-                        className="w-full min-h-[44px] px-3.5 py-2.5 bg-bg border border-line focus:border-accent rounded-[2px] text-sm font-sans text-fg placeholder:text-fg-muted/50 focus:outline-none transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor={`${formId}-email`}
-                        className="block font-mono text-[11px] uppercase tracking-wider text-fg-muted mb-2"
-                      >
-                        Email
-                      </label>
-                      <input
-                        id={`${formId}-email`}
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="ada@analyticalengine.org"
-                        className="w-full min-h-[44px] px-3.5 py-2.5 bg-bg border border-line focus:border-accent rounded-[2px] text-sm font-sans text-fg placeholder:text-fg-muted/50 focus:outline-none transition-colors"
-                      />
-                    </div>
-                  </div>
-
+                <div className="space-y-1.5">
+                  <h3 className="font-display text-2xl font-bold text-fg">
+                    Note dispatched.
+                  </h3>
+                  <p className="text-sm text-fg-soft leading-relaxed">
+                    Confirmed delivery via configured server transport ({submission.transport}).
+                  </p>
+                </div>
+                <Button variant="secondary" size="sm" onClick={handleReset}>
+                  Send Another Note
+                </Button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-7" noValidate>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label
-                      htmlFor={`${formId}-subject`}
-                      className="block font-mono text-[11px] uppercase tracking-wider text-fg-muted mb-2"
+                      htmlFor={`${formId}-name`}
+                      className="block font-mono text-[10px] uppercase tracking-[0.18em] text-fg-muted mb-2"
                     >
-                      Subject <span className="text-fg-muted/60">(Optional)</span>
+                      Name
                     </label>
                     <input
-                      id={`${formId}-subject`}
+                      id={`${formId}-name`}
                       type="text"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      placeholder="Systems research / ADCTM benchmark / Internship"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-bg border border-line focus:border-accent rounded-[2px] text-sm font-sans text-fg placeholder:text-fg-muted/50 focus:outline-none transition-colors"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Ada Lovelace"
+                      className="w-full min-h-[44px] px-0 py-2.5 bg-transparent border-b border-line-strong focus:border-accent text-base font-sans text-fg placeholder:text-fg-muted/45 focus:outline-none transition-colors"
                     />
                   </div>
-
                   <div>
                     <label
-                      htmlFor={`${formId}-message`}
-                      className="block font-mono text-[11px] uppercase tracking-wider text-fg-muted mb-2"
+                      htmlFor={`${formId}-email`}
+                      className="block font-mono text-[10px] uppercase tracking-[0.18em] text-fg-muted mb-2"
                     >
-                      Message
+                      Email
                     </label>
-                    <textarea
-                      id={`${formId}-message`}
+                    <input
+                      id={`${formId}-email`}
+                      type="email"
                       required
-                      rows={5}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Context, engineering question, or collaboration proposal..."
-                      className="w-full px-3.5 py-2.5 bg-bg border border-line focus:border-accent rounded-[2px] text-sm font-sans text-fg placeholder:text-fg-muted/50 focus:outline-none transition-colors resize-y"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="ada@analyticalengine.org"
+                      className="w-full min-h-[44px] px-0 py-2.5 bg-transparent border-b border-line-strong focus:border-accent text-base font-sans text-fg placeholder:text-fg-muted/45 focus:outline-none transition-colors"
                     />
                   </div>
+                </div>
 
-                  {/* Honest Error State */}
-                  {submission.kind === 'error' && (
-                    <div
-                      role="alert"
-                      className="p-3.5 border border-[#F59E0B]/40 bg-[#F59E0B]/8 rounded-[2px] flex items-start gap-2.5 text-xs text-fg"
-                    >
-                      <AlertTriangle className="w-4 h-4 text-[#F59E0B] flex-shrink-0 mt-0.5" />
-                      <span>{submission.errorText}</span>
-                    </div>
-                  )}
+                <div>
+                  <label
+                    htmlFor={`${formId}-subject`}
+                    className="block font-mono text-[10px] uppercase tracking-[0.18em] text-fg-muted mb-2"
+                  >
+                    Subject <span className="text-fg-muted/55">(Optional)</span>
+                  </label>
+                  <input
+                    id={`${formId}-subject`}
+                    type="text"
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    placeholder="Systems research / ADCTM benchmark / Engineering internship"
+                    className="w-full min-h-[44px] px-0 py-2.5 bg-transparent border-b border-line-strong focus:border-accent text-base font-sans text-fg placeholder:text-fg-muted/45 focus:outline-none transition-colors"
+                  />
+                </div>
 
-                  {/* Honest Unconfigured Relay State with Immediate Fallback Controls */}
-                  {submission.kind === 'unconfigured' && (
-                    <div
-                      role="status"
-                      className="p-4 border border-accent-line bg-accent/8 rounded-[2px] space-y-3"
-                    >
-                      <div className="flex items-start gap-2.5 text-xs text-fg leading-relaxed">
-                        <AlertTriangle className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
-                        <div>
-                          <div className="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold mb-1">
-                            Direct Dispatch Required (Relay Unconfigured)
-                          </div>
-                          <p className="text-fg-soft">{submission.reasonText}</p>
-                        </div>
-                      </div>
-                      <div className="flex flex-wrap gap-2.5 pl-6">
-                        <a
-                          href={buildMailtoHref()}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-accent text-[#080B12] font-mono text-[11px] font-semibold uppercase tracking-wider rounded-[2px] hover:bg-accent-hover transition-colors"
-                        >
-                          <Mail className="w-3.5 h-3.5" />
-                          <span>Open in Mail Client</span>
-                        </a>
-                        <button
-                          type="button"
-                          onClick={handleCopyDraft}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-line bg-bg hover:border-line-strong text-fg font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
-                        >
-                          {copiedDraft ? (
-                            <>
-                              <Check className="w-3.5 h-3.5 text-[#34D399]" />
-                              <span>Draft Copied</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3.5 h-3.5 text-accent" />
-                              <span>Copy Formatted Draft</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    </div>
-                  )}
+                <div>
+                  <label
+                    htmlFor={`${formId}-message`}
+                    className="block font-mono text-[10px] uppercase tracking-[0.18em] text-fg-muted mb-2"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id={`${formId}-message`}
+                    required
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Context, engineering question, or collaboration proposal..."
+                    className="w-full px-0 py-2.5 bg-transparent border-b border-line-strong focus:border-accent text-base font-sans text-fg placeholder:text-fg-muted/45 focus:outline-none transition-colors resize-y"
+                  />
+                </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <span className="font-mono text-[11px] text-fg-muted">
-                      Submits via <code className="text-fg-soft">/api/contact</code> or direct email.
-                    </span>
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      size="md"
-                      disabled={submission.kind === 'submitting'}
-                      className="min-h-[44px]"
-                    >
-                      {submission.kind === 'submitting' ? (
-                        <span>Transmitting...</span>
-                      ) : (
-                        <>
-                          <span>Send Message</span>
-                          <Send className="w-3.5 h-3.5" />
-                        </>
-                      )}
-                    </Button>
+                {submission.kind === 'error' && (
+                  <div
+                    role="alert"
+                    className="p-3.5 border border-signal-warn/40 bg-signal-warn/8 rounded-[2px] flex items-start gap-2.5 text-xs text-fg"
+                  >
+                    <AlertTriangle className="w-4 h-4 text-signal-warn flex-shrink-0 mt-0.5" />
+                    <span>{submission.errorText}</span>
                   </div>
-                </form>
-              )}
-            </div>
+                )}
+
+                {submission.kind === 'unconfigured' && (
+                  <div
+                    role="status"
+                    className="p-4 border border-accent-line bg-accent/8 rounded-[2px] space-y-3"
+                  >
+                    <div className="flex items-start gap-2.5 text-xs text-fg leading-relaxed">
+                      <AlertTriangle className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold mb-1">
+                          Direct Dispatch Required (Relay Unconfigured)
+                        </div>
+                        <p className="text-fg-soft">{submission.reasonText}</p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2.5 pl-6">
+                      <a
+                        href={buildMailtoHref()}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-accent text-accent-ink font-mono text-[11px] font-semibold uppercase tracking-wider rounded-[2px] hover:bg-accent-hi transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Open in Mail Client</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyDraft}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-line bg-bg hover:border-line-strong text-fg font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer"
+                      >
+                        {copiedDraft ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-signal-ok" />
+                            <span>Draft Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5 text-accent" />
+                            <span>Copy Formatted Draft</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <span className="font-mono text-[11px] text-fg-muted">
+                    Dispatches via <code className="text-fg-soft">/api/contact</code> or direct email.
+                  </span>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="md"
+                    disabled={submission.kind === 'submitting'}
+                    className="min-h-[46px]"
+                  >
+                    {submission.kind === 'submitting' ? (
+                      <span>Sending...</span>
+                    ) : (
+                      <>
+                        <span>Send Message</span>
+                        <Send className="w-3.5 h-3.5" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       </div>

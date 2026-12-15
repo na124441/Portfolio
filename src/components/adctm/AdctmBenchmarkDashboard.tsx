@@ -40,10 +40,10 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
 
   // Colors for each controller curve
   const CONTROLLER_COLORS: Record<string, { stroke: string; label: string }> = {
-    rule_based: { stroke: '#10b981', label: 'Rule-Based Baseline' },
-    pid: { stroke: '#3b82f6', label: 'PID Classical Control' },
-    ppo: { stroke: '#70B7FF', label: 'PPO Deep RL Agent' },
-    zero: { stroke: '#ef4444', label: 'Zero (Passive Baseline)' },
+    rule_based: { stroke: '#68B994', label: 'Rule-Based Baseline' },
+    pid: { stroke: '#B4AEA3', label: 'PID Classical Control' },
+    ppo: { stroke: '#D8AF5A', label: 'PPO Deep RL Agent' },
+    zero: { stroke: '#DF6A62', label: 'Zero (Passive Baseline)' },
   };
 
   // Trajectories from machine-readable JSON
@@ -114,16 +114,16 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="font-mono text-xs text-[#70B7FF]">SECTION 06</span>
-              <span className="text-white/30 font-mono text-xs">·</span>
-              <span className="font-mono text-xs uppercase tracking-wider text-white/50">
+              <span className="font-mono text-xs text-accent">SECTION 06</span>
+              <span className="text-fg-muted font-mono text-xs">·</span>
+              <span className="font-mono text-xs uppercase tracking-wider text-fg-muted">
                 EMPIRICAL VERIFICATION
               </span>
             </div>
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F7FC]">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-fg">
               Canonical Benchmark Dashboard
             </h3>
-            <p className="font-sans text-sm text-white/70 max-w-2xl mt-1 leading-relaxed">
+            <p className="font-sans text-sm text-fg-soft max-w-2xl mt-1 leading-relaxed">
               Deterministic evaluation on Task: Medium (5 zones, 24 steps, seed 202, chiller degradation at step 10)
               under the exact same computational workload sequence.
             </p>
@@ -137,17 +137,17 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
         {/* ========================================================================= */}
         {/* TRADE-OFF QUADRANT: THERMAL PROTECTION VS COOLING ENERGY */}
         {/* ========================================================================= */}
-        <div className="mb-10 p-6 border border-white/10 bg-[#080B12] relative overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-white/10 pb-3">
+        <div className="mb-10 p-6 border border-line bg-bg relative overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-line pb-3">
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#70B7FF] block">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-accent block">
                 STRATEGIC POLICY TRADEOFF QUADRANT
               </span>
-              <h4 className="font-display text-base font-bold text-[#F5F7FC]">
+              <h4 className="font-display text-base font-bold text-fg">
                 Thermal Quality vs. Actuation Energy Expenditure
               </h4>
             </div>
-            <span className="text-xs font-mono text-white/40">
+            <span className="text-xs font-mono text-fg-muted">
               Low Undercooling (Safety) vs. Low Total Energy
             </span>
           </div>
@@ -155,74 +155,74 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
           {/* Quadrant Visual Map */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4 font-mono text-xs">
             {/* Top-Left: PPO */}
-            <div className="p-4 border border-[#70B7FF]/40 bg-[#70B7FF]/5 relative">
+            <div className="p-4 border border-accent/40 bg-accent/5 relative">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-[#70B7FF]">QUADRANT I // AGGRESSIVE PROTECTION</span>
+                <span className="font-bold text-accent">QUADRANT I // AGGRESSIVE PROTECTION</span>
                 <Badge variant="gold" size="sm">
                   PPO POLICY
                 </Badge>
               </div>
-              <p className="font-sans text-xs text-white/80 leading-relaxed mb-3">
+              <p className="font-sans text-xs text-fg-soft leading-relaxed mb-3">
                 Prioritizes thermal safety margin above all else. Drastically eliminates undercooling (-95.8%)
                 and cuts response time to 2.0 steps, but expends 57.5% more cooling energy and produces 1,386°C·steps overcooling.
               </p>
-              <div className="flex items-center gap-4 text-[11px] text-white/60">
-                <span>Undercooling: <b className="text-emerald-400">19.48</b></span>
-                <span>Energy: <b className="text-amber-400">100.16</b></span>
-                <span>Overcooling: <b className="text-cyan-400">1386.92</b></span>
+              <div className="flex items-center gap-4 text-[11px] text-fg-muted">
+                <span>Undercooling: <b className="text-signal-ok">19.48</b></span>
+                <span>Energy: <b className="text-accent">100.16</b></span>
+                <span>Overcooling: <b className="text-fg">1386.92</b></span>
               </div>
             </div>
 
             {/* Top-Right: Ideal Frontier */}
-            <div className="p-4 border border-dashed border-white/20 bg-white/[0.01] relative">
+            <div className="p-4 border border-dashed border-line-strong bg-fg/[0.01] relative">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-white/50">QUADRANT II // IDEAL PARETO OPTIMUM</span>
-                <span className="text-[10px] text-white/40 uppercase">RESEARCH GOAL</span>
+                <span className="font-bold text-fg-soft">QUADRANT II // IDEAL PARETO OPTIMUM</span>
+                <span className="text-[10px] text-fg-muted uppercase">RESEARCH GOAL</span>
               </div>
-              <p className="font-sans text-xs text-white/60 leading-relaxed mb-3">
+              <p className="font-sans text-xs text-fg-soft leading-relaxed mb-3">
                 Zero thermal undercooling combined with minimal cooling actuation energy.
                 This is the open research objective: optimizing thermal protection <em>per unit of cooling energy</em>.
               </p>
-              <div className="text-[11px] text-[#70B7FF] italic">
+              <div className="text-[11px] text-accent italic">
                 Target: Undercooling &lt; 25.0 · Cooling Energy &lt; 50.0
               </div>
             </div>
 
             {/* Bottom-Left: Zero / Unmanaged */}
-            <div className="p-4 border border-red-500/30 bg-red-950/10 relative">
+            <div className="p-4 border border-signal-crit/35 bg-signal-crit/8 relative">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-red-400">QUADRANT III // PASSIVE RUNAWAY</span>
+                <span className="font-bold text-signal-crit">QUADRANT III // PASSIVE RUNAWAY</span>
                 <Badge variant="outline" size="sm">
                   ZERO BASELINE
                 </Badge>
               </div>
-              <p className="font-sans text-xs text-white/80 leading-relaxed mb-3">
+              <p className="font-sans text-xs text-fg-soft leading-relaxed mb-3">
                 Zero active energy expended (0.00), but leads to immediate critical thermal failure:
                 23 safety violations, 105.0°C peak temperature ceiling, and 3,653°C·steps of undercooling.
               </p>
-              <div className="flex items-center gap-4 text-[11px] text-white/60">
-                <span>Violations: <b className="text-red-400">23 steps</b></span>
-                <span>Energy: <b className="text-white">0.00</b></span>
-                <span>Headroom: <b className="text-red-400">-31.0°C</b></span>
+              <div className="flex items-center gap-4 text-[11px] text-fg-muted">
+                <span>Violations: <b className="text-signal-crit">23 steps</b></span>
+                <span>Energy: <b className="text-fg">0.00</b></span>
+                <span>Headroom: <b className="text-signal-crit">-31.0°C</b></span>
               </div>
             </div>
 
             {/* Bottom-Right: Rule-Based & PID */}
-            <div className="p-4 border border-emerald-500/30 bg-emerald-950/10 relative">
+            <div className="p-4 border border-signal-ok/35 bg-signal-ok/8 relative">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-bold text-emerald-400">QUADRANT IV // BALANCED CONSERVATISM</span>
+                <span className="font-bold text-signal-ok">QUADRANT IV // BALANCED CONSERVATISM</span>
                 <Badge variant="outline" size="sm">
-                  RULE-BASED & PID
+                  RULE-BASED &amp; PID
                 </Badge>
               </div>
-              <p className="font-sans text-xs text-white/80 leading-relaxed mb-3">
+              <p className="font-sans text-xs text-fg-soft leading-relaxed mb-3">
                 Moderate cooling energy expenditure (63.60 – 68.81) and minimal overcooling (1.10 – 10.18),
                 but slower deadband convergence (6.2 – 21.8 steps) resulting in moderate sustained undercooling.
               </p>
-              <div className="flex items-center gap-4 text-[11px] text-white/60">
-                <span>Rule Energy: <b className="text-emerald-400">63.60</b></span>
-                <span>PID Energy: <b className="text-emerald-400">68.81</b></span>
-                <span>Overcooling: <b className="text-emerald-400">&lt; 11.0</b></span>
+              <div className="flex items-center gap-4 text-[11px] text-fg-muted">
+                <span>Rule Energy: <b className="text-signal-ok">63.60</b></span>
+                <span>PID Energy: <b className="text-signal-ok">68.81</b></span>
+                <span>Overcooling: <b className="text-signal-ok">&lt; 11.0</b></span>
               </div>
             </div>
           </div>
@@ -231,11 +231,11 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
         {/* ========================================================================= */}
         {/* PRECISION SVG BENCHMARK CHARTS */}
         {/* ========================================================================= */}
-        <div className="border border-white/10 bg-[#080B12] p-5 sm:p-7 mb-10">
+        <div className="border border-line bg-bg p-5 sm:p-7 mb-10">
           {/* Chart Controls Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4 mb-4">
             {/* Chart Type Tabs */}
-            <div className="flex border border-white/10 bg-white/[0.02]">
+            <div className="flex border border-line bg-bg-2">
               {[
                 { id: 'temperature', label: 'Rack Temperature (°C)' },
                 { id: 'cooling', label: 'Actuator Cooling Demand [0-1]' },
@@ -244,10 +244,10 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
                 <button
                   key={tab.id}
                   onClick={() => setActiveChartTab(tab.id as any)}
-                  className={`px-3 py-1.5 font-mono text-xs transition-all ${
+                  className={`px-3 py-1.5 font-mono text-xs transition-all cursor-pointer ${
                     activeChartTab === tab.id
-                      ? 'bg-[#70B7FF]/20 text-[#70B7FF] border-b-2 border-[#70B7FF] font-semibold'
-                      : 'text-white/60 hover:text-white hover:bg-white/5'
+                      ? 'bg-accent/20 text-accent border-b-2 border-accent font-semibold'
+                      : 'text-fg-soft hover:text-fg hover:bg-surface/40'
                   }`}
                 >
                   {tab.label}
@@ -348,14 +348,14 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
                     y1={targetY}
                     x2={svgWidth - padRight}
                     y2={targetY}
-                    stroke="#70B7FF"
+                    stroke="#D8AF5A"
                     strokeWidth="1.5"
                     strokeDasharray="5,3"
                   />
                   <text
                     x={svgWidth - padRight - 5}
                     y={targetY - 5}
-                    fill="#70B7FF"
+                    fill="#D8AF5A"
                     fontSize="10"
                     textAnchor="end"
                   >
@@ -368,14 +368,14 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
                     y1={safeY}
                     x2={svgWidth - padRight}
                     y2={safeY}
-                    stroke="#ef4444"
+                    stroke="#DF6A62"
                     strokeWidth="1.5"
                     strokeDasharray="5,3"
                   />
                   <text
                     x={svgWidth - padRight - 5}
                     y={safeY - 5}
-                    fill="#ef4444"
+                    fill="#DF6A62"
                     fontSize="10"
                     textAnchor="end"
                   >
@@ -454,7 +454,7 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
               {activeChartTab === 'workload' && (
                 <polyline
                   fill="none"
-                  stroke="#70B7FF"
+                  stroke="#D8AF5A"
                   strokeWidth="2"
                   points={trajRule
                     .map((s) => {
@@ -468,19 +468,19 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
               {/* Y-Axis Labels */}
               {activeChartTab === 'temperature' ? (
                 <>
-                  <text x={padLeft - 8} y={getTempY(105) + 4} fill="rgba(254,255,255,0.4)" fontSize="10" textAnchor="end">105°C</text>
-                  <text x={padLeft - 8} y={getTempY(90) + 4} fill="rgba(254,255,255,0.4)" fontSize="10" textAnchor="end">90°C</text>
-                  <text x={padLeft - 8} y={getTempY(74) + 4} fill="#ef4444" fontSize="10" textAnchor="end">74°C</text>
-                  <text x={padLeft - 8} y={getTempY(61) + 4} fill="#70B7FF" fontSize="10" textAnchor="end">61°C</text>
-                  <text x={padLeft - 8} y={getTempY(44) + 4} fill="rgba(254,255,255,0.4)" fontSize="10" textAnchor="end">44°C</text>
+                  <text x={padLeft - 8} y={getTempY(105) + 4} fill="rgba(243,239,230,0.4)" fontSize="10" textAnchor="end">105°C</text>
+                  <text x={padLeft - 8} y={getTempY(90) + 4} fill="rgba(243,239,230,0.4)" fontSize="10" textAnchor="end">90°C</text>
+                  <text x={padLeft - 8} y={getTempY(74) + 4} fill="#DF6A62" fontSize="10" textAnchor="end">74°C</text>
+                  <text x={padLeft - 8} y={getTempY(61) + 4} fill="#D8AF5A" fontSize="10" textAnchor="end">61°C</text>
+                  <text x={padLeft - 8} y={getTempY(44) + 4} fill="rgba(243,239,230,0.4)" fontSize="10" textAnchor="end">44°C</text>
                 </>
               ) : (
                 <>
-                  <text x={padLeft - 8} y={getCoolingY(1.0) + 4} fill="rgba(254,255,255,0.4)" fontSize="10" textAnchor="end">100%</text>
-                  <text x={padLeft - 8} y={getCoolingY(0.75) + 4} fill="rgba(254,255,255,0.4)" fontSize="10" textAnchor="end">75%</text>
-                  <text x={padLeft - 8} y={getCoolingY(0.50) + 4} fill="rgba(254,255,255,0.4)" fontSize="10" textAnchor="end">50%</text>
-                  <text x={padLeft - 8} y={getCoolingY(0.25) + 4} fill="rgba(254,255,255,0.4)" fontSize="10" textAnchor="end">25%</text>
-                  <text x={padLeft - 8} y={getCoolingY(0.0) + 4} fill="rgba(254,255,255,0.4)" fontSize="10" textAnchor="end">0%</text>
+                  <text x={padLeft - 8} y={getCoolingY(1.0) + 4} fill="rgba(243,239,230,0.4)" fontSize="10" textAnchor="end">100%</text>
+                  <text x={padLeft - 8} y={getCoolingY(0.75) + 4} fill="rgba(243,239,230,0.4)" fontSize="10" textAnchor="end">75%</text>
+                  <text x={padLeft - 8} y={getCoolingY(0.50) + 4} fill="rgba(243,239,230,0.4)" fontSize="10" textAnchor="end">50%</text>
+                  <text x={padLeft - 8} y={getCoolingY(0.25) + 4} fill="rgba(243,239,230,0.4)" fontSize="10" textAnchor="end">25%</text>
+                  <text x={padLeft - 8} y={getCoolingY(0.0) + 4} fill="rgba(243,239,230,0.4)" fontSize="10" textAnchor="end">0%</text>
                 </>
               )}
 
@@ -490,7 +490,7 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
                   key={st}
                   x={getX(st)}
                   y={padTop + plotHeight + 20}
-                  fill="rgba(254,255,255,0.5)"
+                  fill="rgba(243,239,230,0.5)"
                   fontSize="10"
                   textAnchor="middle"
                 >
@@ -504,47 +504,47 @@ export const AdctmBenchmarkDashboard: React.FC<AdctmBenchmarkDashboardProps> = (
         {/* ========================================================================= */}
         {/* CANONICAL COMPARISON METRICS TABLE */}
         {/* ========================================================================= */}
-        <div className="border border-white/10 bg-white/[0.01] overflow-x-auto">
-          <div className="p-4 border-b border-white/10 flex items-center justify-between">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#70B7FF]">
+        <div className="border border-line bg-fg/[0.01] overflow-x-auto">
+          <div className="p-4 border-b border-line flex items-center justify-between">
+            <span className="font-mono text-xs uppercase tracking-widest text-accent">
               Canonical Ground-Truth Results Table (Task: Medium, 24 Steps, Seed 202)
             </span>
-            <span className="font-mono text-[10px] text-white/40">
+            <span className="font-mono text-[10px] text-fg-muted">
               Source: tests/test_canonical_benchmark_regression.py
             </span>
           </div>
 
           <table className="w-full text-left font-mono text-xs">
-            <thead className="border-b border-white/10 bg-white/5 text-white/40">
+            <thead className="border-b border-line bg-fg/5 text-fg-muted">
               <tr>
                 <th className="p-3">Industrial Metric</th>
-                <th className="p-3 text-emerald-400">Rule-Based</th>
-                <th className="p-3 text-blue-400">PID Controller</th>
-                <th className="p-3 text-[#70B7FF]">PPO (RL Agent)</th>
-                <th className="p-3 text-red-400">Zero (Passive)</th>
+                <th className="p-3 text-signal-ok">Rule-Based</th>
+                <th className="p-3 text-fg-soft">PID Controller</th>
+                <th className="p-3 text-accent">PPO (RL Agent)</th>
+                <th className="p-3 text-signal-crit">Zero (Passive)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-white/80">
-              <tr className="hover:bg-white/[0.02]">
-                <td className="p-3 font-semibold text-white">Mean Temperature</td>
+            <tbody className="divide-y divide-line text-fg-soft">
+              <tr className="hover:bg-fg/[0.02]">
+                <td className="p-3 font-semibold text-fg">Mean Temperature</td>
                 <td className="p-3">{controllers.rule_based.detailed_metrics.mean_temp.toFixed(2)}°C</td>
                 <td className="p-3">{controllers.pid.detailed_metrics.mean_temp.toFixed(2)}°C</td>
-                <td className="p-3 font-bold text-[#70B7FF]">{controllers.ppo.detailed_metrics.mean_temp.toFixed(2)}°C</td>
-                <td className="p-3 text-red-400">{controllers.zero.detailed_metrics.mean_temp.toFixed(2)}°C</td>
+                <td className="p-3 font-bold text-accent">{controllers.ppo.detailed_metrics.mean_temp.toFixed(2)}°C</td>
+                <td className="p-3 text-signal-crit">{controllers.zero.detailed_metrics.mean_temp.toFixed(2)}°C</td>
               </tr>
-              <tr className="hover:bg-white/[0.02]">
-                <td className="p-3 font-semibold text-white">Peak Temperature</td>
+              <tr className="hover:bg-fg/[0.02]">
+                <td className="p-3 font-semibold text-fg">Peak Temperature</td>
                 <td className="p-3">{controllers.rule_based.detailed_metrics.peak_temp.toFixed(2)}°C</td>
                 <td className="p-3">{controllers.pid.detailed_metrics.peak_temp.toFixed(2)}°C</td>
                 <td className="p-3">{controllers.ppo.detailed_metrics.peak_temp.toFixed(2)}°C</td>
-                <td className="p-3 text-red-400">{controllers.zero.detailed_metrics.peak_temp.toFixed(2)}°C</td>
+                <td className="p-3 text-signal-crit">{controllers.zero.detailed_metrics.peak_temp.toFixed(2)}°C</td>
               </tr>
-              <tr className="hover:bg-white/[0.02]">
-                <td className="p-3 font-semibold text-white">Thermal Headroom</td>
+              <tr className="hover:bg-fg/[0.02]">
+                <td className="p-3 font-semibold text-fg">Thermal Headroom</td>
                 <td className="p-3">+{controllers.rule_based.detailed_metrics.thermal_headroom.toFixed(2)}°C</td>
                 <td className="p-3">+{controllers.pid.detailed_metrics.thermal_headroom.toFixed(2)}°C</td>
-                <td className="p-3 font-bold text-[#70B7FF]">+{controllers.ppo.detailed_metrics.thermal_headroom.toFixed(2)}°C</td>
-                <td className="p-3 text-red-400">{controllers.zero.detailed_metrics.thermal_headroom.toFixed(2)}°C</td>
+                <td className="p-3 font-bold text-accent">+{controllers.ppo.detailed_metrics.thermal_headroom.toFixed(2)}°C</td>
+                <td className="p-3 text-signal-crit">{controllers.zero.detailed_metrics.thermal_headroom.toFixed(2)}°C</td>
               </tr>
               <tr className="hover:bg-white/[0.02]">
                 <td className="p-3 font-semibold text-white">Safety Violations</td>

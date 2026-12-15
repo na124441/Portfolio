@@ -14,7 +14,8 @@ export const Badge: React.FC<BadgeProps> = ({
   size = 'md',
   className,
 }) => {
-  const base = 'inline-flex items-center font-mono uppercase tracking-[0.12em] select-none rounded-[2px]';
+  const base =
+    'inline-flex items-center font-mono uppercase tracking-[0.14em] select-none rounded-[2px]';
 
   const sizes = {
     sm: 'text-[10px] px-2 py-0.5',
@@ -22,7 +23,7 @@ export const Badge: React.FC<BadgeProps> = ({
   };
 
   const variants = {
-    default: 'bg-surface text-fg-soft border border-line',
+    default: 'bg-surface/80 text-fg-soft border border-line',
     gold: 'bg-accent-soft text-accent border border-accent-line',
     outline: 'bg-transparent text-fg-soft border border-line',
     muted: 'bg-bg-2 text-fg-muted border border-line',

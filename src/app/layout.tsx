@@ -1,11 +1,24 @@
 import type { Metadata, Viewport } from 'next';
-import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import {
+  Bricolage_Grotesque,
+  Instrument_Serif,
+  Inter,
+  JetBrains_Mono,
+} from 'next/font/google';
 import './globals.css';
 
-const spaceGrotesk = Space_Grotesk({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
-  weight: ['400', '500', '600', '700'],
+  variable: '--font-bricolage',
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  variable: '--font-instrument-serif',
+  weight: ['400'],
+  style: ['normal', 'italic'],
   display: 'swap',
 });
 
@@ -23,16 +36,16 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-export const viewport: Viewport = { themeColor: '#080B12' };
+export const viewport: Viewport = { themeColor: '#07080A' };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://nayantsrivastava.in'),
   title: {
     template: '%s — Nayant Srivastava',
-    default: 'Nayant Srivastava — Personal Website & Engineering Tech Hub',
+    default: 'Nayant Srivastava — AI & Systems Engineer',
   },
   description:
-    'Personal Website & Engineering Tech Hub of Nayant Srivastava. Exploring computation through artificial intelligence, systems, algorithms, mathematics, graphics, and interactive technology.',
+    'Personal Engineering Atelier & Tech Hub of Nayant Srivastava. Exploring computation through artificial intelligence, systems, algorithms, mathematics, graphics, and interactive worlds.',
   keywords: [
     'Nayant Srivastava',
     'ByteLogic',
@@ -54,16 +67,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://nayantsrivastava.in',
-    title: 'Nayant Srivastava — Personal Website & Engineering Tech Hub',
+    title: 'Nayant Srivastava — AI & Systems Engineer',
     description:
-      'Exploring computation through artificial intelligence, systems, algorithms, mathematics, graphics, and interactive technology.',
+      'Exploring computation through artificial intelligence, systems, algorithms, mathematics, graphics, and interactive worlds.',
     siteName: 'Nayant Srivastava',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nayant Srivastava — Personal Website & Engineering Tech Hub',
+    title: 'Nayant Srivastava — AI & Systems Engineer',
     description:
-      'Exploring computation through artificial intelligence, systems, algorithms, mathematics, graphics, and interactive technology.',
+      'Exploring computation through artificial intelligence, systems, algorithms, mathematics, graphics, and interactive worlds.',
     creator: '@nayantsrivastava',
   },
 };
@@ -77,11 +90,10 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="site"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
-      style={{ '--font-display-face': 'var(--font-space-grotesk)' } as React.CSSProperties}
+      className={`${bricolage.variable} ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body className="min-h-dvh bg-bg font-sans text-fg">
-        <div className="site-backdrop" aria-hidden />
+        <div className="site-backdrop" aria-hidden="true" />
         {children}
       </body>
     </html>

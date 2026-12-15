@@ -153,39 +153,39 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
 
   // Color mapper for thermal temperature
   const getTempColor = (t: number) => {
-    if (t > SAFE_TEMP) return '#F87171';
-    if (t > SAFE_TEMP - 3) return '#F59E0B';
-    if (t > TARGET_TEMP + 1.5) return '#70B7FF';
-    if (t < TARGET_TEMP - 3.0) return '#38BDF8';
-    return '#34D399';
+    if (t > SAFE_TEMP) return '#DF6A62';
+    if (t > SAFE_TEMP - 3) return '#E2855C';
+    if (t > TARGET_TEMP + 1.5) return '#D8AF5A';
+    if (t < TARGET_TEMP - 3.0) return '#B4AEA3';
+    return '#68B994';
   };
 
   return (
-    <section id="simulation" className="py-16 border-b border-white/10 relative">
+    <section id="simulation" className="py-16 border-b border-line relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="font-mono text-xs text-[#70B7FF]">SECTION 02</span>
-              <span className="text-white/30 font-mono text-xs">·</span>
-              <span className="font-mono text-xs uppercase tracking-wider text-white/50">
+              <span className="font-mono text-xs text-accent">SECTION 02</span>
+              <span className="text-fg-muted font-mono text-xs">·</span>
+              <span className="font-mono text-xs uppercase tracking-wider text-fg-muted">
                 CLOSED-LOOP INSTRUMENTATION
               </span>
             </div>
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F7FC]">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-fg">
               Interactive Thermal Simulation
             </h3>
           </div>
 
           {/* Engine Status Banner */}
-          <div className="flex items-center gap-2 font-mono text-xs px-3 py-1.5 border border-white/10 bg-white/[0.02]">
-            <Radio className={`w-3.5 h-3.5 ${liveMode ? 'text-emerald-400 animate-pulse' : 'text-[#70B7FF]'}`} />
-            <span className="text-white/80">
+          <div className="flex items-center gap-2 font-mono text-xs px-3 py-1.5 border border-line bg-fg/[0.02]">
+            <Radio className={`w-3.5 h-3.5 ${liveMode ? 'text-signal-ok animate-pulse' : 'text-accent'}`} />
+            <span className="text-fg-soft">
               {liveMode ? 'Live Python Simulation Runtime' : 'Precomputed Canonical Run'}
             </span>
             {executionLatency !== null && (
-              <span className="text-emerald-400 ml-1">({executionLatency}ms)</span>
+              <span className="text-signal-ok ml-1">({executionLatency}ms)</span>
             )}
           </div>
         </div>
@@ -193,50 +193,50 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
         {/* ========================================================================= */}
         {/* MAIN SIMULATION INSTRUMENTATION PANEL */}
         {/* ========================================================================= */}
-        <div className="border border-white/15 bg-[#080B12] overflow-hidden shadow-2xl">
+        <div className="border border-line-strong bg-bg overflow-hidden shadow-2xl">
           {/* Top Instrumentation Bar */}
-          <div className="p-4 sm:p-5 border-b border-white/10 bg-white/[0.02] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+          <div className="p-4 sm:p-5 border-b border-line bg-fg/[0.02] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
             <div className="flex items-center gap-4">
               <div>
-                <span className="text-white/40 block text-[10px] uppercase">Step</span>
-                <span className="text-white font-bold text-sm">
+                <span className="text-fg-muted block text-[10px] uppercase">Step</span>
+                <span className="text-fg font-bold text-sm">
                   {String(currentStep.step).padStart(2, '0')} / {String(steps.length - 1).padStart(2, '0')}
                 </span>
               </div>
-              <div className="h-6 w-px bg-white/10" />
+              <div className="h-6 w-px bg-line" />
               <div>
-                <span className="text-white/40 block text-[10px] uppercase">Target Setpoint</span>
-                <span className="text-[#70B7FF] font-bold text-sm">{TARGET_TEMP.toFixed(1)}°C</span>
+                <span className="text-fg-muted block text-[10px] uppercase">Target Setpoint</span>
+                <span className="text-accent font-bold text-sm">{TARGET_TEMP.toFixed(1)}°C</span>
               </div>
-              <div className="h-6 w-px bg-white/10" />
+              <div className="h-6 w-px bg-line" />
               <div>
-                <span className="text-white/40 block text-[10px] uppercase">Safe Threshold</span>
-                <span className="text-red-400 font-bold text-sm">{SAFE_TEMP.toFixed(1)}°C</span>
+                <span className="text-fg-muted block text-[10px] uppercase">Safe Threshold</span>
+                <span className="text-signal-crit font-bold text-sm">{SAFE_TEMP.toFixed(1)}°C</span>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
               <div>
-                <span className="text-white/40 block text-[10px] uppercase">Cumulative Energy</span>
-                <span className="text-cyan-400 font-bold text-sm">{cumulativeEnergy.toFixed(2)}</span>
+                <span className="text-fg-muted block text-[10px] uppercase">Cumulative Energy</span>
+                <span className="text-fg font-bold text-sm">{cumulativeEnergy.toFixed(2)}</span>
               </div>
-              <div className="h-6 w-px bg-white/10" />
+              <div className="h-6 w-px bg-line" />
               <div>
-                <span className="text-white/40 block text-[10px] uppercase">Safety Violations</span>
-                <span className={`font-bold text-sm ${safetyViolations > 0 ? 'text-red-400' : 'text-emerald-400'}`}>
+                <span className="text-fg-muted block text-[10px] uppercase">Safety Violations</span>
+                <span className={`font-bold text-sm ${safetyViolations > 0 ? 'text-signal-crit' : 'text-signal-ok'}`}>
                   {safetyViolations}
                 </span>
               </div>
-              <div className="h-6 w-px bg-white/10" />
+              <div className="h-6 w-px bg-line" />
               {/* Fault Alert Badge */}
               <div className="flex items-center gap-1.5">
                 {currentStep.fault_active ? (
-                  <span className="flex items-center gap-1 text-red-400 bg-red-950/40 border border-red-500/40 px-2 py-0.5 rounded text-[11px] font-semibold animate-pulse">
+                  <span className="flex items-center gap-1 text-signal-crit bg-signal-crit/15 border border-signal-crit/40 px-2 py-0.5 rounded text-[11px] font-semibold animate-pulse">
                     <AlertTriangle className="w-3 h-3" />
                     FAULT ACTIVE (Zone 03 Chiller -50%)
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1 text-emerald-400 bg-emerald-950/30 border border-emerald-500/30 px-2 py-0.5 rounded text-[11px]">
+                  <span className="flex items-center gap-1 text-signal-ok bg-signal-ok/15 border border-signal-ok/30 px-2 py-0.5 rounded text-[11px]">
                     <ShieldCheck className="w-3 h-3" />
                     CHILLERS NOMINAL
                   </span>
@@ -247,9 +247,9 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
 
           {/* Zones Visualizer Canvas */}
           <div className="p-5 sm:p-7">
-            <div className="text-[11px] font-mono text-white/40 uppercase tracking-widest mb-4 flex items-center justify-between">
+            <div className="text-[11px] font-mono text-fg-muted uppercase tracking-widest mb-4 flex items-center justify-between">
               <span>THERMAL RACK ZONES ({currentStep.temperatures.length} ZONES DEPLOYED)</span>
-              <span className="text-white/30">AMBIENT: {AMBIENT_TEMP.toFixed(1)}°C</span>
+              <span>AMBIENT: {AMBIENT_TEMP.toFixed(1)}°C</span>
             </div>
 
             {/* Grid of Server Zones */}
@@ -265,20 +265,20 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
                     key={zIdx}
                     className={`relative p-4 border transition-all duration-150 ${
                       isDegraded
-                        ? 'border-red-500/60 bg-red-950/15 shadow-[0_0_15px_rgba(239,68,68,0.2)]'
-                        : 'border-white/10 bg-white/[0.01] hover:border-white/20'
+                        ? 'border-signal-crit/60 bg-signal-crit/10 shadow-[0_0_15px_rgba(223,106,98,0.2)]'
+                        : 'border-line bg-fg/[0.01] hover:border-line-strong'
                     }`}
                   >
                     {/* Degraded corner badge */}
                     {isDegraded && (
-                      <div className="absolute top-0 right-0 bg-red-500 text-[9px] font-mono font-bold text-black px-1.5 py-0.5">
+                      <div className="absolute top-0 right-0 bg-signal-crit text-[9px] font-mono font-bold text-black px-1.5 py-0.5">
                         FAULT (-50%)
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between font-mono text-xs text-white/50 mb-2">
-                      <span className="font-semibold text-white/70">Zone 0{zIdx + 1}</span>
-                      <span className="text-[10px] text-white/40">#{zIdx}</span>
+                    <div className="flex items-center justify-between font-mono text-xs text-fg-muted mb-2">
+                      <span className="font-semibold text-fg-soft">Zone 0{zIdx + 1}</span>
+                      <span className="text-[10px]">#{zIdx}</span>
                     </div>
 
                     {/* Temperature Digital Readout */}
@@ -289,7 +289,7 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
                       >
                         {temp.toFixed(1)}°C
                       </div>
-                      <div className="text-[10px] font-mono text-white/50 flex items-center gap-1 mt-0.5">
+                      <div className="text-[10px] font-mono text-fg-muted flex items-center gap-1 mt-0.5">
                         <Thermometer className="w-3 h-3" />
                         <span>Δ {temp > TARGET_TEMP ? `+${(temp - TARGET_TEMP).toFixed(1)}` : (temp - TARGET_TEMP).toFixed(1)}°C</span>
                       </div>
@@ -298,13 +298,13 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
                     {/* Actuation Cooling Command Meter */}
                     <div className="space-y-2 text-[11px] font-mono">
                       <div>
-                        <div className="flex justify-between text-white/60 text-[10px] mb-1">
+                        <div className="flex justify-between text-fg-soft text-[10px] mb-1">
                           <span>Cooling</span>
-                          <span className="text-cyan-400 font-bold">{(cooling * 100).toFixed(0)}%</span>
+                          <span className="text-signal-ok font-bold">{(cooling * 100).toFixed(0)}%</span>
                         </div>
-                        <div className="w-full h-1.5 bg-white/10 rounded-none overflow-hidden">
+                        <div className="w-full h-1.5 bg-fg/10 rounded-none overflow-hidden">
                           <div
-                            className="h-full bg-cyan-400 transition-all duration-200"
+                            className="h-full bg-signal-ok transition-all duration-200"
                             style={{ width: `${Math.min(100, Math.max(0, cooling * 100))}%` }}
                           />
                         </div>
@@ -312,13 +312,13 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
 
                       {/* Workload Meter */}
                       <div>
-                        <div className="flex justify-between text-white/60 text-[10px] mb-1">
+                        <div className="flex justify-between text-fg-soft text-[10px] mb-1">
                           <span>Workload</span>
-                          <span className="text-[#70B7FF]">{(workload * 100).toFixed(0)}%</span>
+                          <span className="text-accent">{(workload * 100).toFixed(0)}%</span>
                         </div>
-                        <div className="w-full h-1.5 bg-white/10 rounded-none overflow-hidden">
+                        <div className="w-full h-1.5 bg-fg/10 rounded-none overflow-hidden">
                           <div
-                            className="h-full bg-[#70B7FF] transition-all duration-200"
+                            className="h-full bg-accent transition-all duration-200"
                             style={{ width: `${Math.min(100, Math.max(0, workload * 100))}%` }}
                           />
                         </div>
@@ -331,9 +331,9 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
           </div>
 
           {/* Scrubber Timeline Bar */}
-          <div className="px-5 sm:px-7 py-3 border-t border-white/10 bg-white/[0.01]">
+          <div className="px-5 sm:px-7 py-3 border-t border-line bg-fg/[0.01]">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[10px] text-white/40 w-12">t = {currentStep.step}</span>
+              <span className="font-mono text-[10px] text-fg-muted w-12">t = {currentStep.step}</span>
               <input
                 type="range"
                 min={0}
@@ -343,20 +343,20 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
                   setIsPlaying(false);
                   setCurrentStepIndex(Number(e.target.value));
                 }}
-                className="w-full h-1.5 bg-white/10 accent-[#70B7FF] cursor-pointer"
+                className="w-full h-1.5 bg-fg/10 accent-accent cursor-pointer"
               />
-              <span className="font-mono text-[10px] text-white/40 w-12 text-right">t = {steps.length - 1}</span>
+              <span className="font-mono text-[10px] text-fg-muted w-12 text-right">t = {steps.length - 1}</span>
             </div>
           </div>
 
           {/* Bottom Controls Deck */}
-          <div className="p-4 sm:p-5 border-t border-white/10 bg-[#080B12] flex flex-wrap items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 border-t border-line bg-bg flex flex-wrap items-center justify-between gap-4">
             {/* Playback Actions */}
             <div className="flex items-center gap-2">
               <button
                 onClick={handleStepForward}
                 disabled={currentStepIndex >= steps.length - 1}
-                className="px-3.5 py-2 font-mono text-xs font-bold bg-[#70B7FF] text-black hover:bg-[#A8D4FF] active:bg-[#5AA3EC] transition-all flex items-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed shadow-[0_0_12px_rgba(112,183,255,0.3)]"
+                className="px-3.5 py-2 font-mono text-xs font-bold bg-accent text-accent-ink hover:bg-accent-hi transition-all flex items-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                 title="Advance single time step on the Python control engine"
               >
                 <StepForward className="w-3.5 h-3.5 fill-current" />
@@ -365,16 +365,16 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
 
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="px-3 py-2 font-mono text-xs border border-white/20 bg-white/5 hover:bg-white/10 text-white transition-all flex items-center gap-1.5"
+                className="px-3 py-2 font-mono text-xs border border-line-strong bg-fg/5 hover:bg-fg/10 text-fg transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 {isPlaying ? (
                   <>
-                    <Pause className="w-3.5 h-3.5 fill-current text-[#70B7FF]" />
+                    <Pause className="w-3.5 h-3.5 fill-current text-accent" />
                     <span>Pause</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-3.5 h-3.5 fill-current text-[#70B7FF]" />
+                    <Play className="w-3.5 h-3.5 fill-current text-accent" />
                     <span>Run</span>
                   </>
                 )}
@@ -382,23 +382,23 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
 
               <button
                 onClick={handleReset}
-                className="p-2 border border-white/15 bg-white/5 hover:bg-white/10 text-white/60 hover:text-white transition-all"
+                className="p-2 border border-line bg-fg/5 hover:bg-fg/10 text-fg-soft hover:text-fg transition-all cursor-pointer"
                 title="Reset simulation to step 0"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
 
               {/* Speed toggle */}
-              <div className="hidden sm:flex items-center gap-1 text-[10px] font-mono text-white/50 pl-2">
+              <div className="hidden sm:flex items-center gap-1 text-[10px] font-mono text-fg-muted pl-2">
                 <span>Speed:</span>
                 {[600, 300, 150].map((spd) => (
                   <button
                     key={spd}
                     onClick={() => setPlaybackSpeed(spd)}
-                    className={`px-1.5 py-0.5 border ${
+                    className={`px-1.5 py-0.5 border cursor-pointer ${
                       playbackSpeed === spd
-                        ? 'border-[#70B7FF] text-[#70B7FF] bg-[#70B7FF]/10'
-                        : 'border-white/10 text-white/40 hover:text-white/70'
+                        ? 'border-accent text-accent bg-accent/10'
+                        : 'border-line text-fg-muted hover:text-fg'
                     }`}
                   >
                     {spd === 600 ? '1x' : spd === 300 ? '2x' : '4x'}
@@ -410,8 +410,8 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
             {/* Controller Selector */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-1.5">
-                <span className="font-mono text-[10px] uppercase text-white/40">Controller:</span>
-                <div className="flex border border-white/10 bg-white/[0.02]">
+                <span className="font-mono text-[10px] uppercase text-fg-muted">Controller:</span>
+                <div className="flex border border-line bg-fg/[0.02]">
                   {[
                     { id: 'rule_based', label: 'Rule-Based' },
                     { id: 'pid', label: 'PID' },
@@ -421,10 +421,10 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
                     <button
                       key={ctrl.id}
                       onClick={() => onControllerChange(ctrl.id)}
-                      className={`px-2.5 py-1 font-mono text-xs transition-all ${
+                      className={`px-2.5 py-1 font-mono text-xs transition-all cursor-pointer ${
                         selectedController === ctrl.id
-                          ? 'bg-[#70B7FF]/20 text-[#70B7FF] border-b-2 border-[#70B7FF] font-semibold'
-                          : 'text-white/60 hover:text-white hover:bg-white/5'
+                          ? 'bg-accent/20 text-accent border-b-2 border-accent font-semibold'
+                          : 'text-fg-soft hover:text-fg hover:bg-fg/5'
                       }`}
                     >
                       {ctrl.label}
@@ -435,11 +435,11 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
 
               {/* Scenario Selector */}
               <div className="flex items-center gap-1.5">
-                <span className="font-mono text-[10px] uppercase text-white/40">Task:</span>
+                <span className="font-mono text-[10px] uppercase text-fg-muted">Task:</span>
                 <select
                   value={task}
                   onChange={(e) => setTask(e.target.value as 'medium' | 'easy' | 'hard')}
-                  className="bg-[#080B12] border border-white/15 text-white/80 font-mono text-xs px-2 py-1 outline-none focus:border-[#70B7FF]"
+                  className="bg-bg border border-line-strong text-fg font-mono text-xs px-2 py-1 outline-none focus:border-accent"
                 >
                   <option value="medium">Medium (5-Zone, Canonical)</option>
                   <option value="easy">Easy (3-Zone)</option>
@@ -450,10 +450,10 @@ export const AdctmSimulationCanvas: React.FC<AdctmSimulationCanvasProps> = ({
               {/* Fault Toggle */}
               <button
                 onClick={() => setFaultEnabled(!faultEnabled)}
-                className={`px-2.5 py-1 font-mono text-xs border transition-all flex items-center gap-1.5 ${
+                className={`px-2.5 py-1 font-mono text-xs border transition-all flex items-center gap-1.5 cursor-pointer ${
                   faultEnabled
-                    ? 'border-red-500/40 text-red-400 bg-red-950/20'
-                    : 'border-white/10 text-white/40 hover:text-white/70'
+                    ? 'border-signal-crit/40 text-signal-crit bg-signal-crit/15'
+                    : 'border-line text-fg-muted hover:text-fg'
                 }`}
                 title="Toggle mid-episode chiller degradation fault at step 10 on Zone 03"
               >

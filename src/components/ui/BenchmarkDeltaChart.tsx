@@ -26,7 +26,7 @@ export const BenchmarkDeltaChart: React.FC<BenchmarkDeltaChartProps> = ({ projec
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-line">
           <div>
             <span className="font-mono text-[10px] text-accent uppercase tracking-wider block">
-              EMPIRICAL BENCHMARK // 24-HOUR TELEMETRY SWEEP
+              EMPIRICAL BENCHMARK — 24-HOUR TELEMETRY SWEEP
             </span>
             <h4 className="font-mono text-sm sm:text-base font-bold text-fg mt-0.5">
               Power Usage Effectiveness (PUE) vs. Traditional Reactive PID
@@ -48,24 +48,24 @@ export const BenchmarkDeltaChart: React.FC<BenchmarkDeltaChartProps> = ({ projec
           <svg viewBox="0 0 760 260" className="w-full min-w-[620px] h-auto select-none">
             <defs>
               <linearGradient id="pueDeltaFill" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#70B7FF" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#70B7FF" stopOpacity="0.02" />
+                <stop offset="0%" stopColor="#D8AF5A" stopOpacity="0.24" />
+                <stop offset="100%" stopColor="#D8AF5A" stopOpacity="0.02" />
               </linearGradient>
             </defs>
 
-            <g stroke="rgba(255,255,255,0.06)" strokeWidth="1">
+            <g stroke="rgba(243,239,230,0.06)" strokeWidth="1">
               <line x1="60" y1="30" x2="730" y2="30" />
               <line x1="60" y1="80" x2="730" y2="80" />
               <line x1="60" y1="130" x2="730" y2="130" />
               <line x1="60" y1="180" x2="730" y2="180" />
-              <line x1="60" y1="220" x2="730" y2="220" stroke="rgba(255,255,255,0.14)" />
+              <line x1="60" y1="220" x2="730" y2="220" stroke="rgba(243,239,230,0.14)" />
             </g>
 
-            <text x="50" y="34" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="end">1.70</text>
-            <text x="50" y="84" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="end">1.50</text>
-            <text x="50" y="134" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="end">1.30</text>
-            <text x="50" y="184" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="end">1.10</text>
-            <text x="50" y="224" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="end">1.00</text>
+            <text x="50" y="34" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="end">1.70</text>
+            <text x="50" y="84" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="end">1.50</text>
+            <text x="50" y="134" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="end">1.30</text>
+            <text x="50" y="184" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="end">1.10</text>
+            <text x="50" y="224" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="end">1.00</text>
 
             <polygon
               points="70,95 160,102 250,82 340,60 430,50 520,62 610,85 700,92 700,172 610,168 520,163 430,160 340,160 250,165 160,175 70,170"
@@ -75,7 +75,7 @@ export const BenchmarkDeltaChart: React.FC<BenchmarkDeltaChartProps> = ({ projec
             <polyline
               points="70,95 160,102 250,82 340,60 430,50 520,62 610,85 700,92"
               fill="none"
-              stroke="#69788E"
+              stroke="#767067"
               strokeWidth="2"
               strokeDasharray="4 4"
             />
@@ -83,7 +83,7 @@ export const BenchmarkDeltaChart: React.FC<BenchmarkDeltaChartProps> = ({ projec
             <polyline
               points="70,170 160,175 250,165 340,160 430,160 520,163 610,168 700,172"
               fill="none"
-              stroke="#70B7FF"
+              stroke="#D8AF5A"
               strokeWidth="2.5"
             />
 
@@ -100,11 +100,11 @@ export const BenchmarkDeltaChart: React.FC<BenchmarkDeltaChartProps> = ({ projec
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
                   {hoveredIndex === i && (
-                    <line x1={x} y1={30} x2={x} y2={220} stroke="#70B7FF" strokeWidth="1" strokeDasharray="2 2" />
+                    <line x1={x} y1={30} x2={x} y2={220} stroke="#D8AF5A" strokeWidth="1" strokeDasharray="2 2" />
                   )}
-                  <circle cx={x} cy={yAdctm} r={hoveredIndex === i ? '5' : '3.5'} fill="#70B7FF" />
-                  <circle cx={x} cy={yPid} r="3" fill="#A0AEC0" />
-                  <text x={x} y="240" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="middle">
+                  <circle cx={x} cy={yAdctm} r={hoveredIndex === i ? '5' : '3.5'} fill="#D8AF5A" />
+                  <circle cx={x} cy={yPid} r="3" fill="#B4AEA3" />
+                  <text x={x} y="240" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="middle">
                     {d.hour}
                   </text>
                 </g>
@@ -112,8 +112,8 @@ export const BenchmarkDeltaChart: React.FC<BenchmarkDeltaChartProps> = ({ projec
             })}
 
             <g transform="translate(430, 30)">
-              <rect x="-65" y="-12" width="130" height="22" fill="#080B12" stroke="#70B7FF" strokeWidth="1" />
-              <text x="0" y="3" fill="#70B7FF" fontSize="9" fontFamily="monospace" fontWeight="bold" textAnchor="middle">
+              <rect x="-65" y="-12" width="130" height="22" fill="#07080A" stroke="#D8AF5A" strokeWidth="1" />
+              <text x="0" y="3" fill="#D8AF5A" fontSize="9" fontFamily="monospace" fontWeight="bold" textAnchor="middle">
                 PEAK DELTA: -28.4%
               </text>
             </g>
@@ -135,7 +135,7 @@ export const BenchmarkDeltaChart: React.FC<BenchmarkDeltaChartProps> = ({ projec
               ADCTM PUE: <strong className="text-accent">{hoveredIndex !== null ? data[hoveredIndex].adctm : '1.16'}</strong>
             </span>
             <span>
-              Cooling Energy Saved: <strong className="text-emerald-400">{hoveredIndex !== null ? data[hoveredIndex].delta : '-28.4%'}</strong>
+              Cooling Energy Saved: <strong className="text-signal-ok">{hoveredIndex !== null ? data[hoveredIndex].delta : '-28.4%'}</strong>
             </span>
           </div>
         </div>
@@ -149,7 +149,7 @@ export const BenchmarkDeltaChart: React.FC<BenchmarkDeltaChartProps> = ({ projec
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-line">
           <div>
             <span className="font-mono text-[10px] text-accent uppercase tracking-wider block">
-              PARETO FRONTIER // LATENCY VS ACCURACY
+              PARETO FRONTIER — LATENCY VS ACCURACY
             </span>
             <h4 className="font-mono text-sm sm:text-base font-bold text-fg mt-0.5">
               Anomaly Isolation Latency vs. Diagnostic Precision
@@ -162,26 +162,26 @@ export const BenchmarkDeltaChart: React.FC<BenchmarkDeltaChartProps> = ({ projec
           <svg viewBox="0 0 720 250" className="w-full min-w-[580px] h-auto select-none">
             <defs>
               <linearGradient id="paretoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#69788E" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#70B7FF" stopOpacity="0.9" />
+                <stop offset="0%" stopColor="#767067" stopOpacity="0.8" />
+                <stop offset="100%" stopColor="#D8AF5A" stopOpacity="0.9" />
               </linearGradient>
             </defs>
 
-            <g stroke="rgba(255,255,255,0.06)" strokeWidth="1">
+            <g stroke="rgba(243,239,230,0.06)" strokeWidth="1">
               <line x1="60" y1="30" x2="680" y2="30" />
               <line x1="60" y1="80" x2="680" y2="80" />
               <line x1="60" y1="130" x2="680" y2="130" />
               <line x1="60" y1="180" x2="680" y2="180" />
-              <line x1="60" y1="210" x2="680" y2="210" stroke="rgba(255,255,255,0.14)" />
+              <line x1="60" y1="210" x2="680" y2="210" stroke="rgba(243,239,230,0.14)" />
             </g>
 
-            <text x="50" y="34" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="end">100%</text>
-            <text x="50" y="84" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="end">90%</text>
-            <text x="50" y="134" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="end">80%</text>
-            <text x="50" y="184" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="end">70%</text>
+            <text x="50" y="34" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="end">100%</text>
+            <text x="50" y="84" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="end">90%</text>
+            <text x="50" y="134" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="end">80%</text>
+            <text x="50" y="184" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="end">70%</text>
 
-            <line x1="380" y1="20" x2="380" y2="210" stroke="#F87171" strokeWidth="1" strokeDasharray="3 3" />
-            <text x="385" y="40" fill="#F87171" fontSize="8" fontFamily="monospace">
+            <line x1="380" y1="20" x2="380" y2="210" stroke="#DF6A62" strokeWidth="1" strokeDasharray="3 3" />
+            <text x="385" y="40" fill="#DF6A62" fontSize="8" fontFamily="monospace">
               HARD 10ms DEADLINE
             </text>
 
@@ -193,29 +193,29 @@ export const BenchmarkDeltaChart: React.FC<BenchmarkDeltaChartProps> = ({ projec
               strokeDasharray="4 4"
             />
 
-            <circle cx="120" cy="180" r="4.5" fill="#A0AEC0" />
-            <text x="130" y="183" fill="#A0AEC0" fontSize="9" fontFamily="monospace">
+            <circle cx="120" cy="180" r="4.5" fill="#B4AEA3" />
+            <text x="130" y="183" fill="#B4AEA3" fontSize="9" fontFamily="monospace">
               Fixed Threshold (0.4ms, 71.4%)
             </text>
 
-            <circle cx="280" cy="48" r="6" fill="#70B7FF" stroke="#080B12" strokeWidth="2" />
-            <rect x="230" y="60" width="165" height="34" fill="#080B12" stroke="#70B7FF" strokeWidth="1" />
-            <text x="240" y="74" fill="#70B7FF" fontSize="9" fontFamily="monospace" fontWeight="bold">
+            <circle cx="280" cy="48" r="6" fill="#D8AF5A" stroke="#07080A" strokeWidth="2" />
+            <rect x="230" y="60" width="165" height="34" fill="#07080A" stroke="#D8AF5A" strokeWidth="1" />
+            <text x="240" y="74" fill="#D8AF5A" fontSize="9" fontFamily="monospace" fontWeight="bold">
               ★ T-GNN (4.2ms, 99.1%)
             </text>
-            <text x="240" y="87" fill="#A0AEC0" fontSize="8" fontFamily="monospace">
+            <text x="240" y="87" fill="#B4AEA3" fontSize="8" fontFamily="monospace">
               48KB SRAM · RAD-HARD
             </text>
 
-            <circle cx="620" cy="40" r="4.5" fill="#69788E" />
-            <text x="520" y="28" fill="#69788E" fontSize="9" fontFamily="monospace">
+            <circle cx="620" cy="40" r="4.5" fill="#767067" />
+            <text x="520" y="28" fill="#767067" fontSize="9" fontFamily="monospace">
               FP32 Dense GNN (148ms, 99.4%)
             </text>
 
-            <text x="120" y="225" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="middle">0.4ms</text>
-            <text x="280" y="225" fill="#70B7FF" fontSize="9" fontFamily="monospace" fontWeight="bold" textAnchor="middle">4.2ms</text>
-            <text x="380" y="225" fill="#F87171" fontSize="9" fontFamily="monospace" textAnchor="middle">10.0ms</text>
-            <text x="620" y="225" fill="#69788E" fontSize="9" fontFamily="monospace" textAnchor="middle">150ms</text>
+            <text x="120" y="225" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="middle">0.4ms</text>
+            <text x="280" y="225" fill="#D8AF5A" fontSize="9" fontFamily="monospace" fontWeight="bold" textAnchor="middle">4.2ms</text>
+            <text x="380" y="225" fill="#DF6A62" fontSize="9" fontFamily="monospace" textAnchor="middle">10.0ms</text>
+            <text x="620" y="225" fill="#767067" fontSize="9" fontFamily="monospace" textAnchor="middle">150ms</text>
           </svg>
         </div>
       </div>

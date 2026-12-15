@@ -258,9 +258,9 @@ export function LabWorkbench() {
         const phase = (val * 5.2) % 1;
         const contour = phase < 0.065 || phase > 0.935 ? 1 : 0;
 
-        const r = Math.round(8 + (1 - t) * 14 + contour * 34);
-        const g = Math.round(11 + (1 - t) * 28 + contour * 56);
-        const b = Math.round(18 + (1 - t) * 58 + contour * 92);
+        const r = Math.round(7 + (1 - t) * 28 + contour * 64);
+        const g = Math.round(8 + (1 - t) * 21 + contour * 49);
+        const b = Math.round(10 + (1 - t) * 9 + contour * 22);
 
         const idx = (py * w + px) * 4;
         data[idx] = r;
@@ -272,7 +272,7 @@ export function LabWorkbench() {
     octx.putImageData(img, 0, 0);
 
     // Subtle coordinate grid overlay
-    octx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    octx.strokeStyle = 'rgba(243, 239, 230, 0.045)';
     octx.lineWidth = 1;
     for (let i = 1; i < 6; i++) {
       const gx = (w / 6) * i;
@@ -469,7 +469,7 @@ export function LabWorkbench() {
           if (idx === 0) ctx.moveTo(px, py);
           else ctx.lineTo(px, py);
         });
-        ctx.strokeStyle = '#70B7FF';
+        ctx.strokeStyle = '#D8AF5A';
         ctx.lineWidth = 2;
         ctx.stroke();
 
@@ -477,7 +477,7 @@ export function LabWorkbench() {
         st.trail.forEach((pt, idx) => {
           if (idx % 3 !== 0) return;
           const [px, py] = toPx(pt[0], pt[1]);
-          ctx.fillStyle = 'rgba(112, 183, 255, 0.55)';
+          ctx.fillStyle = 'rgba(216, 175, 90, 0.58)';
           ctx.beginPath();
           ctx.arc(px, py, 2, 0, Math.PI * 2);
           ctx.fill();
@@ -491,7 +491,7 @@ export function LabWorkbench() {
       ];
       minima.forEach(([mx, my, label]) => {
         const [px, py] = toPx(mx, my);
-        ctx.strokeStyle = 'rgba(245, 247, 252, 0.35)';
+        ctx.strokeStyle = 'rgba(243, 239, 230, 0.35)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(px - 6, py);
@@ -500,20 +500,20 @@ export function LabWorkbench() {
         ctx.lineTo(px, py + 6);
         ctx.stroke();
 
-        ctx.fillStyle = 'rgba(160, 174, 192, 0.72)';
+        ctx.fillStyle = 'rgba(180, 174, 163, 0.78)';
         ctx.font = '10px monospace';
         ctx.fillText(label, px + 8, py + 3);
       });
 
       // Draw current optimizer particle
       const [cx, cy] = toPx(st.x, st.y);
-      ctx.fillStyle = 'rgba(112, 183, 255, 0.22)';
+      ctx.fillStyle = 'rgba(216, 175, 90, 0.24)';
       ctx.beginPath();
       ctx.arc(cx, cy, 11, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#F5F7FC';
-      ctx.strokeStyle = '#70B7FF';
+      ctx.fillStyle = '#F3EFE6';
+      ctx.strokeStyle = '#D8AF5A';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
@@ -562,14 +562,14 @@ export function LabWorkbench() {
             const shade = (id % 5) * 4;
             const idx = (py * cellW + px) * 4;
             if (isEdge) {
-              data[idx] = 112;
-              data[idx + 1] = 183;
-              data[idx + 2] = 255;
-              data[idx + 3] = 180;
+              data[idx] = 216;
+              data[idx + 1] = 175;
+              data[idx + 2] = 90;
+              data[idx + 3] = 185;
             } else {
               data[idx] = 10 + shade;
-              data[idx + 1] = 16 + shade;
-              data[idx + 2] = 26 + shade * 2;
+              data[idx + 1] = 11 + shade;
+              data[idx + 2] = 14 + shade;
               data[idx + 3] = 255;
             }
           }
@@ -581,7 +581,7 @@ export function LabWorkbench() {
       }
 
       // Draw Delaunay-like neighbor chords & generator nodes
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.strokeStyle = 'rgba(243, 239, 230, 0.08)';
       ctx.lineWidth = 1;
       for (let i = 0; i < sites.length; i++) {
         for (let j = i + 1; j < sites.length; j++) {
@@ -601,15 +601,15 @@ export function LabWorkbench() {
       sites.forEach((s, i) => {
         const sx = s.x * w;
         const sy = s.y * h;
-        ctx.fillStyle = '#F5F7FC';
-        ctx.strokeStyle = '#70B7FF';
+        ctx.fillStyle = '#F3EFE6';
+        ctx.strokeStyle = '#D8AF5A';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(sx, sy, 4, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = 'rgba(160, 174, 192, 0.8)';
+        ctx.fillStyle = 'rgba(180, 174, 163, 0.85)';
         ctx.font = '10px monospace';
         ctx.fillText(`S${i}`, sx + 7, sy + 3);
       });
@@ -618,7 +618,7 @@ export function LabWorkbench() {
       const cw = w / DIFF_COLS;
       const ch = h / DIFF_ROWS;
 
-      ctx.fillStyle = '#080B12';
+      ctx.fillStyle = '#07080A';
       ctx.fillRect(0, 0, w, h);
 
       for (let r = 0; r < DIFF_ROWS; r++) {
@@ -627,22 +627,22 @@ export function LabWorkbench() {
           const x = c * cw;
           const y = r * ch;
 
-          // Map scalar field u -> slate dark (#0E1420) -> electric blue (#70B7FF) -> white core (#F5F7FC)
-          const rr = Math.round(14 + u * 98 + (u > 0.72 ? (u - 0.72) * 420 : 0));
-          const gg = Math.round(20 + u * 163 + (u > 0.72 ? (u - 0.72) * 240 : 0));
-          const bb = Math.round(32 + u * 223);
+          // Thermal field u -> Obsidian (#0A0B0E) -> Bronze (#8C6A27) -> Gilded Amber (#D8AF5A) -> Incandescent Bone (#FFF7E2)
+          const rr = Math.round(10 + u * 212 + (u > 0.7 ? (u - 0.7) * 110 : 0));
+          const gg = Math.round(11 + u * 165 + (u > 0.7 ? (u - 0.7) * 235 : 0));
+          const bb = Math.round(14 + u * 74 + (u > 0.7 ? (u - 0.7) * 450 : 0));
 
-          ctx.fillStyle = `rgb(${Math.min(245, rr)}, ${Math.min(247, gg)}, ${Math.min(255, bb)})`;
+          ctx.fillStyle = `rgb(${Math.min(255, rr)}, ${Math.min(247, gg)}, ${Math.min(226, bb)})`;
           ctx.fillRect(x + 0.5, y + 0.5, cw - 1, ch - 1);
         }
       }
     } else if (activeModule === 'systems') {
       const r = ringRef.current;
-      ctx.fillStyle = '#080B12';
+      ctx.fillStyle = '#07080A';
       ctx.fillRect(0, 0, w, h);
 
       // Subtle schematic grid
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.strokeStyle = 'rgba(243, 239, 230, 0.04)';
       ctx.lineWidth = 1;
       for (let gx = 0; gx < w; gx += 32) {
         ctx.beginPath();
@@ -668,12 +668,12 @@ export function LabWorkbench() {
         ctx.closePath();
 
         if (val > 0.05) {
-          ctx.fillStyle = 'rgba(112, 183, 255, 0.82)';
+          ctx.fillStyle = 'rgba(216, 175, 90, 0.86)';
         } else {
-          ctx.fillStyle = '#141D2B';
+          ctx.fillStyle = '#13161C';
         }
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.strokeStyle = 'rgba(243, 239, 230, 0.1)';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -691,16 +691,16 @@ export function LabWorkbench() {
         ctx.fillText(label, px + 6, py + 3);
       };
 
-      drawPtr(r.head, '#70B7FF', 'HEAD', 1.15);
-      drawPtr(r.tail, '#F5F7FC', 'TAIL', 0.45);
+      drawPtr(r.head, '#D8AF5A', 'HEAD', 1.15);
+      drawPtr(r.tail, '#F3EFE6', 'TAIL', 0.45);
 
       // Center occupancy readout
       const occ = (r.head - r.tail + RING_CAP) % RING_CAP;
-      ctx.fillStyle = '#F5F7FC';
+      ctx.fillStyle = '#F3EFE6';
       ctx.font = 'bold 20px monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`${occ}/${RING_CAP}`, cx, cy + 4);
-      ctx.fillStyle = '#69788E';
+      ctx.fillStyle = '#767067';
       ctx.font = '10px monospace';
       ctx.fillText('RING SLOTS', cx, cy + 19);
       ctx.textAlign = 'left';
@@ -717,17 +717,17 @@ export function LabWorkbench() {
       const bh = 44;
       stages.forEach((st, idx) => {
         const by = 42 + idx * 58;
-        ctx.fillStyle = '#0E1420';
+        ctx.fillStyle = '#0D0F13';
         ctx.fillRect(bx, by, bw, bh);
-        ctx.strokeStyle = st.active ? 'rgba(112, 183, 255, 0.45)' : 'rgba(255, 255, 255, 0.09)';
+        ctx.strokeStyle = st.active ? 'rgba(216, 175, 90, 0.45)' : 'rgba(243, 239, 230, 0.09)';
         ctx.lineWidth = 1;
         ctx.strokeRect(bx, by, bw, bh);
 
-        ctx.fillStyle = '#69788E';
+        ctx.fillStyle = '#767067';
         ctx.font = '9px monospace';
         ctx.fillText(st.title, bx + 10, by + 16);
 
-        ctx.fillStyle = '#F5F7FC';
+        ctx.fillStyle = '#F3EFE6';
         ctx.font = '11px monospace';
         ctx.fillText(st.metric, bx + 10, by + 33);
       });
@@ -936,7 +936,7 @@ export function LabWorkbench() {
       {/* Main Split Workbench */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left: Interactive Canvas Viewport */}
-        <div className="lg:col-span-8 p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-line bg-[#060910]">
+        <div className="lg:col-span-8 p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-line bg-[#050608]">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
               {currentMeta.domain}
@@ -1001,7 +1001,7 @@ export function LabWorkbench() {
                       step={0.01}
                       value={learningRate}
                       onChange={(e) => setLearningRate(parseFloat(e.target.value))}
-                      className="w-full accent-[#70B7FF] cursor-pointer"
+                      className="w-full accent-accent cursor-pointer"
                     />
                   </label>
                   <label className="block">
@@ -1016,7 +1016,7 @@ export function LabWorkbench() {
                       step={0.02}
                       value={momentum}
                       onChange={(e) => setMomentum(parseFloat(e.target.value))}
-                      className="w-full accent-[#70B7FF] cursor-pointer"
+                      className="w-full accent-accent cursor-pointer"
                     />
                   </label>
                 </>
@@ -1043,7 +1043,7 @@ export function LabWorkbench() {
                     step={0.01}
                     value={diffusivity}
                     onChange={(e) => setDiffusivity(parseFloat(e.target.value))}
-                    className="w-full accent-[#70B7FF] cursor-pointer"
+                    className="w-full accent-accent cursor-pointer"
                   />
                 </label>
               )}
@@ -1062,7 +1062,7 @@ export function LabWorkbench() {
                       step={1}
                       value={producerRate}
                       onChange={(e) => setProducerRate(parseInt(e.target.value, 10))}
-                      className="w-full accent-[#70B7FF] cursor-pointer"
+                      className="w-full accent-accent cursor-pointer"
                     />
                   </label>
                   <label className="block">
@@ -1077,7 +1077,7 @@ export function LabWorkbench() {
                       step={1}
                       value={consumerDrain}
                       onChange={(e) => setConsumerDrain(parseInt(e.target.value, 10))}
-                      className="w-full accent-[#70B7FF] cursor-pointer"
+                      className="w-full accent-accent cursor-pointer"
                     />
                   </label>
                 </>
@@ -1163,7 +1163,7 @@ export function LabWorkbench() {
                 </div>
                 <div className="bg-bg border border-line rounded-[2px] p-2.5">
                   <div className="text-[10px] text-fg-muted">DROPPED</div>
-                  <div className={`mt-0.5 ${ringStats.dropped > 0 ? 'text-[#F59E0B]' : 'text-[#34D399]'}`}>
+                  <div className={`mt-0.5 ${ringStats.dropped > 0 ? 'text-signal-warn' : 'text-signal-ok'}`}>
                     {ringStats.dropped}
                   </div>
                 </div>

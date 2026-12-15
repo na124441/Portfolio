@@ -75,35 +75,35 @@ export const LastTransistorJournal: React.FC = () => {
   const activePhase = JOURNAL_PHASES[activePhaseIndex] || JOURNAL_PHASES[0];
 
   return (
-    <section className="p-6 sm:p-8 bg-[#05070C] border border-line-strong corner-brackets space-y-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-line">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 border border-accent-line bg-accent-soft flex items-center justify-center text-accent">
+    <section className="p-6 sm:p-10 bg-bg-2/70 border border-line space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-line">
+        <div className="flex items-center gap-3.5">
+          <div className="w-10 h-10 border border-accent-line bg-accent-soft flex items-center justify-center text-accent">
             <Gamepad2 className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-display text-xl font-bold tracking-[0.02em] text-fg">
-                Last Transistor: Architecture Journal
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h3 className="font-display text-2xl font-bold tracking-tight text-fg">
+                Last Transistor: Architecture{' '}
+                <span className="font-serif italic font-normal text-gilded">journal.</span>
               </h3>
               <Badge variant="gold" size="sm">
                 Long-term Horizon
               </Badge>
             </div>
             <p className="font-mono text-xs text-fg-muted mt-0.5">
-              An open engineering log detailing custom engine milestones, mathematical breakthroughs, and failure autopsies.
+              Engine milestones, mathematical breakthroughs, and failure autopsies.
             </p>
           </div>
         </div>
 
-        <span className="font-mono text-xs text-accent uppercase tracking-wider">
+        <span className="font-mono text-[11px] text-accent uppercase tracking-widest">
           Living Document
         </span>
       </div>
 
       {/* Phase selection timeline bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-line border border-line">
         {JOURNAL_PHASES.map((phase, idx) => {
           const isSelected = activePhaseIndex === idx;
           return (
@@ -111,10 +111,10 @@ export const LastTransistorJournal: React.FC = () => {
               key={phase.phase}
               type="button"
               onClick={() => setActivePhaseIndex(idx)}
-              className={`p-3 text-left border transition-colors cursor-pointer ${
+              className={`p-3.5 text-left transition-colors cursor-pointer ${
                 isSelected
-                  ? 'border-accent bg-accent-soft text-fg'
-                  : 'border-line bg-bg text-fg-soft hover:border-line-strong hover:text-fg'
+                  ? 'bg-surface text-fg border-b-2 border-accent'
+                  : 'bg-bg text-fg-soft hover:bg-bg-2 hover:text-fg'
               }`}
             >
               <div className="flex items-center justify-between text-[10px] font-mono mb-1">
@@ -131,14 +131,14 @@ export const LastTransistorJournal: React.FC = () => {
         })}
       </div>
 
-      {/* Active Phase Deep Dive Card */}
-      <div className="p-6 bg-bg border border-line space-y-6">
+      {/* Active Phase Deep Dive */}
+      <div className="pt-2 space-y-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-line">
           <div>
             <span className="font-mono text-xs text-accent uppercase tracking-wider font-semibold block mb-1">
-              {activePhase.phase} // {activePhase.timeline}
+              {activePhase.phase} — {activePhase.timeline}
             </span>
-            <h4 className="font-display text-lg font-bold text-fg">
+            <h4 className="font-display text-xl font-bold text-fg">
               {activePhase.title}
             </h4>
           </div>
@@ -154,28 +154,28 @@ export const LastTransistorJournal: React.FC = () => {
           {activePhase.description}
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
-          <div className="p-4 bg-bg-2 border border-line space-y-1.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-sans">
+          <div className="pt-4 border-t border-accent/60 space-y-1.5">
             <span className="font-mono text-[10px] uppercase tracking-widest text-accent block">
-              Algorithmic Breakthrough:
+              Algorithmic Breakthrough
             </span>
             <p className="text-fg-soft leading-relaxed">{activePhase.breakthrough}</p>
           </div>
 
-          <div className="p-4 bg-bg-2 border border-line space-y-1.5">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-red-400 block">
-              Core Technical Challenge:
+          <div className="pt-4 border-t border-signal-crit/60 space-y-1.5">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-signal-crit block">
+              Core Technical Challenge
             </span>
             <p className="text-fg-soft leading-relaxed">{activePhase.hardProblem}</p>
           </div>
         </div>
 
-        <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line">
+        <div className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line">
           <div className="flex flex-wrap gap-1.5">
             {activePhase.stack.map((item) => (
               <span
                 key={item}
-                className="font-mono text-[10px] text-fg-soft bg-bg-2 border border-line px-2 py-0.5"
+                className="font-mono text-[10px] text-fg-soft border border-line px-2 py-0.5"
               >
                 {item}
               </span>

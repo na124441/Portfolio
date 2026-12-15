@@ -6,36 +6,40 @@ import { GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-line bg-bg py-14 sm:py-16 text-fg-soft">
+    <footer className="border-t border-line bg-bg pt-16 pb-12 text-fg-soft overflow-hidden">
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-line">
-          {/* Identity column */}
-          <div className="md:col-span-5 space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-line">
+          {/* Editorial Thesis & Identity */}
+          <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 border border-accent-line bg-accent/10 rounded-[2px] flex items-center justify-center font-mono text-[10px] font-bold text-accent">
-                NS
+              <span className="relative w-4 h-4 flex items-center justify-center" aria-hidden="true">
+                <span className="w-3 h-3 rounded-full bg-accent/85" />
+                <span className="absolute right-0 w-2.5 h-2.5 rounded-full bg-bg border border-fg/20" />
               </span>
-              <span className="font-display font-bold text-sm tracking-tight text-fg uppercase">
+              <span className="font-display font-bold text-sm tracking-tight text-fg">
                 {PORTFOLIO_METADATA.name}
               </span>
             </div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-              {PORTFOLIO_METADATA.role}
+
+            <p className="font-serif italic text-2xl sm:text-3xl text-fg leading-snug max-w-md">
+              Computation studied from{' '}
+              <span className="text-accent">first principles</span> to physical hardware.
             </p>
+
             <p className="text-xs font-sans text-fg-muted max-w-sm leading-relaxed">
               {PORTFOLIO_METADATA.tagline}
             </p>
           </div>
 
-          {/* Anchor Index */}
-          <div className="md:col-span-2 space-y-2.5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted">
-              Overview
+          {/* Index */}
+          <div className="md:col-span-2 space-y-3">
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg-muted">
+              Index
             </div>
-            <ul className="space-y-1.5 font-mono text-xs">
+            <ul className="space-y-2 font-mono text-xs">
               <li>
                 <Link href="/#projects" className="hover:text-accent transition-colors">
-                  Engineering
+                  Selected Work
                 </Link>
               </li>
               <li>
@@ -50,18 +54,18 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/#now" className="hover:text-accent transition-colors">
-                  Focus
+                  Now
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Dedicated Routes */}
-          <div className="md:col-span-2 space-y-2.5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted">
+          {/* Monograph Routes */}
+          <div className="md:col-span-2 space-y-3">
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg-muted">
               Archive
             </div>
-            <ul className="space-y-1.5 font-mono text-xs">
+            <ul className="space-y-2 font-mono text-xs">
               <li>
                 <Link href="/work" className="hover:text-accent transition-colors">
                   Case Studies
@@ -69,7 +73,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/lab" className="hover:text-accent transition-colors">
-                  Lab Sweeps
+                  Empirical Sweeps
                 </Link>
               </li>
               <li>
@@ -90,9 +94,9 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Coordinates & Stack */}
-          <div className="md:col-span-3 space-y-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted">
+          {/* Coordinates */}
+          <div className="md:col-span-3 space-y-3.5">
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg-muted">
               Coordinates
             </div>
             <div className="flex items-center gap-3 text-fg-soft">
@@ -101,7 +105,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="p-2 border border-line rounded-[2px] hover:border-accent-line hover:text-accent transition-colors"
+                className="p-2.5 border border-line rounded-[2px] hover:border-accent-line hover:text-accent transition-colors"
               >
                 <GithubIcon size={15} />
               </a>
@@ -110,46 +114,47 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="p-2 border border-line rounded-[2px] hover:border-accent-line hover:text-accent transition-colors"
+                className="p-2.5 border border-line rounded-[2px] hover:border-accent-line hover:text-accent transition-colors"
               >
                 <LinkedinIcon size={15} />
               </a>
               <a
                 href={`mailto:${PORTFOLIO_METADATA.email}`}
                 aria-label="Send email"
-                className="p-2 border border-line rounded-[2px] hover:border-accent-line hover:text-accent transition-colors"
+                className="p-2.5 border border-line rounded-[2px] hover:border-accent-line hover:text-accent transition-colors"
               >
                 <Mail className="w-3.5 h-3.5" />
               </a>
             </div>
 
             <div className="pt-2 space-y-1 font-mono text-[11px] text-fg-muted">
-              <div>Next.js 15 · Tailwind CSS v4 · GSAP</div>
-              <div>Space Grotesk · Inter · JetBrains Mono</div>
+              <div>{PORTFOLIO_METADATA.location}</div>
+              <div>Bricolage · Instrument Serif · JetBrains Mono</div>
             </div>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-fg-muted">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
-              System Online
+        {/* Quiet Monumental Colophon */}
+        <div className="py-8 sm:py-10 border-b border-line flex items-baseline justify-between gap-4 select-none">
+          <div className="font-display font-extrabold tracking-[-0.04em] text-[clamp(2rem,6vw,5.25rem)] leading-none text-fg/[0.06] uppercase">
+            NAYANT{' '}
+            <span className="font-serif italic font-normal text-accent/[0.16] lowercase">
+              srivastava
             </span>
-            <span>·</span>
-            <span>© {new Date().getFullYear()} {PORTFOLIO_METADATA.name}</span>
           </div>
-          <div className="flex items-center gap-4">
-            <span>{PORTFOLIO_METADATA.location}</span>
-            <span>·</span>
-            <a
-              href="#top"
-              className="hover:text-accent inline-flex items-center gap-1 transition-colors"
-            >
-              Top <ArrowUp className="w-3 h-3" />
-            </a>
-          </div>
+          <a
+            href="#top"
+            className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-muted hover:text-accent inline-flex items-center gap-1.5 transition-colors shrink-0"
+          >
+            <span>Return Top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        {/* Bottom Legal / Edition Line */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-fg-muted">
+          <div>© {new Date().getFullYear()} {PORTFOLIO_METADATA.name}</div>
+          <div>Handcrafted Engineering Portfolio · Next.js 15 &amp; Custom Canvas</div>
         </div>
       </div>
     </footer>

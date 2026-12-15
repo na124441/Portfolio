@@ -31,7 +31,7 @@ export interface SearchItem {
 }
 
 const STATIC_NAV_ITEMS: SearchItem[] = [
-  { id: 'nav-home', title: 'Overview', subtitle: 'Engineering Headquarters & Flagship Index', category: 'Navigation', href: '/', icon: Terminal },
+  { id: 'nav-home', title: 'Overview', subtitle: 'Portfolio Monograph & Selected Systems', category: 'Navigation', href: '/', icon: Terminal },
   { id: 'nav-work', title: 'Engineering Systems', subtitle: 'Flagship Case Studies & Quantitative Benchmarks', category: 'Navigation', href: '/work', icon: Cpu },
   { id: 'nav-lab', title: 'The Laboratory', subtitle: 'Empirical Sweeps & Interactive Sandboxes', category: 'Navigation', href: '/lab', icon: FlaskConical },
   { id: 'nav-bytelogic', title: 'ByteLogic Platform', subtitle: 'Interactive Manifolds & Computer Science Textbooks', category: 'Navigation', href: '/bytelogic', icon: Sparkles },
@@ -39,7 +39,7 @@ const STATIC_NAV_ITEMS: SearchItem[] = [
   { id: 'nav-writing', title: 'Writing & Build Log', subtitle: 'Chronological Technical Journal & Research Reports', category: 'Navigation', href: '/writing', icon: FileText },
   { id: 'nav-now', title: 'Current Focus', subtitle: 'Operational Vectors & Active Explorations', category: 'Navigation', href: '/now', icon: Compass },
   { id: 'nav-about', title: 'About & Lineage', subtitle: 'Engineering Philosophy & Trajectory', category: 'Navigation', href: '/about', icon: BookOpen },
-  { id: 'nav-contact', title: 'Contact Coordinates', subtitle: 'Direct Channels & Inquiry Form', category: 'Navigation', href: '/contact', icon: Terminal },
+  { id: 'nav-contact', title: 'Contact', subtitle: 'Direct Coordinates & Correspondence', category: 'Navigation', href: '/contact', icon: Terminal },
 ];
 
 export const CommandPalette: React.FC<{
@@ -145,12 +145,12 @@ export const CommandPalette: React.FC<{
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Command Palette"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-bg/85 backdrop-blur-sm"
+      aria-label="Index Palette"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-bg/85 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-bg-2 border border-line-strong shadow-[0_24px_60px_rgba(0,0,0,0.75)] corner-brackets overflow-hidden font-sans flex flex-col"
+        className="w-full max-w-2xl bg-bg-2 border border-line-strong shadow-[0_28px_72px_rgba(0,0,0,0.8)] overflow-hidden font-sans flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-line bg-surface">
@@ -163,7 +163,7 @@ export const CommandPalette: React.FC<{
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Search projects, experiments, initiatives, build logs..."
+            placeholder="Search projects, experiments, initiatives, writing..."
             aria-label="Search site index"
             className="flex-1 bg-transparent border-none outline-none text-sm text-fg placeholder:text-fg-muted font-mono"
           />
@@ -186,10 +186,10 @@ export const CommandPalette: React.FC<{
           {filteredItems.length === 0 ? (
             <div className="p-8 text-center space-y-2">
               <p className="font-mono text-xs text-fg-muted">
-                No matching index records found for &quot;{query}&quot;.
+                No matching records for &quot;{query}&quot;.
               </p>
               <p className="font-sans text-xs text-fg-muted">
-                Try searching for &quot;ADCTM&quot;, &quot;Vulkan&quot;, &quot;MINDLITE&quot;, &quot;Spacecraft&quot;, or &quot;Lab&quot;.
+                Try &quot;ADCTM&quot;, &quot;Vulkan&quot;, &quot;MINDLITE&quot;, &quot;Spacecraft&quot;, or &quot;Lab&quot;.
               </p>
             </div>
           ) : (
@@ -229,8 +229,8 @@ export const CommandPalette: React.FC<{
                         <span className="font-display text-sm font-semibold text-fg truncate">
                           {item.title}
                         </span>
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-accent shrink-0">
-                          [{item.category}]
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-fg-muted shrink-0">
+                          {item.category}
                         </span>
                       </div>
                       <p className="font-sans text-xs text-fg-soft truncate">
@@ -240,9 +240,9 @@ export const CommandPalette: React.FC<{
                   </div>
 
                   {isSelected && (
-                    <div className="hidden sm:flex items-center gap-1 font-mono text-[10px] text-fg-soft shrink-0">
-                      <span>Jump</span>
-                      <CornerDownLeft className="w-3 h-3 text-accent" />
+                    <div className="hidden sm:flex items-center gap-1 font-mono text-[10px] text-accent shrink-0">
+                      <span>Open</span>
+                      <CornerDownLeft className="w-3 h-3" />
                     </div>
                   )}
                 </button>
@@ -257,7 +257,7 @@ export const CommandPalette: React.FC<{
             <span>↵ Open</span>
             <span>ESC Close</span>
           </div>
-          <span className="text-accent">Index Palette</span>
+          <span className="text-accent">Archive Index</span>
         </div>
       </div>
     </div>

@@ -62,7 +62,7 @@ export const CaseStudyFlightDeckHud: React.FC<CaseStudyFlightDeckHudProps> = ({
   };
 
   return (
-    <div className="border-b border-line bg-bg/90 backdrop-blur-md sticky top-[62px] sm:top-[66px] z-30 transition-colors">
+    <div className="border-b border-line bg-bg/90 backdrop-blur-md sticky top-[68px] z-30 transition-colors">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 font-mono text-xs">
         <Link
           href="/work"
@@ -70,8 +70,8 @@ export const CaseStudyFlightDeckHud: React.FC<CaseStudyFlightDeckHudProps> = ({
           aria-label={`Return to Systems Portfolio from ${projectTitle}`}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">RETURN TO SYSTEMS</span>
-          <span className="sm:hidden">SYSTEMS</span>
+          <span className="hidden sm:inline">RETURN TO ARCHIVE</span>
+          <span className="sm:hidden">ARCHIVE</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-1.5 overflow-x-auto py-0.5">
@@ -96,7 +96,7 @@ export const CaseStudyFlightDeckHud: React.FC<CaseStudyFlightDeckHudProps> = ({
             TIER {tier}
           </span>
           <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-fg-soft">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
+            <span className="w-1.5 h-1.5 rounded-full bg-signal-ok inline-block" />
             <span>{status}</span>
           </div>
         </div>

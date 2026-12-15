@@ -10,9 +10,6 @@ export default function HubLayout({
 }) {
   return (
     <div className="min-h-dvh bg-bg text-fg font-sans relative flex flex-col justify-between">
-      {/* Subtle Swiss Architectural Grid Canvas */}
-      <div className="fixed inset-0 pointer-events-none technical-grid-canvas hero-texture z-0" aria-hidden="true" />
-
       <SmoothScroll>
         <div className="relative z-10 flex flex-col min-h-dvh">
           <Navbar />

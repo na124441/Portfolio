@@ -14,38 +14,38 @@ export const metadata: Metadata = {
 
 export default function LabPage() {
   return (
-    <div className="pt-28 sm:pt-32 pb-20 sm:pb-28 max-w-5xl mx-auto px-4 sm:px-6 space-y-20">
-      {/* Header */}
+    <div className="pt-28 sm:pt-32 pb-24 sm:pb-32 max-w-[1200px] mx-auto px-5 sm:px-8 space-y-24">
       <div>
         <SectionHeader
           number="01"
-          tag="Experiments // Research"
-          title="The Engineering Laboratory"
+          tag="Experiments — Research Laboratory"
+          title="The Engineering"
+          italicAccent="laboratory."
           subtitle="Empirical investigations, numerical simulations, hypothesis tests, and interactive prototype systems across computational domains."
         />
 
-        {/* Lab Telemetry Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 bg-bg-2 border border-line rounded-[3px] font-mono text-xs">
+        {/* Hairline Lab Telemetry Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-5 border-t border-b border-line pb-5 font-mono text-xs">
           <div>
-            <div className="text-fg-muted uppercase tracking-widest text-[10px] mb-1">
+            <div className="text-fg-muted uppercase tracking-[0.16em] text-[10px] mb-1">
               Active Domains
             </div>
             <div className="text-fg text-sm font-semibold">{LAB_DOMAINS.length} Research Areas</div>
           </div>
           <div>
-            <div className="text-fg-muted uppercase tracking-widest text-[10px] mb-1">
+            <div className="text-fg-muted uppercase tracking-[0.16em] text-[10px] mb-1">
               Documented Sweeps
             </div>
             <div className="text-accent text-sm font-semibold">{LAB_EXPERIMENTS.length} Published</div>
           </div>
           <div>
-            <div className="text-fg-muted uppercase tracking-widest text-[10px] mb-1">
+            <div className="text-fg-muted uppercase tracking-[0.16em] text-[10px] mb-1">
               Interactive Tools
             </div>
-            <div className="text-fg text-sm font-semibold">ByteLogic & Sandbox</div>
+            <div className="text-fg text-sm font-semibold">ByteLogic &amp; Sandbox</div>
           </div>
           <div>
-            <div className="text-fg-muted uppercase tracking-widest text-[10px] mb-1">
+            <div className="text-fg-muted uppercase tracking-[0.16em] text-[10px] mb-1">
               Methodology
             </div>
             <div className="text-fg text-sm font-semibold">Empirical Rigor</div>
@@ -53,70 +53,69 @@ export default function LabPage() {
         </div>
       </div>
 
-      {/* 01b. Interactive Computational Workbench */}
       <section className="space-y-6">
         <SectionHeader
           number="02"
-          tag="Interactive // Solvers"
-          title="Live Mathematical Workbench"
+          tag="Interactive — Solvers"
+          title="Live Mathematical"
+          italicAccent="workbench."
           subtitle="Run and perturb numerical optimization, Voronoi partitioning, discrete thermal Laplacian diffusion, and lock-free command queues directly in the browser."
         />
         <LabWorkbench />
       </section>
 
-      {/* 02. Empirical Experiments Stream & Inspector */}
       <section className="space-y-8">
         <SectionHeader
           number="03"
-          tag="Empirical Sweeps // Evidence"
-          title="Documented Experiments"
+          tag="Empirical Sweeps — Evidence"
+          title="Documented"
+          italicAccent="experiments."
           subtitle="Testing specific engineering hypotheses through measurement, ablation baselines, and synthetic stress injection. Expand any record to inspect source kernels."
         />
 
         <ExperimentInspector />
       </section>
 
-      {/* 03. Research Domains Grid */}
       <section className="space-y-8">
         <SectionHeader
           number="04"
-          tag="Foundations // Curricula"
-          title="Research Domains"
+          tag="Foundations — Curricula"
+          title="Research"
+          italicAccent="domains."
           subtitle="Long-term computational categories defining current investigations and development goals."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-line border-t border-b border-line">
           {LAB_DOMAINS.map((domain) => (
             <div
               key={domain.id}
-              className="bg-bg-2 border border-line hover:border-line-strong rounded-[3px] p-6 flex flex-col justify-between transition-colors"
+              className="bg-bg hover:bg-bg-2 p-7 flex flex-col justify-between transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-xs text-accent font-semibold">
-                    DOMAIN {domain.code}
+                <div className="flex items-baseline justify-between mb-3 pb-3 border-b border-line">
+                  <span className="font-serif italic text-xl text-accent">
+                    {domain.code}
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
                     {domain.status}
                   </span>
                 </div>
 
-                <h3 className="font-display text-lg font-bold text-fg mb-1.5">
+                <h3 className="font-display text-xl font-bold text-fg mb-1.5">
                   {domain.name}
                 </h3>
-                <p className="font-mono text-xs text-accent/90 mb-3">
+                <p className="font-serif italic text-sm text-accent/90 mb-3">
                   {domain.tagline}
                 </p>
                 <p className="text-xs sm:text-sm text-fg-soft leading-relaxed mb-4">
                   {domain.description}
                 </p>
 
-                {/* Subtopics chips */}
                 <div className="flex flex-wrap gap-1.5 pt-2 mb-4">
                   {domain.subtopics.map((topic) => (
                     <span
                       key={topic}
-                      className="font-mono text-[10px] text-fg-soft bg-surface border border-line px-2 py-0.5 rounded-[2px]"
+                      className="font-mono text-[10px] text-fg-soft border border-line px-2 py-0.5 rounded-[2px]"
                     >
                       {topic}
                     </span>
@@ -133,31 +132,34 @@ export default function LabPage() {
         </div>
       </section>
 
-      {/* 04. Interactive Visual Textbook Bridge */}
-      <section className="p-6 sm:p-8 bg-bg-2 border border-accent-line rounded-[3px] space-y-4">
-        <div className="flex items-center gap-2 text-accent font-mono text-xs uppercase tracking-widest">
-          <Sparkles className="w-4 h-4" />
-          <span>Interactive Computational Visualizer</span>
+      <section className="py-10 border-t border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="space-y-2 max-w-2xl">
+          <div className="flex items-center gap-2 text-accent font-mono text-[11px] uppercase tracking-[0.18em]">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Interactive Computational Visualizer</span>
+          </div>
+          <h3 className="font-display text-2xl font-bold text-fg">
+            Interactive Experiments on{' '}
+            <span className="font-serif italic font-normal text-gilded">ByteLogic.</span>
+          </h3>
+          <p className="font-sans text-sm text-fg-soft leading-relaxed">
+            Step through dynamic K-Means expectation-maximization manifolds, inspect geometric partitions, and evaluate algorithmic behavior live inside ByteLogic.
+          </p>
         </div>
-        <h3 className="font-display text-xl font-bold text-fg">
-          Interactive Experiments on ByteLogic
-        </h3>
-        <p className="font-sans text-sm text-fg-soft leading-relaxed max-w-2xl">
-          Step through dynamic K-Means expectation-maximization manifolds, inspect interactive visualizations, and evaluate algorithmic behavior live inside ByteLogic.
-        </p>
-        <div className="pt-2 flex flex-wrap gap-3">
+
+        <div className="flex flex-wrap gap-3 shrink-0">
           <Link
             href="/bytelogic/concepts/k-means"
-            className="px-4 py-2 border border-accent bg-accent/10 hover:bg-accent/20 text-accent font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2 rounded-[2px] transition-colors"
+            className="px-4 py-2.5 border border-accent bg-accent/10 hover:bg-accent/20 text-accent font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2 rounded-[2px] transition-colors"
           >
             Launch K-Means Manifold
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
             href="/bytelogic"
-            className="px-4 py-2 border border-line bg-surface hover:border-line-strong text-fg-soft hover:text-fg font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2 rounded-[2px] transition-colors"
+            className="px-4 py-2.5 border border-line bg-bg-2 hover:border-line-strong text-fg-soft hover:text-fg font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2 rounded-[2px] transition-colors"
           >
-            Explore ByteLogic Hub
+            Explore ByteLogic
           </Link>
         </div>
       </section>

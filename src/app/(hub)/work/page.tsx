@@ -16,79 +16,88 @@ export default function WorkPage() {
       : ALL_PROJECTS.filter((p) => p.tier === selectedTier);
 
   return (
-    <div className="pt-28 sm:pt-32 pb-16 sm:pb-24 max-w-5xl mx-auto px-5 sm:px-8">
+    <div className="pt-28 sm:pt-32 pb-24 sm:pb-32 max-w-[1200px] mx-auto px-5 sm:px-8">
       <SectionHeader
         number="02"
-        tag="ENGINEERING / REPOSITORY DIRECTORY"
-        title="Systems & Research Portfolio"
-        subtitle="Engineered systems evaluated against quantitative benchmarks, hardware constraints, and failure modes."
+        tag="Engineering — Repository Directory"
+        title="Systems & research"
+        italicAccent="archive."
+        subtitle="Engineered systems evaluated against quantitative benchmarks, hardware constraints, and documented failure modes."
       />
 
-      {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-2 mb-8 font-mono text-xs">
-        <span className="text-fg-muted uppercase tracking-wider mr-2">Filter Tier:</span>
-        {['ALL', 'S', 'A'].map((tier) => (
-          <button
-            key={tier}
-            type="button"
-            onClick={() => setSelectedTier(tier)}
-            className={`px-3 py-1.5 border transition-colors cursor-pointer ${
-              selectedTier === tier
-                ? 'border-accent bg-accent-soft text-accent font-semibold'
-                : 'border-line bg-bg-2 text-fg-soft hover:text-fg hover:border-line-strong'
-            }`}
-          >
-            {tier === 'ALL' ? 'All Systems' : `Tier ${tier}`}
-          </button>
-        ))}
+      {/* Clean Hairline Filter Tabs */}
+      <div className="flex flex-wrap items-center gap-4 mb-10 pb-4 border-b border-line font-mono text-xs">
+        <span className="text-fg-muted uppercase tracking-[0.18em] text-[10px]">
+          Filter Tier
+        </span>
+        <div className="flex items-center gap-2">
+          {['ALL', 'S', 'A'].map((tier) => (
+            <button
+              key={tier}
+              type="button"
+              onClick={() => setSelectedTier(tier)}
+              className={`px-3 py-1.5 border transition-colors cursor-pointer rounded-[2px] ${
+                selectedTier === tier
+                  ? 'border-accent bg-accent-soft text-accent font-semibold'
+                  : 'border-line bg-transparent text-fg-soft hover:text-fg hover:border-line-strong'
+              }`}
+            >
+              {tier === 'ALL' ? 'All Systems' : `Tier ${tier}`}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="space-y-8">
-        {filteredProjects.map((project) => {
+      <div className="divide-y divide-line border-b border-line">
+        {filteredProjects.map((project, idx) => {
           const isFlagship = project.tier === 'S';
 
           return (
             <article
               key={project.slug}
-              className="p-6 sm:p-8 border border-line bg-bg-2 transition-colors duration-200 hover:border-accent-line relative corner-brackets"
+              className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
             >
-              {/* Header Metadata Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-line">
-                <div className="flex items-center gap-2.5">
+              {/* Left Index & Featured Metric */}
+              <div className="lg:col-span-4 space-y-5">
+                <div className="flex items-baseline gap-3">
+                  <span className="font-serif italic text-3xl text-accent">
+                    0{idx + 1}
+                  </span>
                   <Badge variant={isFlagship ? 'gold' : 'default'} size="sm">
-                    TIER {project.tier} · {isFlagship ? 'FLAGSHIP' : 'APPLIED SYSTEM'}
+                    Tier {project.tier} · {isFlagship ? 'Flagship' : 'Applied'}
                   </Badge>
-                  <span className="font-mono text-xs text-fg-soft">{project.timeline}</span>
                 </div>
-                <div className="font-mono text-xs text-accent tracking-wider uppercase">
-                  {project.status}
+
+                <div className="pt-4 border-t border-line space-y-1">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted block">
+                    {project.featuredMetric.label}
+                  </span>
+                  <span className="font-display text-3xl font-bold text-accent tabular-nums block">
+                    {project.featuredMetric.value}
+                  </span>
+                </div>
+
+                <div className="font-mono text-[11px] text-fg-muted space-y-1">
+                  <div>{project.timeline}</div>
+                  <div className="text-fg-soft uppercase tracking-wider">{project.status}</div>
                 </div>
               </div>
 
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-fg mb-3 leading-snug">
-                {project.title}
-              </h2>
+              {/* Right Narrative & Stack */}
+              <div className="lg:col-span-8 space-y-5">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-fg leading-tight tracking-tight">
+                  {project.title}
+                </h2>
 
-              <p className="font-sans text-sm sm:text-base text-fg-soft leading-relaxed mb-6">
-                {project.oneLineThesis}
-              </p>
+                <p className="font-serif italic text-xl text-fg/95 leading-snug">
+                  {project.oneLineThesis}
+                </p>
 
-              {/* Quantitative Metric Callout */}
-              <div className="mb-6 p-4 bg-bg border border-line flex items-baseline justify-between max-w-sm">
-                <span className="font-mono text-xs uppercase tracking-widest text-fg-muted">
-                  {project.featuredMetric.label}
-                </span>
-                <span className="font-mono text-xl sm:text-2xl font-bold text-accent tabular-nums">
-                  {project.featuredMetric.value}
-                </span>
-              </div>
+                <p className="font-sans text-sm text-fg-soft leading-relaxed">
+                  {project.shortDescription}
+                </p>
 
-              {/* Tech Stack List */}
-              <div className="space-y-2 mb-8">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-fg-muted">
-                  Technologies
-                </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 pt-1">
                   {project.technologies.flatMap((tech) =>
                     tech.items.map((item) => (
                       <Badge key={item} variant="outline" size="sm">
@@ -97,39 +106,36 @@ export default function WorkPage() {
                     ))
                   )}
                 </div>
-              </div>
 
-              {/* Action CTA */}
-              <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button
-                    href={`/projects/${project.slug}`}
-                    variant={isFlagship ? 'primary' : 'secondary'}
-                    size="sm"
-                  >
-                    <span>Read Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Button>
-                  {project.links[0]?.url && (
+                <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-line">
+                  <div className="flex flex-wrap items-center gap-4">
                     <Button
-                      href={project.links[0].url}
-                      variant="ghost"
+                      href={`/projects/${project.slug}`}
+                      variant={isFlagship ? 'primary' : 'secondary'}
                       size="sm"
-                      isExternal
                     >
-                      <span>Source Code</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <span>Read Case Study</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </Button>
+                    {project.links[0]?.url && (
+                      <a
+                        href={project.links[0].url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="editorial-link font-mono text-xs uppercase tracking-wider text-fg-soft hover:text-accent gap-1.5"
+                      >
+                        <span>Source Code</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+
+                  {isFlagship && (
+                    <span className="hidden sm:inline font-mono text-[11px] text-fg-muted">
+                      12 Sections · Architecture &amp; Benchmarks
+                    </span>
                   )}
                 </div>
-
-                {isFlagship && (
-                  <div className="hidden sm:flex items-center gap-1.5 font-mono text-[11px] text-fg-muted">
-                    <span>12 Sections</span>
-                    <span>·</span>
-                    <span>Architecture &amp; Benchmarks</span>
-                  </div>
-                )}
               </div>
             </article>
           );

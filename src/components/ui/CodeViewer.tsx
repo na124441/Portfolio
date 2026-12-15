@@ -41,7 +41,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({
   return (
     <div
       className={cn(
-        'my-6 border border-line bg-bg corner-brackets overflow-hidden font-mono',
+        'my-6 border border-line bg-[#090A0D] overflow-hidden font-mono',
         className
       )}
     >
@@ -49,7 +49,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-bg-2 border-b border-line text-xs">
         <div className="flex items-center gap-2.5">
           <Terminal className="w-3.5 h-3.5 text-accent" />
-          <span className="font-semibold text-fg uppercase tracking-wider text-[11px]">
+          <span className="font-medium text-fg uppercase tracking-wider text-[11px]">
             {title}
           </span>
         </div>
@@ -120,7 +120,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({
 
               return (
                 <div key={index} className="table-row hover:bg-surface/40">
-                  <span className="table-cell pr-4 text-right select-none text-fg-muted/60 tabular-nums text-[11px]">
+                  <span className="table-cell pr-4 text-right select-none text-fg-muted/55 tabular-nums text-[11px]">
                     {lineNum}
                   </span>
                   <span className={cn('table-cell whitespace-pre', colorClass)}>

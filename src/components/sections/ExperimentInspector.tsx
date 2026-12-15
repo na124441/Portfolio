@@ -2,20 +2,13 @@
 
 import React, { useState } from 'react';
 import { LAB_EXPERIMENTS } from '@/data/experiments';
-import { Experiment } from '@/types/content';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
 import { CodeViewer } from '@/components/ui/CodeViewer';
 import {
   ChevronDown,
   ChevronUp,
-  FlaskConical,
   CheckCircle2,
-  AlertCircle,
-  Clock,
   Terminal,
-  Layers,
-  ArrowRight,
 } from 'lucide-react';
 
 const STATUS_VARIANTS: Record<string, 'gold' | 'outline' | 'default' | 'muted'> = {
@@ -27,7 +20,6 @@ const STATUS_VARIANTS: Record<string, 'gold' | 'outline' | 'default' | 'muted'> 
   Archived: 'muted',
 };
 
-// Interactive code snippets corresponding to key experiments
 const EXPERIMENT_CODE_SNIPPETS: Record<string, { language: string; filename: string; code: string }[]> = {
   'exp-01-adctm-surrogate': [
     {
@@ -146,17 +138,18 @@ export const ExperimentInspector: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      {/* Category filter pills */}
-      <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-        <span className="text-fg-muted uppercase tracking-wider mr-2">Filter Lab:</span>
+      <div className="flex flex-wrap items-center gap-2 font-mono text-xs pb-4 border-b border-line">
+        <span className="text-fg-muted uppercase tracking-[0.16em] text-[10px] mr-2">
+          Filter Domain
+        </span>
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
             className={`px-3 py-1.5 border rounded-[2px] transition-colors cursor-pointer ${
               selectedCategory === cat
-                ? 'border-accent bg-accent/10 text-accent font-semibold'
-                : 'border-line bg-bg-2 text-fg-soft hover:text-fg hover:border-line-strong'
+                ? 'border-accent bg-accent-soft text-accent font-semibold'
+                : 'border-line bg-transparent text-fg-soft hover:text-fg hover:border-line-strong'
             }`}
           >
             {cat}
@@ -164,24 +157,18 @@ export const ExperimentInspector: React.FC = () => {
         ))}
       </div>
 
-      {/* Experiments Stream */}
-      <div className="space-y-6">
-        {filteredExperiments.map((exp) => {
+      <div className="divide-y divide-line border-b border-line">
+        {filteredExperiments.map((exp, idx) => {
           const isExpanded = expandedExpId === exp.id;
           const codeSnippets = EXPERIMENT_CODE_SNIPPETS[exp.id];
 
           return (
-            <article
-              key={exp.id}
-              className={`p-6 sm:p-8 bg-bg-2 border rounded-[3px] transition-colors duration-200 ${
-                isExpanded
-                  ? 'border-accent-line'
-                  : 'border-line hover:border-line-strong'
-              }`}
-            >
-              {/* Header metadata bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-line">
-                <div className="flex items-center gap-2.5">
+            <article key={exp.id} className="py-10 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-baseline gap-3">
+                  <span className="font-serif italic text-xl text-accent">
+                    0{idx + 1}
+                  </span>
                   <span className="font-mono text-xs font-semibold text-accent">
                     {exp.category}
                   </span>
@@ -202,33 +189,30 @@ export const ExperimentInspector: React.FC = () => {
                 </div>
               </div>
 
-              {/* Title */}
               <h3
                 onClick={() => toggleExpand(exp.id)}
-                className="font-display text-lg sm:text-xl font-bold text-fg hover:text-accent transition-colors cursor-pointer mb-3"
+                className="font-display text-xl sm:text-2xl font-bold text-fg hover:text-accent transition-colors cursor-pointer"
               >
                 {exp.title}
               </h3>
 
-              {/* Hypothesis callout */}
-              <div className="p-4 bg-surface/60 border-l-2 border-accent mb-4 rounded-r-[2px]">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-accent block mb-1">
+              <div className="pl-4 border-l-2 border-accent space-y-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent block">
                   Core Hypothesis
                 </span>
-                <p className="font-sans text-xs sm:text-sm text-fg italic leading-relaxed">
+                <p className="font-serif italic text-base sm:text-lg text-fg leading-relaxed">
                   &ldquo;{exp.hypothesis}&rdquo;
                 </p>
               </div>
 
-              {/* Setup & Observation side-by-side */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans mb-4">
-                <div className="p-4 border border-line bg-bg/60 rounded-[2px] space-y-1.5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm font-sans pt-2">
+                <div className="pt-3 border-t border-line space-y-1.5">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-fg-muted block">
                     Experimental Setup
                   </span>
                   <p className="text-fg-soft leading-relaxed">{exp.setup}</p>
                 </div>
-                <div className="p-4 border border-line bg-bg/60 rounded-[2px] space-y-1.5">
+                <div className="pt-3 border-t border-accent/50 space-y-1.5">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-accent block">
                     Observed Empirical Result
                   </span>
@@ -236,21 +220,18 @@ export const ExperimentInspector: React.FC = () => {
                 </div>
               </div>
 
-              {/* EXPANDED SECTION: Detailed telemetry, code, and conclusions */}
               {isExpanded && (
-                <div className="pt-4 mt-4 border-t border-line space-y-5">
-                  {/* Detailed conclusion */}
-                  <div className="p-4 border border-line bg-bg rounded-[2px] space-y-1.5">
+                <div className="pt-5 mt-3 border-t border-line space-y-5">
+                  <div className="p-4 border border-line bg-bg-2/70 space-y-1.5">
                     <span className="font-mono text-[10px] uppercase tracking-widest text-accent flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" />
-                      Scientific Conclusion & Verification
+                      <CheckCircle2 className="w-3.5 h-3.5 text-signal-ok" />
+                      Scientific Conclusion &amp; Verification
                     </span>
                     <p className="font-sans text-xs sm:text-sm text-fg leading-relaxed">
                       {exp.conclusion}
                     </p>
                   </div>
 
-                  {/* Implementation code tabs if available */}
                   {codeSnippets && codeSnippets.length > 0 && (
                     <div>
                       <div className="font-mono text-[11px] uppercase tracking-wider text-fg-muted mb-2 flex items-center gap-2">
@@ -263,10 +244,9 @@ export const ExperimentInspector: React.FC = () => {
                 </div>
               )}
 
-              {/* Action and metric footer */}
-              <div className="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-3 flex flex-wrap items-center justify-between gap-4">
                 {exp.metrics && exp.metrics.length > 0 ? (
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-6">
                     {exp.metrics.map((m) => (
                       <div key={m.label} className="font-mono text-xs flex items-baseline gap-2">
                         <span className="text-fg-muted text-[11px]">{m.label}:</span>

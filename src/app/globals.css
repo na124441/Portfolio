@@ -1,28 +1,35 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   1. TOKENS — Dark Editorial × Swiss Minimalism × Experimental Computing
-   Two themes share one set of semantic variable names:
-     [data-theme="site"]  Slate-Obsidian & Electric Blue (#080B12 / #70B7FF)
-     [data-theme="lab"]   ByteLogic Cyan (#05070a / #019aa2)
+   1. TOKENS — Kinetic Editorial × Living Instrument
+   Two themes share semantic variable names:
+     [data-theme="site"]  Obsidian Ink, Warm Bone & Gilded Amber
+     [data-theme="lab"]   ByteLogic Cyan (#05070a / #019aa2) — preserved intact
    ========================================================================== */
 
 :root,
 [data-theme="site"] {
-  --bg: #080B12;
-  --bg-rgb: 8, 11, 18;
-  --bg-2: #0E1420;
-  --surface: #141D2B;
-  --surface-2: #1A2536;
-  --fg: #F5F7FC;
-  --fg-soft: #A0AEC0;
-  --fg-muted: #69788E;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.18);
+  --bg: #07080A;
+  --bg-rgb: 7, 8, 10;
+  --bg-2: #0D0F13;
+  --surface: #13161C;
+  --surface-2: #1A1E26;
+  --fg: #F3EFE6;
+  --fg-soft: #B4AEA3;
+  --fg-muted: #767067;
+  --line: rgba(243, 239, 230, 0.09);
+  --line-strong: rgba(243, 239, 230, 0.19);
 
-  --accent: #70B7FF;
-  --accent-rgb: 112, 183, 255;
-  --accent-ink: #080B12;
+  --accent: #D8AF5A;
+  --accent-rgb: 216, 175, 90;
+  --accent-ink: #07080A;
+
+  --signal-ok: #68B994;
+  --signal-warn: #E2855C;
+  --signal-crit: #DF6A62;
+
+  --font-display-face: var(--font-bricolage);
+  --font-serif-face: var(--font-instrument-serif);
 
   --header-h: 68px;
 }
@@ -42,21 +49,28 @@
   --accent: #019aa2;
   --accent-rgb: 1, 154, 162;
   --accent-ink: #05070a;
+
+  --signal-ok: #34D399;
+  --signal-warn: #F59E0B;
+  --signal-crit: #F87171;
+
+  --font-display-face: var(--font-inter);
+  --font-serif-face: Georgia;
 }
 
 :root {
   --surface-soft: color-mix(in oklab, var(--bg-2) 78%, transparent);
-  --accent-soft: color-mix(in oklab, var(--accent) 10%, transparent);
-  --accent-line: color-mix(in oklab, var(--accent) 32%, transparent);
-  --accent-glow: color-mix(in oklab, var(--accent) 14%, transparent);
-  --accent-hi: color-mix(in oklab, var(--accent) 68%, white);
-  --accent-lo: color-mix(in oklab, var(--accent) 55%, #080B12);
+  --accent-soft: color-mix(in oklab, var(--accent) 11%, transparent);
+  --accent-line: color-mix(in oklab, var(--accent) 34%, transparent);
+  --accent-glow: color-mix(in oklab, var(--accent) 16%, transparent);
+  --accent-hi: color-mix(in oklab, var(--accent) 68%, #FFF7E2);
+  --accent-lo: color-mix(in oklab, var(--accent) 55%, #07080A);
 
   --blur-sm: 6px;
-  --blur-md: 10px;
+  --blur-md: 12px;
 
   --dur-micro: 180ms;
-  --dur-interface: 280ms;
+  --dur-interface: 320ms;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -79,8 +93,12 @@
   --color-accent-hi: var(--accent-hi);
   --color-accent-lo: var(--accent-lo);
   --color-accent-ink: var(--accent-ink);
+  --color-signal-ok: var(--signal-ok);
+  --color-signal-warn: var(--signal-warn);
+  --color-signal-crit: var(--signal-crit);
 
   --font-display: var(--font-display-face), var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-serif-face), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -96,7 +114,7 @@ html {
   color: var(--fg);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
-  scroll-padding-top: calc(var(--header-h) + 20px);
+  scroll-padding-top: calc(var(--header-h) + 24px);
   color-scheme: dark;
 }
 
@@ -112,7 +130,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--accent) 28%, transparent);
+  background: color-mix(in oklab, var(--accent) 30%, transparent);
   color: var(--fg);
 }
 
@@ -123,7 +141,7 @@ body {
 }
 
 /* ==========================================================================
-   3. ARCHITECTURAL BACKDROP & TECHNICAL GRID PATTERNS
+   3. ARCHIVAL BACKDROP, WARM VIGNETTE & EDITORIAL GRAIN
    ========================================================================== */
 
 .site-backdrop {
@@ -132,37 +150,25 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(55% 38% at 72% 0%, color-mix(in oklab, var(--accent) 7%, transparent), transparent 70%),
+    radial-gradient(62% 45% at 78% 12%, color-mix(in oklab, var(--accent) 5.5%, transparent), transparent 72%),
+    radial-gradient(48% 36% at 15% 88%, color-mix(in oklab, var(--accent) 3%, transparent), transparent 75%),
     var(--bg);
-}
-
-.site-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 92% 65% at 50% 0%, #000 50%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 92% 65% at 50% 0%, #000 50%, transparent 100%);
 }
 
 .site-backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.022;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
+/* Optional subtle instrument drafting lines — reserved for interactive canvas scopes */
 .technical-grid-canvas {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
-  background-size: 72px 72px, 72px 72px, 18px 18px, 18px 18px;
+    linear-gradient(to right, rgba(243, 239, 230, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 239, 230, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
   background-position: -1px -1px;
 }
 
@@ -172,12 +178,12 @@ body {
 }
 
 .dot-matrix {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(243, 239, 230, 0.075) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 /* ==========================================================================
-   4. SURFACES — Restrained Swiss Elevation & Glass
+   4. SURFACES & EDITORIAL RULES
    ========================================================================== */
 
 .surface-flat {
@@ -191,8 +197,8 @@ body {
 .surface-workspace {
   background: color-mix(in oklab, var(--bg-2) 86%, transparent);
   border: 1px solid var(--line);
-  backdrop-filter: blur(var(--blur-md)) saturate(120%);
-  -webkit-backdrop-filter: blur(var(--blur-md)) saturate(120%);
+  backdrop-filter: blur(var(--blur-md)) saturate(115%);
+  -webkit-backdrop-filter: blur(var(--blur-md)) saturate(115%);
   transition:
     background-color var(--dur-micro) ease,
     border-color var(--dur-micro) ease,
@@ -221,8 +227,8 @@ body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(243, 239, 230, 0.06);
 }
 
 @supports not (backdrop-filter: blur(1px)) {
@@ -235,7 +241,7 @@ body {
   }
 }
 
-/* Subtle CAD / Drafting registration ticks */
+/* Hairline Instrument Alignment Ticks — reserved strictly for physical viewports */
 .corner-brackets {
   position: relative;
 }
@@ -247,7 +253,7 @@ body {
   height: 6px;
   pointer-events: none;
   border-color: var(--accent);
-  opacity: 0.5;
+  opacity: 0.42;
   z-index: 2;
 }
 .corner-brackets::before {
@@ -263,15 +269,38 @@ body {
   border-right: 1px solid;
 }
 
+/* Editorial animated hairline underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
 /* ==========================================================================
-   5. TYPOGRAPHY & LEGACY TOKEN COMPATIBILITY
+   5. TYPOGRAPHY & GILDED FOIL ACCENTS
    ========================================================================== */
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6.2vw, 5.5rem);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.85rem, 6.8vw, 6.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
   font-weight: 700;
 }
 
@@ -279,14 +308,13 @@ body {
   color: var(--fg);
 }
 
-.hero-texture {
-  opacity: 0.35;
-  mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 85%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 85%);
-  pointer-events: none;
+.text-gilded {
+  background: linear-gradient(135deg, #F6E2AE 0%, #D8AF5A 48%, #9A742B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Semantic accent text helpers (clean, no excessive gold/neon) */
 .text-metallic-gold,
 .text-metallic-gold-subtle,
 .text-specular-gold {
@@ -297,7 +325,7 @@ body {
 .bg-metallic-gold {
   background: var(--accent);
   color: var(--accent-ink);
-  border: 1px solid color-mix(in oklab, var(--accent) 70%, white);
+  border: 1px solid color-mix(in oklab, var(--accent) 72%, #FFF7E2);
   transition: background-color var(--dur-micro) ease, transform var(--dur-micro) ease;
 }
 .bg-metallic-gold:hover {
@@ -316,7 +344,7 @@ body {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(243, 239, 230, 0.14);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
