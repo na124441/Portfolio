@@ -46,6 +46,64 @@ export default function WritingPage() {
         ))}
       </div>
 
+      {/* Featured Research Paper: TinyStories GPT Scaling Laws */}
+      {(selectedCategory === 'ALL' ||
+        selectedCategory === 'Research' ||
+        selectedCategory === 'AI / ML') && (
+        <Link
+          href="/writing/tinystories-gpt-scaling-laws"
+          className="block group bg-bg-2/85 border border-accent-line hover:border-accent p-7 sm:p-10 space-y-5 transition-colors corner-brackets"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-line">
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge variant="gold" size="sm">
+                Empirical Research Paper
+              </Badge>
+              <span className="font-mono text-xs font-semibold text-accent">
+                DEC 2026
+              </span>
+              <span className="text-fg-muted font-mono text-xs">·</span>
+              <span className="inline-flex items-center gap-1 font-mono text-xs text-fg-muted">
+                <Clock className="w-3 h-3 text-accent" />
+                16 min read
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent group-hover:translate-x-0.5 transition-transform">
+              <FileBarChart2 className="w-3.5 h-3.5" />
+              Read Paper + Data
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </div>
+
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-fg group-hover:text-accent transition-colors leading-tight">
+            Empirical Scaling Behavior of Byte-Level Pre-LayerNorm GPT Models on TinyStories{' '}
+            <span className="font-serif italic font-normal text-gilded">
+              Under Fixed Compute Budgets
+            </span>
+          </h2>
+
+          <p className="font-sans text-sm sm:text-base text-fg-soft leading-relaxed max-w-4xl">
+            Controlled 3×3 scaling study (462.7K–10.85M params × 100K–2M byte tokens) on an NVIDIA Quadro M2000M (5.28× GPU speedup). Model capacity explains 99.40% of validation loss variance (best val loss 2.3097); information-theoretic calibration pins performance near Markov bigram parity while forensics trace a reproducible 500K dip to unshuffled prefix TV divergence.
+          </p>
+
+          <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line">
+            <div className="flex flex-wrap gap-1.5">
+              {['Scaling Laws', 'PyTorch', 'Transformers', 'CUDA'].map((tag) => (
+                <span
+                  key={tag}
+                  className="font-mono text-[10px] text-accent bg-accent-soft border border-accent-line px-2 py-0.5 rounded-[2px]"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-fg-muted">
+              5 Figures · PDF · 36 Checkpoints
+            </span>
+          </div>
+        </Link>
+      )}
+
       {/* Featured Interactive Research Report */}
       {(selectedCategory === 'ALL' || selectedCategory === 'Research') && (
         <Link

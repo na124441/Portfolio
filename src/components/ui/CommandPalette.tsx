@@ -37,6 +37,8 @@ const STATIC_NAV_ITEMS: SearchItem[] = [
   { id: 'nav-bytelogic', title: 'ByteLogic Platform', subtitle: 'Interactive Manifolds & Computer Science Textbooks', category: 'Navigation', href: '/bytelogic', icon: Sparkles },
   { id: 'nav-build', title: 'Currently Building', subtitle: 'MINDLITE, Omnix Engine, Attack On Code & Last Transistor', category: 'Navigation', href: '/build', icon: Layers },
   { id: 'nav-writing', title: 'Writing & Build Log', subtitle: 'Chronological Technical Journal & Research Reports', category: 'Navigation', href: '/writing', icon: FileText },
+  { id: 'paper-tinystories-scaling', title: 'TinyStories Byte-Level GPT Scaling Laws', subtitle: 'DEC 2026 · Scaling Laws, PyTorch, Transformers, CUDA · Best Val 2.3097', category: 'Navigation', href: '/writing/tinystories-gpt-scaling-laws', icon: FileText },
+  { id: 'paper-global-ai-economy', title: 'The Global AI Economy (2032 Market Outlook)', subtitle: 'NOV 2026 · Quantitative Research & Econometrics', category: 'Navigation', href: '/writing/global-ai-economy-2032', icon: FileText },
   { id: 'nav-now', title: 'Current Focus', subtitle: 'Operational Vectors & Active Explorations', category: 'Navigation', href: '/now', icon: Compass },
   { id: 'nav-about', title: 'About & Lineage', subtitle: 'Engineering Philosophy & Trajectory', category: 'Navigation', href: '/about', icon: BookOpen },
   { id: 'nav-contact', title: 'Contact', subtitle: 'Direct Coordinates & Correspondence', category: 'Navigation', href: '/contact', icon: Terminal },
